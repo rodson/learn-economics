@@ -32,10 +32,14 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             pandoc \
             texlive-xetex \
+            texlive-lang-chinese \
+            texlive-latex-recommended \
             texlive-latex-extra \
             texlive-fonts-recommended \
             fonts-noto-cjk \
+            fontconfig \
             lmodern
+          fc-cache -fv
 
       - name: Assemble Ordered Manuscript
         run: python3 scripts/build-ebook.py
@@ -58,7 +62,11 @@ jobs:
             --pdf-engine=xelatex \
             --toc --toc-depth=2 \
             -V CJKmainfont="Noto Serif CJK SC" \
+            -V CJKsansfont="Noto Sans CJK SC" \
+            -V CJKmonofont="Noto Sans Mono CJK SC" \
             -V mainfont="Noto Serif CJK SC" \
+            -V sansfont="Noto Sans CJK SC" \
+            -V monofont="Noto Sans Mono CJK SC" \
             -V geometry:margin=2.2cm \
             -V colorlinks=true \
             -V linkcolor=teal \

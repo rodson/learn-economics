@@ -22,9 +22,12 @@ def extract_ordered_notes(readme_text: str) -> list[str]:
     return ordered
 
 
-def normalize_links(content: str) -> str:
-    """Replace internal relative .md links with plain emphasized titles for standalone eBooks."""
-    return re.sub(r"\[([^\]]+)\]\(\./[^)]+\.md\)", r"《\1》", content)
+def normalize_content(content: str) -> str:
+    """Clean internal links, inline <br> tags, and emoji glyphs for clean EPUB/XeLaTeX PDF output."""
+    text = re.sub(r"\[([^\]]+)\]\(\./[^)]+\.md\)", r"《\1》", content)
+    text = re.sub(r"<br\s*/?>", "；", text, flags=re.I)
+    text = re.sub(r"[\U00010000-\U0010ffff]", "", text)
+    return text
 
 
 def main() -> None:
@@ -44,7 +47,7 @@ def main() -> None:
 
     for idx, fn in enumerate(notes, start=1):
         raw = (ROOT / fn).read_text(encoding="utf-8").strip()
-        cleaned = normalize_links(raw)
+        cleaned = normalize_content(raw)
         # Prefix chapter number onto top-level H1
         cleaned = re.sub(r"^#\s+", f"# {idx}. ", cleaned, count=1)
         parts.append(cleaned)
