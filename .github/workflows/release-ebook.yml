@@ -1,0 +1,90 @@
+name: Build & Release E-Books (EPUB + PDF)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release-ebook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pandoc & XeLaTeX CJK Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pandoc \
+            texlive-xetex \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            fonts-noto-cjk \
+            lmodern
+
+      - name: Assemble Ordered Manuscript
+        run: python3 scripts/build-ebook.py
+
+      - name: Build EPUB (WeRead / Kindle Ready)
+        run: |
+          pandoc dist/manuscript.md \
+            -o "dist/经济学与A股投资学习笔记合集.epub" \
+            --from markdown+tex_math_dollars+pipe_tables \
+            --toc --toc-depth=2 \
+            --metadata title="Learn Economics：宏观经济与 A 股投资全栈开源手册" \
+            --metadata author="Learn Economics Contributors" \
+            --metadata lang="zh-CN"
+
+      - name: Build PDF (XeLaTeX CJK)
+        run: |
+          pandoc dist/manuscript.md \
+            -o "dist/经济学与A股投资学习笔记合集.pdf" \
+            --from markdown+tex_math_dollars+pipe_tables \
+            --pdf-engine=xelatex \
+            --toc --toc-depth=2 \
+            -V CJKmainfont="Noto Serif CJK SC" \
+            -V mainfont="Noto Serif CJK SC" \
+            -V geometry:margin=2.2cm \
+            -V colorlinks=true \
+            -V linkcolor=teal \
+            -V urlcolor=teal \
+            --metadata title="Learn Economics：宏观经济与 A 股投资全栈开源手册" \
+            --metadata author="Learn Economics Contributors"
+
+      - name: Determine Release Tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "Learn Economics ${{ steps.meta.outputs.tag }}（EPUB + PDF 电子书合集）"
+          body: |
+            自动打包发布的开源电子书合集（共 37 篇常青方法论 + 1 篇实时宏观快照 + 实战模板）：
+            - **EPUB 版**：推荐直接导入 **微信读书 / Apple Books / Kindle** 离线阅读
+            - **PDF 版**：适合电脑大屏或平板批注阅读
+            - **在线阅读与交互计算器**：https://rodson.github.io/learn-economics/
+          files: |
+            dist/经济学与A股投资学习笔记合集.epub
+            dist/经济学与A股投资学习笔记合集.pdf
