@@ -1,0 +1,23 @@
+name: 💡 新专题建议 / 工具需求 / 历史案例投稿
+description: 提议新增方法论专题、交互计算器功能或经典公司/周期复盘案例
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 新增交互计算器 / 排雷工具
+        - 新增方法论专题
+        - 经典历史公司 / 牛熊复盘案例
+        - 宏观看板数据源扩展
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 具体想法与痛点场景
+      placeholder: 这个专题或工具能解决投资者什么具体痛点？是否需要特定数学公式或数据源？
+    validations:
+      required: true

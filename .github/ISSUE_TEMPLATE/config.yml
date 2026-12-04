@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 实盘复盘、流派交流与开放讨论
+    url: https://github.com/rodson/learn-economics/discussions
+    about: 关于投资体系构建、宏观观察与个股方法论讨论，请移步 Discussions
+  - name: 📖 在线阅读站与交互式计算器
+    url: https://rodson.github.io/learn-economics/
+    about: 支持全文搜索、暗黑模式与五合一交互计算器

@@ -1,20 +1,20 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
+  srcDir: 'docs',
   base: '/learn-economics/',
   lang: 'zh-CN',
   title: 'Learn Economics',
   description: '写给理性投资者与程序员的宏观经济学与 A 股/港股投资全栈开源手册',
   lastUpdated: true,
   cleanUrls: true,
-  srcExclude: ['README.md', 'node_modules/**'],
   markdown: {
     math: true
   },
   head: [
     ['meta', { name: 'theme-color', content: '#10b981' }],
     ['meta', { property: 'og:title', content: 'Learn Economics · 宏观经济与 A 股投资全栈开源手册' }],
-    ['meta', { property: 'og:description', content: '37 篇常青方法论 + 1 篇实时宏观快照 + 交互式估值/两融/港股通计算器 + 可复制实盘模板' }]
+    ['meta', { property: 'og:description', content: '37 篇常青方法论 + 自动更新宏观看板 + 五合一投资计算器与财报排雷体检器 + 可复制实盘模板' }]
   ],
   themeConfig: {
     siteTitle: 'Learn Economics',
@@ -67,7 +67,7 @@ export default defineConfig({
     sidebarMenuLabel: '目录导航',
     darkModeSwitchLabel: '外观主题',
     editLink: {
-      pattern: 'https://github.com/rodson/learn-economics/edit/main/:path',
+      pattern: 'https://github.com/rodson/learn-economics/edit/main/docs/:path',
       text: '在 GitHub 上纠错或改进本页'
     },
     socialLinks: [
@@ -82,7 +82,7 @@ export default defineConfig({
         text: '🛠️ 实战工具与模板',
         collapsed: false,
         items: [
-          { text: '交互式投资计算器（四合一）', link: '/tools/投资计算器' },
+          { text: '交互式投资计算器（五合一）', link: '/tools/投资计算器' },
           { text: '个人投资宪章（IPS）模板', link: '/templates/个人投资宪章IPS模板' },
           { text: '股票核心假设监控卡片', link: '/templates/股票核心假设监控卡片' }
         ]

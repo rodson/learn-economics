@@ -1,0 +1,37 @@
+name: Update Live Macro Dashboard (FRED)
+
+on:
+  schedule:
+    # Every Monday at 00:15 UTC (08:15 UTC+8)
+    - cron: '15 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-macro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch FRED Series & Regenerate Dashboard
+        run: python3 scripts/update-macro-snapshot.py
+
+      - name: Commit Updated Snapshot If Changed
+        run: |
+          if git diff --quiet; then
+            echo "No macro updates detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/macro-dashboard.svg docs/assets/macro-latest.json docs/宏观数据与周期快照.md README.md
+          git commit -m "chore(macro): 自动更新 FRED 全球宏观数据与温度计看板"
+          git push

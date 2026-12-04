@@ -1,0 +1,19 @@
+name: 📝 内容勘误 / 规则更新
+description: 反馈数据过时、公式算例笔误、交易规则变化或错别字
+title: "[勘误] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: doc_path
+    attributes:
+      label: 涉及的文章或工具
+      placeholder: 例如：docs/港股通与离岸中资股实战避坑指南.md 或 五合一计算器
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题描述与正确参考依据
+      placeholder: 请说明原文位置、问题点，并附上权威来源链接（交易所公告 / FRED / 统计局等）
+    validations:
+      required: true
