@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="成交量实战去噪：破除「主力净流入」幻觉 × 锚定 VWAP × 五大微观失真">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">成交量实战去噪：破除「主力净流入」幻觉 × 锚定 VWAP × 五大微观失真</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">买一笔必有一笔卖出，全市场“资金净流入”在会计上恒等于零；看懂真实量价关系必须过滤本土微观失真</text>
+    <!-- Top Left: Myth Busting -->
+    <rect x="32" y="76" width="440" height="156" rx="12" fill="#2b1215" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#f87171" font-size="14" font-weight="700">❌ 破除行情软件第一伪概念：「主力资金净流入」</text>
+    <text x="50" y="126" fill="#e2e8f0" font-size="12">• 软件算法本质：仅仅是「主动吃卖盘的大单成交额 − 主动砸买盘大单」</text>
+    <text x="50" y="148" fill="#cbd5e1" font-size="11.5">• 致命漏洞 1：机构算法拆单（TWAP/VWAP）把大买单拆成几千笔小单，</text>
+    <text x="50" y="166" fill="#fca5a5" font-size="11.5">  软件反而显示“主力净流出、散户净流入”，实为机构悄悄吸筹！</text>
+    <text x="50" y="190" fill="#cbd5e1" font-size="11.5">• 致命漏洞 2：游资对倒大单扫货制造“天量主力净流入”引诱散户接盘</text>
+    <text x="50" y="214" fill="#94a3b8" font-size="11">结论：看换手率、量价配合与季报机构持仓，别迷信软件红绿净流入柱</text>
+
+    <!-- Top Right: Anchored VWAP -->
+    <rect x="488" y="76" width="440" height="156" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="506" y="102" fill="#34d399" font-size="14" font-weight="700">✅ 机构级量价工具：锚定成交量加权均价（Anchored VWAP）</text>
+    <text x="506" y="128" fill="#f8fafc" font-size="12.5" font-weight="700">VWAP = Σ(成交价 × 成交量) ÷ Σ(成交量)</text>
+    <text x="506" y="154" fill="#e2e8f0" font-size="12">• 起点锚定在：重大财报缺口日 / 阶段大底 / 历史大顶 / 政策反转日</text>
+    <text x="506" y="176" fill="#cbd5e1" font-size="11.5">• 物理含义：自关键事件以来，所有入场参与者的真实平均持仓成本线</text>
+    <text x="506" y="198" fill="#6ee7b7" font-size="11.5" font-weight="600">• 实盘威力：价格回踩锚定 VWAP 不破 = 资金共识强支撑；</text>
+    <text x="506" y="216" fill="#6ee7b7" font-size="11.5">  反弹至大顶锚定 VWAP 受阻 = 巨量套牢盘解套抛压区</text>
+
+    <!-- Bottom: 5 A-Share Microstructure Distortions -->
+    <rect x="32" y="250" width="896" height="158" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="52" y="276" fill="#38bdf8" font-size="14" font-weight="700">A 股成交量分析必须剔除的五大微观失真（防止把假量当真信号）</text>
+
+    <rect x="50" y="292" width="164" height="100" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="132" y="314" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">1. 一字涨跌停缩量</text>
+    <text x="60" y="336" fill="#cbd5e1" font-size="10.5">封死涨停无卖盘导致极度</text>
+    <text x="60" y="352" fill="#cbd5e1" font-size="10.5">缩量，这是极端强势而非</text>
+    <text x="60" y="368" fill="#cbd5e1" font-size="10.5">“量价背离”，勿机械套公式</text>
+
+    <rect x="224" y="292" width="164" height="100" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="306" y="314" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">2. 指数调样尾盘爆量</text>
+    <text x="234" y="336" fill="#cbd5e1" font-size="10.5">MSCI/沪深300 调样日最后</text>
+    <text x="234" y="352" fill="#cbd5e1" font-size="10.5">3 分钟被动基金机械成交，</text>
+    <text x="234" y="368" fill="#cbd5e1" font-size="10.5">不代表主动资金看多或看空</text>
+
+    <rect x="398" y="292" width="164" height="100" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="480" y="314" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">3. 高频量化刷量</text>
+    <text x="408" y="336" fill="#cbd5e1" font-size="10.5">小微盘量化 T0 换手拉高</text>
+    <text x="408" y="352" fill="#cbd5e1" font-size="10.5">名义成交额，需结合流通</text>
+    <text x="408" y="368" fill="#cbd5e1" font-size="10.5">市值换手率做跨年归一化</text>
+
+    <rect x="572" y="292" width="164" height="100" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="654" y="314" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">4. 限售股解禁换手</text>
+    <text x="582" y="336" fill="#cbd5e1" font-size="10.5">定增/原始股解禁期放巨量</text>
+    <text x="582" y="352" fill="#cbd5e1" font-size="10.5">往往是减持派发筹码，</text>
+    <text x="582" y="368" fill="#cbd5e1" font-size="10.5">必须优先查解禁日历</text>
+
+    <rect x="746" y="292" width="164" height="100" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="828" y="314" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">5. 自由流通盘口径</text>
+    <text x="756" y="336" fill="#cbd5e1" font-size="10.5">大股东持股 70% 的公司</text>
+    <text x="756" y="352" fill="#cbd5e1" font-size="10.5">表面换手 3% = 真实自由</text>
+    <text x="756" y="368" fill="#cbd5e1" font-size="10.5">流通盘换手高达 10%！</text>
+  </g>
+</svg>

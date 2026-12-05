@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="年报 15 分钟速读地图 × 八大财务排雷红灯红线全景图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">年报 15 分钟速读地图 × 八大财务排雷红灯红线全景图</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">先排雷、后研究：按「审计意见 → 现金流含金量 → 资产负债表藏雷点 → 附注关联交易」四步过滤 80% 财务雷</text>
+    <!-- 8 Red-Flag Cards in 2x4 Grid -->
+    <rect x="32" y="76" width="214" height="126" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="46" y="100" fill="#f87171" font-size="13" font-weight="700">1. 审计意见（一票否决）</text>
+    <text x="46" y="124" fill="#fca5a5" font-size="12" font-weight="700">红灯：任何非标意见</text>
+    <text x="46" y="146" fill="#cbd5e1" font-size="11">保留/否定/无法表示直接拉黑；</text>
+    <text x="46" y="164" fill="#cbd5e1" font-size="11">临近年报突击换小所高度警惕</text>
+    <text x="46" y="186" fill="#94a3b8" font-size="10.5">查：年报「审计报告」首页</text>
+
+    <rect x="259" y="76" width="214" height="126" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="273" y="100" fill="#fbbf24" font-size="13" font-weight="700">2. 营收收现比</text>
+    <text x="273" y="124" fill="#fde68a" font-size="12" font-weight="700">红灯：远低于含税基准</text>
+    <text x="273" y="146" fill="#cbd5e1" font-size="11">销售收现 ÷ 营收（制造基准 1.13）</text>
+    <text x="273" y="164" fill="#cbd5e1" font-size="11">长期 &lt;0.90 警惕压货赊销假收入</text>
+    <text x="273" y="186" fill="#94a3b8" font-size="10.5">查：现金流量表 + 利润表</text>
+
+    <rect x="486" y="76" width="214" height="126" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="500" y="100" fill="#fbbf24" font-size="13" font-weight="700">3. 净现比（OCF/净利）</text>
+    <text x="500" y="124" fill="#fde68a" font-size="12" font-weight="700">红灯：3年累计 &lt; 0.7</text>
+    <text x="500" y="146" fill="#cbd5e1" font-size="11">赚的利润没变成真现金进账，</text>
+    <text x="500" y="164" fill="#cbd5e1" font-size="11">而是堆在应收账款或存货里</text>
+    <text x="500" y="186" fill="#94a3b8" font-size="10.5">健康标杆：连续多年 ≥ 1.0</text>
+
+    <rect x="713" y="76" width="215" height="126" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="727" y="100" fill="#38bdf8" font-size="13" font-weight="700">4. 扣非含金量</text>
+    <text x="727" y="124" fill="#7dd3fc" font-size="12" font-weight="700">红灯：扣非/净利 &lt; 60%</text>
+    <text x="727" y="146" fill="#cbd5e1" font-size="11">剔除政府补助、卖房卖股权、</text>
+    <text x="727" y="164" fill="#cbd5e1" font-size="11">公允价值变动后的真实主业盈利</text>
+    <text x="727" y="186" fill="#94a3b8" font-size="10.5">估值务必以扣非净利为准</text>
+
+    <rect x="32" y="216" width="214" height="126" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="1.6"/>
+    <text x="46" y="240" fill="#f87171" font-size="13" font-weight="700">5. 存贷双高（头号大雷）</text>
+    <text x="46" y="264" fill="#fca5a5" font-size="12" font-weight="700">红灯：存款利率 &lt; 1%</text>
+    <text x="46" y="286" fill="#cbd5e1" font-size="11">账面百亿现金却高息(5%+)借债，</text>
+    <text x="46" y="304" fill="#cbd5e1" font-size="11">康美/康得新经典造假核爆信号</text>
+    <text x="46" y="326" fill="#94a3b8" font-size="10.5">算：利息收入÷货币资金</text>
+
+    <rect x="259" y="216" width="214" height="126" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.4"/>
+    <text x="273" y="240" fill="#c084fc" font-size="13" font-weight="700">6. 商誉占净资产</text>
+    <text x="273" y="264" fill="#e9d5ff" font-size="12" font-weight="700">红灯：商誉 / 净资产 ≥ 30%</text>
+    <text x="273" y="286" fill="#cbd5e1" font-size="11">跨界高溢价并购留下的定时炸弹，</text>
+    <text x="273" y="304" fill="#cbd5e1" font-size="11">业绩对赌一过极易巨额减值洗澡</text>
+    <text x="273" y="326" fill="#94a3b8" font-size="10.5">2018 A股商誉减值血洗教训</text>
+
+    <rect x="486" y="216" width="214" height="126" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="500" y="240" fill="#fbbf24" font-size="13" font-weight="700">7. 应收增速 − 营收增速</text>
+    <text x="500" y="264" fill="#fde68a" font-size="12" font-weight="700">红灯：差值 &gt; +20 pct</text>
+    <text x="500" y="286" fill="#cbd5e1" font-size="11">靠放宽账期给下游打白条冲营收，</text>
+    <text x="500" y="304" fill="#cbd5e1" font-size="11">同步核查 1 年以上长账龄坏账</text>
+    <text x="500" y="326" fill="#94a3b8" font-size="10.5">结合行业回款季节性交叉验证</text>
+
+    <rect x="713" y="216" width="215" height="126" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+    <text x="727" y="240" fill="#34d399" font-size="13" font-weight="700">8. 在建工程 &amp; 研发资本化</text>
+    <text x="727" y="264" fill="#6ee7b7" font-size="12" font-weight="700">红灯：占比≥60% / ≥40%</text>
+    <text x="727" y="286" fill="#cbd5e1" font-size="11">常年不转固藏折旧/利益输送；</text>
+    <text x="727" y="304" fill="#cbd5e1" font-size="11">高研发资本化把费用藏进无形资产</text>
+    <text x="727" y="326" fill="#94a3b8" font-size="10.5">对照保守龙头费用化政策</text>
+
+    <!-- Bottom Action Bar -->
+    <rect x="32" y="358" width="896" height="54" rx="10" fill="#0d221c" stroke="#10b981"/>
+    <text x="480" y="382" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">实操工具：本页下方已内嵌交互式「八大财务排雷体检器」，或运行 python3 scripts/quant/financial_redflag_cli.py --demo 一键体检</text>
+    <text x="480" y="401" text-anchor="middle" fill="#94a3b8" font-size="11">注：银行/保险/地产等金融与特殊行业有专属会计科目，详见《实战解剖 4：银行股 PB-ROE 与不良率排雷》</text>
+  </g>
+</svg>

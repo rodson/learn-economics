@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="美国非农就业（NFP）双调查架构、基准修正与萨姆规则失效边界">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">美国非农就业（NFP）双调查架构、基准修正与萨姆规则失效边界</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">每月第一个周五 20:30/21:30 发布：同时包含“企业调查（CES）”与“家庭调查（CPS）”，读懂分歧才能避免被标题数字戏耍</text>
+    <!-- Left: Establishment Survey -->
+    <rect x="32" y="78" width="424" height="168" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="50" y="104" fill="#38bdf8" font-size="14" font-weight="700">调查 A：企业调查（CES · 抽样约 12 万家企业）</text>
+    <text x="50" y="130" fill="#f8fafc" font-size="12.5" font-weight="600">产出核心指标：新增非农就业人数（NFP）+ 平均时薪</text>
+    <text x="50" y="154" fill="#cbd5e1" font-size="12">• 统计“岗位数”：一人打两份兼职算 2 个就业</text>
+    <text x="50" y="176" fill="#cbd5e1" font-size="12">• 含“生死模型”估算新成立/倒闭小企业，拐点容易高估</text>
+    <text x="50" y="198" fill="#fbbf24" font-size="11.5" font-weight="600">• 必须同步看：前两个月下修幅度 + 8月年度 QCEW 基准修正</text>
+    <text x="50" y="222" fill="#94a3b8" font-size="11">例：2024 年 8 月初步基准修正一次性下修 81.8 万个岗位</text>
+
+    <!-- Right: Household Survey -->
+    <rect x="504" y="78" width="424" height="168" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.6"/>
+    <text x="522" y="104" fill="#c084fc" font-size="14" font-weight="700">调查 B：家庭调查（CPS · 抽样约 6 万户家庭）</text>
+    <text x="522" y="130" fill="#f8fafc" font-size="12.5" font-weight="600">产出核心指标：失业率（U-3）+ 劳动参与率</text>
+    <text x="522" y="154" fill="#cbd5e1" font-size="12">• 统计“就业人数”：覆盖个体户/零工，一人打两份工只算 1 人</text>
+    <text x="522" y="176" fill="#cbd5e1" font-size="12">• 样本较小，单月波动噪音大，需看 3 个月移动平均</text>
+    <text x="522" y="198" fill="#34d399" font-size="11.5" font-weight="600">• 拆解失业率上升原因：是“企业裁员”还是“新移民/复工供给增加”？</text>
+    <text x="522" y="222" fill="#94a3b8" font-size="11">同样失业率 +0.5%，裁员驱动 = 衰退，供给扩张驱动 = 软着陆</text>
+
+    <!-- Middle VS badge -->
+    <circle cx="480" cy="162" r="20" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="480" y="167" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">VS</text>
+
+    <!-- Bottom: Sahm Rule & 3-Step Verification -->
+    <rect x="32" y="266" width="896" height="146" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.4"/>
+    <text x="52" y="294" fill="#34d399" font-size="14" font-weight="700">萨姆规则（Sahm Rule）与 2024 失效教训：交叉核验衰退真伪的三道滤网</text>
+    <text x="52" y="318" fill="#e2e8f0" font-size="12">经典触发定义：失业率 3 个月均值 − 过去 12 个月最低值 ≥ 0.50 个百分点（1960–2020 历史衰退命中率 100%）</text>
+
+    <rect x="52" y="334" width="272" height="62" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="66" y="356" fill="#fbbf24" font-size="12" font-weight="700">滤网 1：周度初请失业金</text>
+    <text x="66" y="376" fill="#cbd5e1" font-size="11.5">真实裁员潮必然伴随初请人数突破</text>
+    <text x="66" y="390" fill="#cbd5e1" font-size="11.5">30 万+ 并持续上行（高频防误判）</text>
+
+    <rect x="344" y="334" width="272" height="62" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="358" y="356" fill="#38bdf8" font-size="12" font-weight="700">滤网 2：永久性失业占比</text>
+    <text x="358" y="376" fill="#cbd5e1" font-size="11.5">区分“临时休假/新入劳动力”与</text>
+    <text x="358" y="390" fill="#cbd5e1" font-size="11.5">“永久性裁员（Permanent Losers）”</text>
+
+    <rect x="636" y="334" width="272" height="62" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="650" y="356" fill="#34d399" font-size="12" font-weight="700">滤网 3：信用利差 + 工时</text>
+    <text x="650" y="376" fill="#cbd5e1" font-size="11.5">每周工时缩短 + HY 信用利差走阔</text>
+    <text x="650" y="390" fill="#cbd5e1" font-size="11.5">共振才确认真实衰退（2024 未共振）</text>
+  </g>
+</svg>

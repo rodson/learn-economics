@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="企业护城河五大结构性支柱 vs 五大最常见「伪护城河」陷阱">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">企业护城河五大结构性支柱 vs 五大最常见「伪护城河」陷阱</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">护城河的唯一客观检验标准：能否长期维持超越资本成本的高 ROIC，并在同行疯狂模仿下依然守住超额利润</text>
+    <!-- Left: 5 True Moats -->
+    <rect x="32" y="76" width="456" height="332" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#34d399" font-size="14.5" font-weight="700">✅ 五类经得起时间检验的真护城河</text>
+
+    <rect x="50" y="118" width="420" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="64" y="138" fill="#6ee7b7" font-size="12.5" font-weight="700">1. 网络效应（最宽）</text>
+    <text x="64" y="156" fill="#cbd5e1" font-size="11.5">用户越多对每个用户价值越大（微信、Visa、交易所）</text>
+
+    <rect x="50" y="174" width="420" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="64" y="194" fill="#6ee7b7" font-size="12.5" font-weight="700">2. 高转换成本（最稳）</text>
+    <text x="64" y="212" fill="#cbd5e1" font-size="11.5">替换供应商面临巨额学习/停机/数据迁移风险（ERP、工控、医疗设备）</text>
+
+    <rect x="50" y="230" width="420" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="64" y="250" fill="#6ee7b7" font-size="12.5" font-weight="700">3. 无形资产（品牌溢价 / 专利 / 特许牌照）</text>
+    <text x="64" y="268" fill="#cbd5e1" font-size="11.5">检验标准：能否真正提价且销量不掉（真品牌 ≠ 仅仅知名度高）</text>
+
+    <rect x="50" y="286" width="420" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="64" y="306" fill="#6ee7b7" font-size="12.5" font-weight="700">4. 结构性成本优势</text>
+    <text x="64" y="324" fill="#cbd5e1" font-size="11.5">独特资源禀赋/极致流程密度（大型水电、低成本矿山、极致履约网）</text>
+
+    <rect x="50" y="342" width="420" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="64" y="362" fill="#6ee7b7" font-size="12.5" font-weight="700">5. 有效规模（自然垄断）</text>
+    <text x="64" y="380" fill="#cbd5e1" font-size="11.5">细分市场容量有限，第二家硬挤进来大家一起亏钱（港口、铁路、核电）</text>
+
+    <!-- Right: 5 Fake Moats -->
+    <rect x="504" y="76" width="424" height="332" rx="12" fill="#2b1215" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="522" y="102" fill="#f87171" font-size="14.5" font-weight="700">❌ 五大最容易让人高位接盘的「伪护城河」</text>
+
+    <rect x="522" y="118" width="388" height="48" rx="8" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.5"/>
+    <text x="536" y="138" fill="#fca5a5" font-size="12.5" font-weight="700">伪 1：一时爆款产品（无复购壁垒）</text>
+    <text x="536" y="156" fill="#cbd5e1" font-size="11.5">网红消费/单一爆款游戏，生命周期短、极易被新潮流颠覆</text>
+
+    <rect x="522" y="174" width="388" height="48" rx="8" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.5"/>
+    <text x="536" y="194" fill="#fca5a5" font-size="12.5" font-weight="700">伪 2：高市场份额 ≠ 护城河</text>
+    <text x="536" y="212" fill="#cbd5e1" font-size="11.5">诺基亚、航空、光伏组件龙头份额再高，技术迭代/价格战照样巨亏</text>
+
+    <rect x="522" y="230" width="388" height="48" rx="8" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.5"/>
+    <text x="536" y="250" fill="#fca5a5" font-size="12.5" font-weight="700">伪 3：没有定价权的“纯知名度”</text>
+    <text x="536" y="268" fill="#cbd5e1" font-size="11.5">人人都知道但一涨价消费者就换竞品，只是花钱砸出来的广告费</text>
+
+    <rect x="522" y="286" width="388" height="48" rx="8" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.5"/>
+    <text x="536" y="306" fill="#fca5a5" font-size="12.5" font-weight="700">伪 4：依赖单一明星 CEO 个人魅力</text>
+    <text x="536" y="324" fill="#cbd5e1" font-size="11.5">能力绑在个人而非组织制度与资产上，高管离任即价值蒸发</text>
+
+    <rect x="522" y="342" width="388" height="48" rx="8" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.5"/>
+    <text x="536" y="362" fill="#fca5a5" font-size="12.5" font-weight="700">伪 5：靠烧补贴/并购堆出来的高增速</text>
+    <text x="536" y="380" fill="#cbd5e1" font-size="11.5">补贴一停用户就跑；含商誉 ROIC 极低，并购商誉迟早暴雷减值</text>
+  </g>
+</svg>

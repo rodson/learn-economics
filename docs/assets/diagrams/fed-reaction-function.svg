@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="美联储双目标决策矩阵（通胀 vs 就业）：四大情景出牌顺序">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">美联储双目标决策矩阵（通胀 vs 就业）：四大情景出牌顺序</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">法定双重使命：物价稳定（核心 PCE ≈ 2%）与充分就业；当两大目标冲突时，谁偏离目标更远、谁就握有优先权</text>
+    <!-- Axes labels -->
+    <text x="480" y="88" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">↑ 通胀高于目标且具粘性（核心 PCE &gt; 2.5%）</text>
+    <text x="480" y="424" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">↓ 通胀温和回落至目标区（核心 PCE ≤ 2.2%）</text>
+    <text x="38" y="252" fill="#34d399" font-size="12.5" font-weight="700">← 就业强劲</text>
+    <text x="922" y="252" text-anchor="end" fill="#fbbf24" font-size="12.5" font-weight="700">就业降温/衰退 →</text>
+
+    <!-- 2x2 Quadrant Cards -->
+    <!-- Top Left: Overheating -->
+    <rect x="115" y="102" width="352" height="142" rx="12" fill="#2b1215" stroke="#ef4444" stroke-width="1.6"/>
+    <text x="135" y="128" fill="#f87171" font-size="14" font-weight="700">① 经济过热（高通胀 + 强就业）</text>
+    <text x="135" y="152" fill="#fca5a5" font-size="12.5" font-weight="700">联储出牌：果断加息 / Higher for Longer</text>
+    <text x="135" y="176" fill="#e2e8f0" font-size="11.5">• 例：2022–2023 年激进加息 525 bp</text>
+    <text x="135" y="198" fill="#cbd5e1" font-size="11.5">• 信号权重：核心 CPI/PCE 环比 &gt; 薪资 &gt; 非农</text>
+    <text x="135" y="220" fill="#94a3b8" font-size="11">• 市场：杀估值，现金/短债/美元相对抗跌</text>
+
+    <!-- Top Right: Stagflation -->
+    <rect x="493" y="102" width="352" height="142" rx="12" fill="#23180c" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="513" y="128" fill="#fbbf24" font-size="14" font-weight="700">② 滞胀三体难题（高通胀 + 弱就业）★最棘手</text>
+    <text x="513" y="152" fill="#fde68a" font-size="12.5" font-weight="700">联储出牌：观望拖延 → 先保通胀信誉，除非失业失控</text>
+    <text x="513" y="176" fill="#e2e8f0" font-size="11.5">• 例：1970s 沃尔克时刻 / 2025–2026 关税与能源粘性</text>
+    <text x="513" y="198" fill="#cbd5e1" font-size="11.5">• 降息怕二次通胀，加息怕硬着陆，政策空间锁死</text>
+    <text x="513" y="220" fill="#94a3b8" font-size="11">• 市场：波动剧烈，大宗/黄金/防御高股息抗压</text>
+
+    <!-- Bottom Left: Goldilocks -->
+    <rect x="115" y="262" width="352" height="142" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.6"/>
+    <text x="135" y="288" fill="#34d399" font-size="14" font-weight="700">③ 金发姑娘（低通胀 + 强就业）★风险资产天堂</text>
+    <text x="135" y="312" fill="#6ee7b7" font-size="12.5" font-weight="700">联储出牌：预防式温和降息（1995 / 2019 / 2024秋）</text>
+    <text x="135" y="336" fill="#e2e8f0" font-size="11.5">• 实际利率无需维持过高，缓慢向中性利率 r* 回归</text>
+    <text x="135" y="358" fill="#cbd5e1" font-size="11.5">• 盈利韧性 + 贴现率缓降 = 股市最容易走慢牛</text>
+    <text x="135" y="380" fill="#94a3b8" font-size="11">• 市场：成长股、宽基指数与信用债全面受益</text>
+
+    <!-- Bottom Right: Recession -->
+    <rect x="493" y="262" width="352" height="142" rx="12" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="513" y="288" fill="#38bdf8" font-size="14" font-weight="700">④ 衰退通缩（低通胀 + 就业崩塌）</text>
+    <text x="513" y="312" fill="#7dd3fc" font-size="11.5" font-weight="700">联储出牌：衰退式暴力降息（50bp+）+ 停止 QT / 重启 QE</text>
+    <text x="513" y="336" fill="#e2e8f0" font-size="11.5">• 例：2001、2008、2020 年紧急降息救市</text>
+    <text x="513" y="358" fill="#cbd5e1" font-size="11.5">• 注意：衰退式降息初期股市常先大跌（EPS 下修压过降息）</text>
+    <text x="513" y="380" fill="#94a3b8" font-size="11">• 市场：长久期国债大牛市，权益等待信用利差见顶再抄底</text>
+  </g>
+</svg>

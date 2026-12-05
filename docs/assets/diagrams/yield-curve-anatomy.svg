@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="美债收益率曲线拆解、三种核心形态与牛陡/熊陡信号含义">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">美债收益率曲线拆解、三种核心形态与牛陡/熊陡信号含义</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">10Y 美债名义利率 = 未来 10 年预期政策利率均值 + 期限溢价（Term Premium） = 实际利率 (TIPS) + 通胀预期</text>
+    <!-- Left: Yield Curve Shapes -->
+    <rect x="32" y="76" width="466" height="332" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="50" y="102" fill="#f8fafc" font-size="14" font-weight="700">美债收益率曲线三大经典形态（2Y → 10Y → 30Y）</text>
+    <line x1="76" y1="336" x2="466" y2="336" stroke="#475569" stroke-width="1.5"/>
+    <line x1="76" y1="126" x2="76" y2="336" stroke="#475569" stroke-width="1.5"/>
+    <text x="112" y="354" text-anchor="middle" fill="#94a3b8" font-size="11">3M</text>
+    <text x="200" y="354" text-anchor="middle" fill="#94a3b8" font-size="11">2Y (政策锚)</text>
+    <text x="322" y="354" text-anchor="middle" fill="#94a3b8" font-size="11">10Y (估值锚)</text>
+    <text x="436" y="354" text-anchor="middle" fill="#94a3b8" font-size="11">30Y (财政锚)</text>
+
+    <!-- Normal curve (green) -->
+    <path d="M 96 296 Q 210 250 322 222 T 448 198" fill="none" stroke="#10b981" stroke-width="3"/>
+    <text x="454" y="196" fill="#34d399" font-size="11.5" font-weight="700">正向</text>
+    <!-- Flat curve (amber) -->
+    <path d="M 96 232 Q 210 228 322 226 T 448 224" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6,4"/>
+    <text x="454" y="229" fill="#fbbf24" font-size="11.5" font-weight="700">平坦</text>
+    <!-- Inverted curve (red) -->
+    <path d="M 96 154 Q 200 176 322 216 T 448 206" fill="none" stroke="#ef4444" stroke-width="3"/>
+    <text x="102" y="144" fill="#f87171" font-size="11.5" font-weight="700">倒挂（2Y &gt; 10Y：紧缩末期预警）</text>
+
+    <rect x="52" y="366" width="426" height="32" rx="6" fill="#1e293b"/>
+    <text x="265" y="386" text-anchor="middle" fill="#cbd5e1" font-size="11.5">关键警示：衰退往往不是在“倒挂最深时”爆发，而是在倒挂解除转“牛陡”后</text>
+
+    <!-- Right: Bull Steepener vs Bear Steepener + Duration -->
+    <rect x="516" y="76" width="412" height="160" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="534" y="102" fill="#38bdf8" font-size="14" font-weight="700">解除倒挂的两种截然不同走法（陡峭化）</text>
+    <rect x="534" y="116" width="182" height="106" rx="8" fill="#0d221c" stroke="#10b981"/>
+    <text x="625" y="138" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">牛陡（Bull Steepener）</text>
+    <text x="544" y="160" fill="#e2e8f0" font-size="11">2Y 暴跌速度 &gt; 10Y 下跌</text>
+    <text x="544" y="178" fill="#cbd5e1" font-size="11">含义：市场抢跑衰退降息</text>
+    <text x="544" y="198" fill="#6ee7b7" font-size="11" font-weight="600">短/中债大涨，警惕股市补跌</text>
+
+    <rect x="728" y="116" width="182" height="106" rx="8" fill="#2b1215" stroke="#ef4444"/>
+    <text x="819" y="138" text-anchor="middle" fill="#f87171" font-size="12.5" font-weight="700">熊陡（Bear Steepener）</text>
+    <text x="738" y="160" fill="#e2e8f0" font-size="11">10Y/30Y 飙升 &gt; 2Y 变动</text>
+    <text x="738" y="178" fill="#cbd5e1" font-size="11">含义：通胀再起或发债溢价</text>
+    <text x="738" y="198" fill="#fca5a5" font-size="11" font-weight="600">长债与高估值成长股双杀</text>
+
+    <rect x="516" y="252" width="412" height="156" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.4"/>
+    <text x="534" y="278" fill="#c084fc" font-size="14" font-weight="700">债券价格对利率的敏感度：久期（Duration）与凸性</text>
+    <text x="534" y="304" fill="#f8fafc" font-size="12.5" font-weight="600">价格变动 ≈ − 修正久期 × Δy  +  ½ × 凸性 × (Δy)²</text>
+    <text x="534" y="330" fill="#cbd5e1" font-size="11.5">• 2Y 短债（久期 ~1.9）：利率 +1%，净值仅跌约 −1.9%</text>
+    <text x="534" y="352" fill="#cbd5e1" font-size="11.5">• 30Y 超长债/TLT（久期 ~17）：利率 +1%，净值暴跌 −17%！</text>
+    <text x="534" y="376" fill="#fbbf24" font-size="11.5" font-weight="600">• 实盘铁律：赌超长债本质是做高波动利率趋势交易，而非稳健固收</text>
+  </g>
+</svg>

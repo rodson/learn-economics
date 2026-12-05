@@ -15,6 +15,8 @@ description: "深度拆解 MACD 快慢线 DIF 速度与柱状图加速度含义�
 
 ---
 
+![MACD物理结构拆解：DIF、DEA、红绿柱与顶背离](./assets/diagrams/macd-anatomy.svg)
+
 ## 一、MACD的基本原理
 
 MACD（Moving Average Convergence Divergence，指数平滑异同移动平均线）由 Gerald Appel 在 1970 年代后期提出，柱状图由 Thomas Aspray 在 1986 年加入。它由三部分组成：

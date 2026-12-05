@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="黄金定价双框架：10Y TIPS 实际利率（传统锚）vs 全球央行购金（2022 后新锚）">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">黄金定价双框架：10Y TIPS 实际利率（传统锚）vs 全球央行购金（2022 后新锚）</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">黄金本身不生息，其定价本质是“持有黄金的机会成本（美债实际利率）”与“法币/主权信用对冲需求”的动态博弈</text>
+    <!-- Left: Traditional Anchor -->
+    <rect x="32" y="76" width="430" height="218" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">传统定价锚（2006–2021 高度负相关）</text>
+    <text x="50" y="126" fill="#f8fafc" font-size="13" font-weight="600">10Y TIPS 实际利率 ↓  ⟹  黄金价格 ↑</text>
+    <text x="50" y="152" fill="#cbd5e1" font-size="12">• 实际利率 = 名义美债利率 − 通胀预期</text>
+    <text x="50" y="174" fill="#cbd5e1" font-size="12">• 实际利率越高，持有零息黄金的机会成本越大</text>
+    <text x="50" y="196" fill="#cbd5e1" font-size="12">• 主力边际买家：欧美黄金 ETF（GLD）金融配置盘</text>
+    <rect x="50" y="216" width="394" height="62" rx="8" fill="#172033" stroke="#334155"/>
+    <text x="64" y="238" fill="#7dd3fc" font-size="11.5" font-weight="700">历史大背离警醒（2022–2025）</text>
+    <text x="64" y="258" fill="#cbd5e1" font-size="11">10Y TIPS 从 −1% 暴涨至 +2.2%+，按旧模型金价应腰斩至 $1,100，</text>
+    <text x="64" y="272" fill="#fbbf24" font-size="11" font-weight="600">但黄金反而创下历史新高 → 必须引入右侧「新锚」！</text>
+
+    <!-- Right: New Structural Anchor -->
+    <rect x="488" y="76" width="440" height="218" rx="12" fill="#1e1b10" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="506" y="102" fill="#fbbf24" font-size="14" font-weight="700">2022 后结构性新锚（主权信用与去美元化）</text>
+    <text x="506" y="126" fill="#fef3c7" font-size="13" font-weight="600">全球央行连续年购金 &gt;1,000 吨 + 美国债务赤字</text>
+    <text x="506" y="152" fill="#e2e8f0" font-size="12">• 俄乌冲突后冻结外汇储备 → 央行视黄金为“无对手盘风险资产”</text>
+    <text x="506" y="174" fill="#e2e8f0" font-size="12">• 美国财政主导与巨额债务赤字削弱长端美债信用锚</text>
+    <text x="506" y="196" fill="#e2e8f0" font-size="12">• 新兴市场居民避险与人民币计价黄金额外含汇率缓冲</text>
+    <rect x="506" y="216" width="404" height="62" rx="8" fill="#291f0d" stroke="#f59e0b"/>
+    <text x="520" y="238" fill="#fcd34d" font-size="11.5" font-weight="700">双锚共振法则</text>
+    <text x="520" y="258" fill="#e2e8f0" font-size="11">• 央行购金托底长趋势；实际利率与美元波动制造阶段性 10%–20% 回调</text>
+    <text x="520" y="272" fill="#34d399" font-size="11" font-weight="600">• 两者同向（央行续买 + 美联储真降息）= 最强主升浪</text>
+
+    <!-- Bottom Allocation Discipline -->
+    <rect x="32" y="314" width="896" height="96" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="52" y="340" fill="#34d399" font-size="14" font-weight="700">个人投资者黄金实战三步纪律（绝不重仓赌顶底、也绝不买高溢价首饰金）</text>
+    <text x="52" y="366" fill="#e2e8f0" font-size="12">① 定比例（总资产 5%–15% 战略压舱石） → ② 选低费率工具（国内黄金 ETF 0.15%–0.5% / 银行积存金） → ③ 回调分批 + 年度再平衡</text>
+    <text x="52" y="390" fill="#94a3b8" font-size="11.5">提示：黄金矿业股 ≠ 黄金（含股市 Beta、矿难、成本通胀与增发摊薄风险），配置避险底仓请优先用现货黄金 ETF</text>
+  </g>
+</svg>

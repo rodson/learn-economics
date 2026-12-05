@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="低噪音个人投研操作系统：信息金字塔 → 30–50 股票池 → Beta/Alpha 归因闭环">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">低噪音个人投研操作系统：信息金字塔 → 30–50 股票池 → Beta/Alpha 归因闭环</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">90% 的日常盘中资讯是情绪噪音；用工程化工作流把精力集中在财报原文、核心池跟踪与年度收益拆解上</text>
+    <!-- Left: Information Pyramid -->
+    <rect x="32" y="76" width="286" height="332" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="175" y="102" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">① 去噪信息金字塔</text>
+
+    <polygon points="175,118 245,190 105,190" fill="#10b981" fill-opacity="0.32" stroke="#10b981" stroke-width="1.6"/>
+    <text x="175" y="164" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">一级信源 (70%精力)</text>
+    <text x="175" y="181" text-anchor="middle" fill="#a7f3d0" font-size="10">年报 · 公告 · 纪要 · 官数</text>
+
+    <polygon points="105,196 245,196 278,266 72,266" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="175" y="226" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700">二级加工 (25%精力)</text>
+    <text x="175" y="246" text-anchor="middle" fill="#93c5fd" font-size="10.5">行业深度研报 · 产业链数据</text>
+
+    <polygon points="72,272 278,272 302,340 48,340" fill="#ef4444" fill-opacity="0.20" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="175" y="302" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">三级噪音 (≤5% · 主动屏蔽)</text>
+    <text x="175" y="322" text-anchor="middle" fill="#fca5a5" font-size="10.5">盘中弹窗 · 股吧情绪 · 标题党小作文</text>
+
+    <text x="175" y="372" text-anchor="middle" fill="#cbd5e1" font-size="11">四类藏宝公告：股权激励底牌 · 注销回购</text>
+    <text x="175" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">定增募投产能 · 大股东增减持承诺</text>
+
+    <!-- Middle: Layered Pool -->
+    <rect x="337" y="76" width="286" height="332" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="480" y="102" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">② 分层股票池与卡片管理</text>
+
+    <rect x="355" y="122" width="250" height="72" rx="10" fill="#0d221c" stroke="#10b981"/>
+    <text x="480" y="146" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">持仓层（5 – 12 只核心标的）</text>
+    <text x="480" y="168" text-anchor="middle" fill="#e2e8f0" font-size="11.5">每只必配 1 页《核心假设监控卡片》</text>
+    <text x="480" y="185" text-anchor="middle" fill="#94a3b8" font-size="10.5">财报季逐项核对假设兑现 vs 证伪红线</text>
+
+    <rect x="355" y="206" width="250" height="72" rx="10" fill="#172033" stroke="#38bdf8"/>
+    <text x="480" y="230" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">备选击球池（15 – 25 只）</text>
+    <text x="480" y="252" text-anchor="middle" fill="#e2e8f0" font-size="11.5">质地已过关，唯独嫌贵 → 挂理想买价</text>
+    <text x="480" y="269" text-anchor="middle" fill="#94a3b8" font-size="10.5">大盘暴跌错杀时从容拔枪，绝不临时选股</text>
+
+    <rect x="355" y="290" width="250" height="72" rx="10" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="480" y="314" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">行业观察与反例池（10 – 15 只）</text>
+    <text x="480" y="336" text-anchor="middle" fill="#e2e8f0" font-size="11.5">盯龙头竞品、上游原材料与周期拐点</text>
+    <text x="480" y="353" text-anchor="middle" fill="#94a3b8" font-size="10.5">交叉验证持仓护城河是否遭侵蚀</text>
+
+    <text x="480" y="388" text-anchor="middle" fill="#6ee7b7" font-size="11">模板见：docs/templates/股票核心假设监控卡片.md</text>
+
+    <!-- Right: Attribution & Error Log -->
+    <rect x="642" y="76" width="286" height="332" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="785" y="102" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="700">③ 年度收益归因与错题进化</text>
+
+    <rect x="660" y="122" width="250" height="106" rx="10" fill="#1a1326" stroke="#a855f7"/>
+    <text x="785" y="146" text-anchor="middle" fill="#e9d5ff" font-size="12.5" font-weight="700">总收益 = 大盘 Beta + 风格 + 真 Alpha</text>
+    <text x="674" y="170" fill="#cbd5e1" font-size="11.5">• 别把牛市大盘普涨 30% 当成自己股神</text>
+    <text x="674" y="190" fill="#cbd5e1" font-size="11.5">• 连续 3 年跑输沪深300/标普500 →</text>
+    <text x="674" y="208" fill="#fbbf24" font-size="11.5" font-weight="600">  诚实将 70%+ 仓位切回低费宽基 ETF！</text>
+
+    <rect x="660" y="242" width="250" height="122" rx="10" fill="#111827" stroke="#334155"/>
+    <text x="785" y="264" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">决策质量 × 盈亏结果 四象限</text>
+    <text x="674" y="288" fill="#34d399" font-size="11.5">• 逻辑对 + 赚钱：复制并写进 SOP</text>
+    <text x="674" y="308" fill="#38bdf8" font-size="11.5">• 逻辑对 + 亏钱：正常概率，坚持纪律</text>
+    <text x="674" y="328" fill="#fbbf24" font-size="11.5">• 逻辑错 + 赚钱：最危险！靠运气迟早还</text>
+    <text x="674" y="348" fill="#f87171" font-size="11.5">• 逻辑错 + 亏钱：写进《交易日志》红线</text>
+
+    <text x="785" y="388" text-anchor="middle" fill="#c084fc" font-size="11">表格见：交易日志与年度收益归因表.csv</text>
+  </g>
+</svg>

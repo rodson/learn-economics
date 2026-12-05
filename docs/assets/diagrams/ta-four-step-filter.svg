@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="技术分析实战四步过滤系统：先定趋势 → 再找时机 → 量能确认 → 止损风控">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">技术分析实战四步过滤系统：先定趋势 → 再找时机 → 量能确认 → 止损风控</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">单一指标永远存在震荡市/单边市失效边界；专业交易员用“多维度互补过滤”而非堆砌十个同质指标</text>
+    <!-- 4 Step Horizontal Pipeline -->
+    <rect x="32" y="84" width="204" height="214" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="134" y="112" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Step 1 · 先定大趋势</text>
+    <text x="134" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">顺大势，逆小势</text>
+    <line x1="48" y1="144" x2="220" y2="144" stroke="#334155"/>
+    <text x="46" y="168" fill="#e2e8f0" font-size="12" font-weight="600">核心工具：</text>
+    <text x="46" y="188" fill="#7dd3fc" font-size="11.5">• 200 日 / 60 日均线方向</text>
+    <text x="46" y="208" fill="#7dd3fc" font-size="11.5">• MACD 零轴上/下体制</text>
+    <text x="46" y="236" fill="#cbd5e1" font-size="11">过滤：均线空头排列时，</text>
+    <text x="46" y="254" fill="#fca5a5" font-size="11">禁止盲目接飞刀抄底！</text>
+    <text x="46" y="282" fill="#94a3b8" font-size="10.5">失效区：无方向窄幅横盘</text>
+
+    <line x1="236" y1="190" x2="260" y2="190" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="264" y="84" width="204" height="214" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.6"/>
+    <text x="366" y="112" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="700">Step 2 · 再找入场点</text>
+    <text x="366" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">找高赔率回踩/突破</text>
+    <line x1="280" y1="144" x2="452" y2="144" stroke="#334155"/>
+    <text x="278" y="168" fill="#e2e8f0" font-size="12" font-weight="600">核心工具：</text>
+    <text x="278" y="188" fill="#d8b4fe" font-size="11.5">• RSI 牛熊漂移支撑位</text>
+    <text x="278" y="208" fill="#d8b4fe" font-size="11.5">• 布林带 Squeeze 突破</text>
+    <text x="278" y="236" fill="#cbd5e1" font-size="11">作用：避免在乖离率过大、</text>
+    <text x="278" y="254" fill="#fcd34d" font-size="11">情绪最狂热时追高站岗</text>
+    <text x="278" y="282" fill="#94a3b8" font-size="10.5">失效区：强单边指标钝化</text>
+
+    <line x1="468" y1="190" x2="492" y2="190" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="496" y="84" width="204" height="214" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="598" y="112" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Step 3 · 量能做验证</text>
+    <text x="598" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">真资金 vs 假突破</text>
+    <line x1="512" y1="144" x2="684" y2="144" stroke="#334155"/>
+    <text x="510" y="168" fill="#e2e8f0" font-size="12" font-weight="600">核心工具：</text>
+    <text x="510" y="188" fill="#fde68a" font-size="11.5">• 突破放量 / 回踩缩量</text>
+    <text x="510" y="208" fill="#fde68a" font-size="11.5">• 锚定 VWAP 机构成本线</text>
+    <text x="510" y="236" fill="#cbd5e1" font-size="11">剔除：指数调样尾盘爆量、</text>
+    <text x="510" y="254" fill="#cbd5e1" font-size="11">涨停板缩量与减持对倒失真</text>
+    <text x="510" y="282" fill="#94a3b8" font-size="10.5">量在价先，拒绝无量诱多</text>
+
+    <line x1="700" y1="190" x2="724" y2="190" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <rect x="728" y="84" width="200" height="214" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.8"/>
+    <text x="828" y="112" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Step 4 · 以损定仓</text>
+    <text x="828" y="132" text-anchor="middle" fill="#a7f3d0" font-size="11">先算最坏亏多少</text>
+    <line x1="744" y1="144" x2="912" y2="144" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="742" y="168" fill="#e2e8f0" font-size="12" font-weight="600">铁律公式：</text>
+    <text x="742" y="190" fill="#6ee7b7" font-size="11.5" font-weight="700">股数 = 最大允许亏损 ÷</text>
+    <text x="742" y="208" fill="#6ee7b7" font-size="11.5" font-weight="700">       (买入价 − 止损价)</text>
+    <text x="742" y="236" fill="#cbd5e1" font-size="11">单笔风险锁死在总资金</text>
+    <text x="742" y="254" fill="#34d399" font-size="11.5" font-weight="700">1%–2% 以内，永不死扛</text>
+    <text x="742" y="282" fill="#94a3b8" font-size="10.5">工具：计算器 Tab 4</text>
+
+    <!-- Bottom Anti-Pattern Warning -->
+    <rect x="32" y="318" width="896" height="90" rx="12" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="52" y="344" fill="#fbbf24" font-size="13.5" font-weight="700">⚠️ 新手最常见误区：多重共线性（把 5 个同质指标叠在一起制造“虚假共振”）</text>
+    <text x="52" y="368" fill="#e2e8f0" font-size="12">• MACD、均线金叉、TRIX 本质全是价格均线衍生物——同时看涨不代表 3 倍胜率，只代表同源信号重复念了 3 遍</text>
+    <text x="52" y="390" fill="#cbd5e1" font-size="12">• 正确组合：1 个趋势指标（均线/MACD）+ 1 个震荡/波动指标（RSI/布林带）+ 1 个成交量结构（VWAP）+ 1 个仓位止损纪律</text>
+  </g>
+</svg>

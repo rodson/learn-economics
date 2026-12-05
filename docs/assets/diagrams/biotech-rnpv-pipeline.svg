@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="亏损期成长股理性定价双引擎：创新药 rNPV 管线漏斗 × SaaS 40 法则">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">亏损期成长股理性定价双引擎：创新药 rNPV 管线漏斗 × SaaS 40 法则</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">PE 失效不等于可以闭眼讲故事！先查「现金跑道 &amp;gt;3 年」生存底线，再用概率折现与终局毛利率反推真实估值</text>
+    <!-- Left: Biotech rNPV Funnel -->
+    <rect x="32" y="76" width="446" height="332" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#c084fc" font-size="14" font-weight="700">引擎 A：未盈利创新药（18A）rNPV 临床成功概率漏斗</text>
+    <text x="50" y="122" fill="#94a3b8" font-size="11.5">管线 rNPV = 峰期销售估值 × 临床成功概率 (PoS) − 剩余研发投入</text>
+
+    <rect x="52" y="138" width="406" height="40" rx="8" fill="#2b1215" stroke="#ef4444"/>
+    <text x="255" y="163" text-anchor="middle" fill="#fecaca" font-size="12.5" font-weight="700">临床 I 期（安全性）：综合上市成功率 PoS ≈ 10%–15%</text>
+
+    <rect x="86" y="188" width="338" height="40" rx="8" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="255" y="213" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="700">临床 II 期（初步疗效）：PoS ≈ 25%–35%</text>
+
+    <rect x="120" y="238" width="270" height="40" rx="8" fill="#172033" stroke="#38bdf8"/>
+    <text x="255" y="263" text-anchor="middle" fill="#e0f2fe" font-size="12.5" font-weight="700">临床 III 期（确证大样本）：PoS ≈ 55%–65%</text>
+
+    <rect x="154" y="288" width="202" height="40" rx="8" fill="#0d221c" stroke="#10b981" stroke-width="1.6"/>
+    <text x="255" y="313" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">NDA 获批上市 / 出海 BD 放量</text>
+
+    <rect x="52" y="340" width="406" height="54" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="66" y="362" fill="#fbbf24" font-size="11.5" font-weight="700">排雷红线 1：先算现金跑道 = 非受限现金 ÷ 年烧钱额</text>
+    <text x="66" y="382" fill="#cbd5e1" font-size="10.5">跑道 &lt;1.5 年极易被迫地板价配售；优选 EV 低于管线 rNPV 错杀机会</text>
+
+    <!-- Right: SaaS & Hard Tech Rule of 40 + Implied Steady PE -->
+    <rect x="496" y="76" width="432" height="332" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="514" y="102" fill="#38bdf8" font-size="14" font-weight="700">引擎 B：软件 SaaS / 硬科技——终局 PE 与 Rule of 40</text>
+    <text x="514" y="122" fill="#94a3b8" font-size="11.5">同样 8 倍 EV/Sales，毛利率不同导致隐含稳态 PE 相差 4 倍！</text>
+
+    <rect x="514" y="138" width="396" height="72" rx="10" fill="#0d221c" stroke="#10b981"/>
+    <text x="530" y="160" fill="#34d399" font-size="12.5" font-weight="700">✅ 真标准化软件/芯片龙头（毛利 80%+ → 稳态净利 28%）</text>
+    <text x="530" y="182" fill="#e2e8f0" font-size="12">8x EV/Sales ÷ 28% = 隐含稳态 PE 仅 28.6x</text>
+    <text x="530" y="200" fill="#6ee7b7" font-size="11">叠加 Rule of 40（营收增速 + FCF率 &gt; 40%）→ 优质复利成长</text>
+
+    <rect x="514" y="220" width="396" height="72" rx="10" fill="#2b1215" stroke="#ef4444"/>
+    <text x="530" y="242" fill="#f87171" font-size="12.5" font-weight="700">❌ 披科技外衣的项目外包商（毛利 30% → 稳态净利 7%）</text>
+    <text x="530" y="264" fill="#e2e8f0" font-size="12">8x EV/Sales ÷ 7% = 隐含稳态 PE 高达 114x（严重泡沫！）</text>
+    <text x="530" y="282" fill="#fca5a5" font-size="11">若 Rule of 40 &lt; 20% 且研发资本化率 ≥40%，坚决避开伪科技</text>
+
+    <rect x="514" y="306" width="396" height="88" rx="10" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="530" y="330" fill="#fbbf24" font-size="12.5" font-weight="700">排雷红线 2：研发费用化政策 &amp; 存货周期二阶导</text>
+    <text x="530" y="352" fill="#e2e8f0" font-size="11.5">• 优质龙头（如迈瑞/海外大厂）90%+ 研发当期直接费用化</text>
+    <text x="530" y="372" fill="#cbd5e1" font-size="11.5">• 警惕靠把研发塞进“开发支出”制造扭亏假象，并紧盯下游去库拐点</text>
+  </g>
+</svg>

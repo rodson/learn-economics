@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="固收配置核心框架：YTM ÷ 久期安全垫 × 三大组合结构对比">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">固收配置核心框架：YTM ÷ 久期安全垫 × 三大组合结构对比</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">买债券最怕“当成无波动存款”去追 30 年超长债；用安全垫公式算清利率回升容错率，按资金期限选结构</text>
+    <!-- Top Safety Cushion Box -->
+    <rect x="32" y="76" width="896" height="82" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="52" y="104" fill="#34d399" font-size="14.5" font-weight="700">固收第一铁律：年度不亏钱安全垫  ≈  到期收益率 (YTM) ÷ 修正久期 (Duration)</text>
+    <text x="52" y="128" fill="#e2e8f0" font-size="12">• 例 A（短债基金：YTM 2.2%，久期 1.1 年）：利率需飙升 +200 bp 才会年度亏损 → 极厚安全垫</text>
+    <text x="52" y="148" fill="#fca5a5" font-size="12">• 例 B（30Y 超长国债：YTM 2.1%，久期 19 年）：利率仅回升 +11 bp 就抹平全年票息 → 极薄安全垫（高弹性博弈品）</text>
+
+    <!-- 3 Strategy Cards -->
+    <rect x="32" y="178" width="286" height="230" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="175" y="204" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">1. 子弹策略（Bullet）</text>
+    <text x="175" y="224" text-anchor="middle" fill="#94a3b8" font-size="11.5">集中买单一到期年限（如全配 5Y）</text>
+    <!-- Bar visual -->
+    <rect x="74" y="294" width="28" height="16" rx="3" fill="#334155"/>
+    <rect x="114" y="286" width="28" height="24" rx="3" fill="#334155"/>
+    <rect x="154" y="242" width="42" height="68" rx="4" fill="#38bdf8"/>
+    <rect x="208" y="286" width="28" height="24" rx="3" fill="#334155"/>
+    <rect x="248" y="294" width="28" height="16" rx="3" fill="#334155"/>
+    <text x="175" y="328" text-anchor="middle" fill="#7dd3fc" font-size="11">1Y   3Y     5Y     10Y  30Y</text>
+    <text x="48" y="356" fill="#e2e8f0" font-size="11.5">• 适合：明确 5 年后有一笔刚性支出</text>
+    <text x="48" y="376" fill="#cbd5e1" font-size="11.5">• 优点：到期日精准免疫价格波动</text>
+    <text x="48" y="394" fill="#94a3b8" font-size="11">• 缺点：对单一期限利率拐点敏感</text>
+
+    <rect x="337" y="178" width="286" height="230" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/>
+    <text x="480" y="204" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">2. 阶梯策略（Ladder）★省心</text>
+    <text x="480" y="224" text-anchor="middle" fill="#94a3b8" font-size="11.5">1Y / 2Y / 3Y / 5Y / 7Y 等权铺开</text>
+    <!-- Bar visual -->
+    <rect x="372" y="260" width="32" height="50" rx="4" fill="#10b981"/>
+    <rect x="414" y="260" width="32" height="50" rx="4" fill="#10b981"/>
+    <rect x="456" y="260" width="32" height="50" rx="4" fill="#10b981"/>
+    <rect x="498" y="260" width="32" height="50" rx="4" fill="#10b981"/>
+    <rect x="540" y="260" width="32" height="50" rx="4" fill="#10b981"/>
+    <text x="480" y="328" text-anchor="middle" fill="#6ee7b7" font-size="11">1Y    2Y    3Y    5Y    7Y</text>
+    <text x="353" y="356" fill="#e2e8f0" font-size="11.5">• 适合：不想猜利率方向的个人投资者</text>
+    <text x="353" y="376" fill="#cbd5e1" font-size="11.5">• 优点：每年均有到期现金流滚动再投</text>
+    <text x="353" y="394" fill="#6ee7b7" font-size="11">• 自动平滑加息/降息再投资风险</text>
+
+    <rect x="642" y="178" width="286" height="230" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="785" y="204" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">3. 哑铃策略（Barbell）★进攻</text>
+    <text x="785" y="224" text-anchor="middle" fill="#94a3b8" font-size="11.5">重仓极短端现金 + 配置长端利率债</text>
+    <!-- Bar visual -->
+    <rect x="676" y="242" width="44" height="68" rx="4" fill="#fbbf24"/>
+    <rect x="734" y="298" width="26" height="12" rx="3" fill="#334155"/>
+    <rect x="772" y="298" width="26" height="12" rx="3" fill="#334155"/>
+    <rect x="810" y="298" width="26" height="12" rx="3" fill="#334155"/>
+    <rect x="848" y="248" width="44" height="62" rx="4" fill="#fbbf24"/>
+    <text x="785" y="328" text-anchor="middle" fill="#fde68a" font-size="11">货基/短债     中端留空     10Y–30Y</text>
+    <text x="658" y="356" fill="#e2e8f0" font-size="11.5">• 适合：高凸性配置 / 对冲权益衰退</text>
+    <text x="658" y="376" fill="#cbd5e1" font-size="11.5">• 短端保流动性随时抄底，长端吃资本利得</text>
+    <text x="658" y="394" fill="#94a3b8" font-size="11">• 严防纯债基金“下沉信用/偷配转债”陷阱</text>
+  </g>
+</svg>

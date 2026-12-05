@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="港股通实战防踩坑全景：20%/28% 红利税打平线 × 四大离岸致命暗礁">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">港股通实战防踩坑全景：20%/28% 红利税打平线 × 四大离岸致命暗礁</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">港股便宜往往有制度与税率定价原因：算清税后打平线，并绕开老千股、闪电配售与调出港股通流动性悬崖</text>
+    <!-- Left: Dividend Tax Breakeven Bar Chart -->
+    <rect x="32" y="76" width="440" height="332" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#34d399" font-size="14" font-weight="700">算账 1：港股通红利税 vs A/H 溢价打平线</text>
+    <text x="50" y="122" fill="#94a3b8" font-size="11.5">A 股个人持股 &gt;1 年分红免税；港股通个人分红统一预扣红利税</text>
+
+    <!-- Visual breakeven bars -->
+    <text x="50" y="158" fill="#e2e8f0" font-size="12" font-weight="700">① 普通 H 股（20% 红利税）→ 打平溢价线 = +25.0%</text>
+    <rect x="50" y="168" width="400" height="28" rx="6" fill="#1e293b"/>
+    <rect x="50" y="168" width="220" height="28" rx="6" fill="#ef4444" fill-opacity="0.45"/>
+    <rect x="270" y="168" width="180" height="28" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <line x1="270" y1="162" x2="270" y2="202" stroke="#fbbf24" stroke-width="2"/>
+    <text x="155" y="186" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="600">AH 溢价 &lt; 25%：A 股更划算</text>
+    <text x="360" y="186" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="600">&gt; 25%：H 股税后占优</text>
+
+    <text x="50" y="232" fill="#e2e8f0" font-size="12" font-weight="700">② 部分红筹股（28% 综合税）→ 打平溢价线 = +38.9%</text>
+    <rect x="50" y="242" width="400" height="28" rx="6" fill="#1e293b"/>
+    <rect x="50" y="242" width="275" height="28" rx="6" fill="#ef4444" fill-opacity="0.45"/>
+    <rect x="325" y="242" width="125" height="28" rx="6" fill="#10b981" fill-opacity="0.45"/>
+    <line x1="325" y1="236" x2="325" y2="276" stroke="#fbbf24" stroke-width="2"/>
+    <text x="185" y="260" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="600">AH 溢价 &lt; 38.9%：A 股更划算</text>
+    <text x="387" y="260" text-anchor="middle" fill="#d1fae5" font-size="10.5" font-weight="600">&gt;38.9% 占优</text>
+
+    <rect x="50" y="294" width="400" height="96" rx="10" fill="#111827" stroke="#334155"/>
+    <text x="66" y="318" fill="#fbbf24" font-size="12" font-weight="700">实操提示：别忘了另两项隐性账</text>
+    <text x="66" y="340" fill="#cbd5e1" font-size="11.5">• 港股通参考汇率有 3% 浮动缓冲（实际按结算汇兑价扣款）</text>
+    <text x="66" y="360" fill="#cbd5e1" font-size="11.5">• 港股大比例「注销式回购」（如腾讯/美团/汇丰）无红利税损耗</text>
+    <text x="66" y="380" fill="#34d399" font-size="11.5">• 详见终端扫描器：scripts/quant/ah_dividend_scanner.py</text>
+
+    <!-- Right: 4 Offshore Traps -->
+    <rect x="490" y="76" width="438" height="332" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="508" y="102" fill="#f87171" font-size="14" font-weight="700">避坑 2：港股四大本土专属杀猪盘与流动性暗礁</text>
+
+    <rect x="508" y="118" width="402" height="62" rx="8" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
+    <text x="522" y="139" fill="#fca5a5" font-size="12.5" font-weight="700">暗礁 1：老千股「合股 + 大折价供股」无限抽血</text>
+    <text x="522" y="159" fill="#cbd5e1" font-size="11">10 合 1 再 1 供 5 折价 60%，不参与直接被稀释归零；</text>
+    <text x="522" y="174" fill="#fca5a5" font-size="11">铁律：坚决不碰市值 &lt;50 亿港元、频繁改名/供股的仙股</text>
+
+    <rect x="508" y="188" width="402" height="62" rx="8" fill="#1e1b10" stroke="#f59e0b" stroke-opacity="0.6"/>
+    <text x="522" y="209" fill="#fcd34d" font-size="12.5" font-weight="700">暗礁 2：闪电折价配售（先旧后新）一夜闷杀</text>
+    <text x="522" y="229" fill="#cbd5e1" font-size="11">港股一般性授权允许董事会在盘后直接折价 10%–20% 增发新股，</text>
+    <text x="522" y="244" fill="#fde68a" font-size="11">警惕现金跑道 &lt;1.5 年或大涨后突然停牌的亏损成长股</text>
+
+    <rect x="508" y="258" width="402" height="62" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="522" y="279" fill="#7dd3fc" font-size="12.5" font-weight="700">暗礁 3：调出港股通流动性悬崖（只能卖不能买）</text>
+    <text x="522" y="299" fill="#cbd5e1" font-size="11">每年 3/9 月检讨跌破恒生综指市值红线 → 被踢出港股通名单，</text>
+    <text x="522" y="314" fill="#93c5fd" font-size="11">南向资金被锁死只卖不买，常引发无承接闪崩 −40%</text>
+
+    <rect x="508" y="328" width="402" height="62" rx="8" fill="#111827" stroke="#475569"/>
+    <text x="522" y="349" fill="#e2e8f0" font-size="12.5" font-weight="700">暗礁 4：无涨跌幅限制 + 离岸美元流动性冲击</text>
+    <text x="522" y="369" fill="#94a3b8" font-size="11">黑天鹅单日可跌 50%–80%；且受美债利率/美元潮汐外资抽血</text>
+    <text x="522" y="384" fill="#34d399" font-size="11">防御：只买高流动龙头 + 严控单票仓位 + 远离高杠杆</text>
+  </g>
+</svg>

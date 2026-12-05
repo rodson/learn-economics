@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="银行股 PB-ROE 估值坐标 × 五道不良资产排雷安检门">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">银行股 PB-ROE 估值坐标 × 五道不良资产排雷安检门</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">银行是高杠杆经营风险的特殊物种：表面 0.4x PB 可能是藏着巨额隐性坏账的价值陷阱，必须用逾期/拨备交叉验证</text>
+    <!-- Left: PB-ROE Scatter Chart -->
+    <rect x="32" y="76" width="466" height="332" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">A 股三类典型银行 PB-ROE 定价坐标（理论拟合带）</text>
+    <line x1="80" y1="336" x2="466" y2="336" stroke="#475569" stroke-width="1.5"/>
+    <line x1="80" y1="126" x2="80" y2="336" stroke="#475569" stroke-width="1.5"/>
+    <text x="466" y="356" text-anchor="end" fill="#94a3b8" font-size="11">加权平均 ROE（%）→</text>
+    <text x="74" y="122" text-anchor="end" fill="#94a3b8" font-size="11">PB</text>
+
+    <!-- Diagonal Fair Value Band -->
+    <polygon points="104,322 440,140 440,188 104,336" fill="#10b981" fill-opacity="0.14"/>
+    <line x1="104" y1="329" x2="440" y2="164" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="328" y="236" fill="#34d399" font-size="10.5" font-weight="600">PB = (ROE−g)/(r−g) 合理带</text>
+
+    <!-- Bubbles -->
+    <circle cx="386" cy="180" r="14" fill="#10b981" fill-opacity="0.85" stroke="#ecfdf5" stroke-width="2"/>
+    <text x="386" y="156" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">零售标杆（如招行）</text>
+    <text x="386" y="207" text-anchor="middle" fill="#cbd5e1" font-size="10.5">ROE ~15% · 拨备 &gt;430% · ~1.0x PB</text>
+
+    <circle cx="242" cy="252" r="15" fill="#38bdf8" fill-opacity="0.82" stroke="#e0f2fe" stroke-width="2"/>
+    <text x="242" y="229" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">国有四大行（工建农中）</text>
+    <text x="242" y="280" text-anchor="middle" fill="#cbd5e1" font-size="10.5">ROE ~10.5% · 股息 5.5%+ · ~0.6x PB</text>
+
+    <circle cx="144" cy="312" r="13" fill="#ef4444" fill-opacity="0.82" stroke="#fecaca" stroke-width="2"/>
+    <text x="164" y="308" fill="#f87171" font-size="12" font-weight="700">高风险区域行</text>
+    <text x="164" y="325" fill="#fca5a5" font-size="10.5">表面 0.4x PB，实含隐性坏账陷阱</text>
+
+    <rect x="50" y="366" width="430" height="32" rx="6" fill="#111827"/>
+    <text x="265" y="386" text-anchor="middle" fill="#fbbf24" font-size="11.5">警示：2021 年 2.1x PB 买招行照样腰斩——好银行也不能无视 PB 上沿！</text>
+
+    <!-- Right: 5 Bank Red-Flag Gates -->
+    <rect x="516" y="76" width="412" height="332" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="534" y="102" fill="#f87171" font-size="14" font-weight="700">银行股专属五道排雷安检门（10 分钟核完）</text>
+
+    <rect x="534" y="118" width="376" height="48" rx="8" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
+    <text x="548" y="138" fill="#fca5a5" font-size="12" font-weight="700">门 1：逾期 90 天以上贷款 ÷ 不良贷款 &gt; 100%</text>
+    <text x="548" y="156" fill="#cbd5e1" font-size="11">红灯！说明连逾期超 3 个月的贷款都没计入不良，报表粉饰严重</text>
+
+    <rect x="534" y="174" width="376" height="48" rx="8" fill="#1e1b10" stroke="#f59e0b" stroke-opacity="0.6"/>
+    <text x="548" y="194" fill="#fcd34d" font-size="12" font-weight="700">门 2：关注类 + 重组贷款占比 &gt; 3.5% 且抬头</text>
+    <text x="548" y="212" fill="#cbd5e1" font-size="11">关注类是不良贷款的蓄水池，往往提前 1–2 年暴露真实资产恶化</text>
+
+    <rect x="534" y="230" width="376" height="48" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="548" y="250" fill="#34d399" font-size="12" font-weight="700">门 3：拨备覆盖率（安全 &gt;250% · 红灯 &lt;160%）</text>
+    <text x="548" y="268" fill="#cbd5e1" font-size="11">警惕靠“释放拨备反哺利润”的虚假业绩增长</text>
+
+    <rect x="534" y="286" width="376" height="48" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="548" y="306" fill="#38bdf8" font-size="12" font-weight="700">门 4：地产开发贷 + 弱资质地方城投非标集中度</text>
+    <text x="548" y="324" fill="#cbd5e1" font-size="11">单一行业/弱县城投暴露过高极易在区域信用收缩期连环爆雷</text>
+
+    <rect x="534" y="342" width="376" height="48" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="548" y="362" fill="#c084fc" font-size="12" font-weight="700">门 5：核心一级资本充足率 &lt; 8.5%（防配股摊薄）</text>
+    <text x="548" y="380" fill="#cbd5e1" font-size="11">边分红 5% 边折价 20% 配股融资，股东实为左手倒右手</text>
+  </g>
+</svg>

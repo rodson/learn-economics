@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="基本面选股五层漏斗与 ROIC &gt; WACC 价值创造核心引擎">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">基本面选股五层漏斗与 ROIC &gt; WACC 价值创造核心引擎</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">90% 的平庸公司在第一至三层就应被直接淘汰；只有满足 ROIC &gt; WACC 的增长才能真正创造股东自由现金流</text>
+    <!-- Left: 5-Layer Funnel -->
+    <rect x="32" y="76" width="468" height="332" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">五层基本面选股过滤漏斗（层层一票否决）</text>
+
+    <rect x="52" y="118" width="428" height="44" rx="8" fill="#172554" stroke="#38bdf8"/>
+    <text x="266" y="138" text-anchor="middle" fill="#e0f2fe" font-size="12.5" font-weight="700">第 1 层：商业模式与单位经济（毛利 · 复购 · 现金转化周期）</text>
+    <text x="266" y="155" text-anchor="middle" fill="#93c5fd" font-size="11">淘汰：苦生意、靠垫资垫货、重资本永续烧钱无壁垒行业</text>
+
+    <rect x="74" y="172" width="384" height="44" rx="8" fill="#1e1b2e" stroke="#a855f7"/>
+    <text x="266" y="192" text-anchor="middle" fill="#f3e8ff" font-size="12.5" font-weight="700">第 2 层：结构性护城河与再投资坡道（ROIC 持久性）</text>
+    <text x="266" y="209" text-anchor="middle" fill="#d8b4fe" font-size="11">淘汰：仅靠周期景气或短期风口、竞争者可轻易复制的公司</text>
+
+    <rect x="96" y="226" width="340" height="44" rx="8" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="266" y="246" text-anchor="middle" fill="#fef3c7" font-size="12.5" font-weight="700">第 3 层：财务质量与八大排雷（真现金 vs 纸面富贵）</text>
+    <text x="266" y="263" text-anchor="middle" fill="#fde68a" font-size="11">淘汰：净现比长期 &lt;0.8、存贷双高、高商誉、非标审计</text>
+
+    <rect x="118" y="280" width="296" height="44" rx="8" fill="#0f2922" stroke="#10b981"/>
+    <text x="266" y="300" text-anchor="middle" fill="#d1fae5" font-size="12.5" font-weight="700">第 4 层：公司治理与资本配置（分红/回购/激励）</text>
+    <text x="266" y="317" text-anchor="middle" fill="#6ee7b7" font-size="11">淘汰：利益输送、跨界盲目并购、长期只圈钱不分红</text>
+
+    <rect x="140" y="334" width="252" height="48" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+    <text x="266" y="356" text-anchor="middle" fill="#ecfdf5" font-size="13" font-weight="800">第 5 层：反向估值 &amp; 安全边际</text>
+    <text x="266" y="374" text-anchor="middle" fill="#a7f3d0" font-size="11">好公司 ≠ 好价格，买在隐含增速合理低位</text>
+
+    <!-- Right: ROIC vs WACC Comparison -->
+    <rect x="518" y="76" width="410" height="332" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="536" y="102" fill="#34d399" font-size="14" font-weight="700">ROIC vs WACC：同样增长 20%，为何结局天壤之别？</text>
+    <text x="536" y="122" fill="#94a3b8" font-size="11.5">假设两家公司当年均赚 100 万税后营业利润，目标明年多赚 20 万</text>
+
+    <rect x="536" y="138" width="374" height="114" rx="10" fill="#0d221c" stroke="#10b981"/>
+    <text x="552" y="162" fill="#34d399" font-size="13.5" font-weight="700">🟢 复利机器（ROIC = 25% &gt; WACC 10%）</text>
+    <text x="552" y="186" fill="#e2e8f0" font-size="12">• 新增 20 万利润需再投资：20 ÷ 25% = 80 万元</text>
+    <text x="552" y="208" fill="#6ee7b7" font-size="12.5" font-weight="700">• 剩余自由现金流：100 − 80 = +20 万元（可分红回购）</text>
+    <text x="552" y="232" fill="#94a3b8" font-size="11.5">越增长越有钱 → 资本市场自然给予更高估值溢价</text>
+
+    <rect x="536" y="268" width="374" height="120" rx="10" fill="#2b1215" stroke="#ef4444"/>
+    <text x="552" y="292" fill="#f87171" font-size="13.5" font-weight="700">🔴 价值毁灭者（ROIC = 8% &lt; WACC 10%）</text>
+    <text x="552" y="316" fill="#e2e8f0" font-size="12">• 新增 20 万利润需再投资：20 ÷ 8% = 250 万元</text>
+    <text x="552" y="338" fill="#fca5a5" font-size="11.5" font-weight="700">• 自由现金流缺口：100 − 250 = −150 万元（靠增发借债）</text>
+    <text x="552" y="362" fill="#cbd5e1" font-size="11.5">营收规模越做越大，老股东每股价值却越摊越薄！</text>
+  </g>
+</svg>

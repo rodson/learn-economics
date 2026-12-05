@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="CPI 与 PPI 通胀传导链、剪刀差利润分配与中美通胀体制分化">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">CPI 与 PPI 通胀传导链、剪刀差利润分配与中美通胀体制分化</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">上游 PPI 成本能否顺利传导给下游 CPI，决定中游制造与消费企业的毛利率扩张还是挤压</text>
+    <!-- Top Transmission Chain -->
+    <rect x="32" y="78" width="262" height="122" rx="12" fill="#1e1b10" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="163" y="104" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">① 上游原材料 · PPI（出厂价）</text>
+    <text x="48" y="128" fill="#e2e8f0" font-size="12">• 原油、铜铝、煤炭、化工品</text>
+    <text x="48" y="150" fill="#e2e8f0" font-size="12">• 波动大、高弹性、领先企业盈利</text>
+    <text x="48" y="172" fill="#fcd34d" font-size="11.5">核心看：工业品补库/产能供给约束</text>
+
+    <line x1="294" y1="139" x2="342" y2="139" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <text x="318" y="128" text-anchor="middle" fill="#94a3b8" font-size="10.5">成本传导</text>
+
+    <rect x="348" y="78" width="264" height="122" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="480" y="104" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">② 中游制造 · 利润剪刀差阀</text>
+    <text x="364" y="128" fill="#e2e8f0" font-size="11">• CPI−PPI &gt; 0：原料跌/售价稳 → 扩毛利</text>
+    <text x="364" y="150" fill="#e2e8f0" font-size="11">• PPI−CPI &gt; 0：原料涨/传不动 → 压利润</text>
+    <text x="364" y="172" fill="#7dd3fc" font-size="11.5">决定项：行业集中度与议价权护城河</text>
+
+    <line x1="612" y1="139" x2="660" y2="139" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <text x="636" y="128" text-anchor="middle" fill="#94a3b8" font-size="10.5">终端定价</text>
+
+    <rect x="666" y="78" width="262" height="122" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.6"/>
+    <text x="797" y="104" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">③ 终端消费 · CPI / 核心 PCE</text>
+    <text x="682" y="128" fill="#e2e8f0" font-size="12">• 食品/能源（易挥发）+ 服务/房租（粘性）</text>
+    <text x="682" y="150" fill="#e2e8f0" font-size="12">• 美联储锚定核心 PCE（医疗权重高）</text>
+    <text x="682" y="172" fill="#6ee7b7" font-size="11.5">拐点先看「3个月环比年化」而非同比</text>
+
+    <!-- Bottom Dual Regime Comparison -->
+    <rect x="32" y="224" width="440" height="184" rx="12" fill="#2b1215" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="52" y="252" fill="#f87171" font-size="14.5" font-weight="700">🔥 通胀主导体制（例：美国 2022–2026 服务粘性）</text>
+    <text x="52" y="278" fill="#e2e8f0" font-size="12">• 市场定价逻辑：好消息（经济过热）= 坏消息（央行更鹰）</text>
+    <text x="52" y="302" fill="#e2e8f0" font-size="12">• 股债相关性转正：通胀失控时股票与长债同步下跌（60/40 失灵）</text>
+    <text x="52" y="326" fill="#fca5a5" font-size="12" font-weight="600">• 核心盯盘：超级核心服务通胀（剔房租服务）+ 平均时薪环比</text>
+    <text x="52" y="352" fill="#94a3b8" font-size="11.5">• 相对占优：短久期现金/TIPS、能源上游、高定价权必选龙头</text>
+    <text x="52" y="376" fill="#94a3b8" font-size="11.5">• 高危承压：无现金流远期故事股 + 超长久期名义国债</text>
+
+    <rect x="488" y="224" width="440" height="184" rx="12" fill="#172033" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="508" y="252" fill="#38bdf8" font-size="14.5" font-weight="700">❄️ 低通胀/产能出清体制（例：中国 2023–2025）</text>
+    <text x="508" y="278" fill="#e2e8f0" font-size="12">• 特征：PPI 长期负区间、CPI 贴近零轴、名义 GDP 低于实际 GDP</text>
+    <text x="508" y="302" fill="#e2e8f0" font-size="12">• 股债跷跷板显著：无风险利率下行，长债走牛 + 红利股受益</text>
+    <text x="508" y="326" fill="#7dd3fc" font-size="12" font-weight="600">• 反转三重共振信号：PPI 环比转正 + 核心 CPI 回升 + 工业利润改善</text>
+    <text x="508" y="352" fill="#94a3b8" font-size="11.5">• 相对占优：高股息类债红利、长久期国债、出海赚美元龙头</text>
+    <text x="508" y="376" fill="#94a3b8" font-size="11.5">• 高危承压：无壁垒内卷制造业（陷入价格战与通缩陷阱）</text>
+  </g>
+</svg>

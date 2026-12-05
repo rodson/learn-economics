@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="主权债务可持续性（r vs g 方程）与「财政主导」传导机制">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">主权债务可持续性（r vs g 方程）与「财政主导」传导机制</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">当国债规模庞大且实际利率 r 持续高于经济增速 g 时，财政部发债节奏（QRA）会反向约束央行货币政策并推升长端期限溢价</text>
+    <!-- Formula Banner -->
+    <rect x="32" y="76" width="896" height="68" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="480" y="104" text-anchor="middle" fill="#38bdf8" font-size="15.5" font-weight="700">债务动态核心方程： Δ(债务 / GDP)  ≈  ( r − g ) × (债务 / GDP)  +  基本财政赤字率</text>
+    <text x="480" y="128" text-anchor="middle" fill="#94a3b8" font-size="12">r = 政府平均融资利率 · g = 名义 GDP 增速（实际增速 + 通胀） · 当 r &gt; g 且赤字居高不下，债务/GDP 将内生滚雪球扩张</text>
+
+    <!-- Left Path: r < g Benign -->
+    <rect x="32" y="164" width="280" height="244" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="172" y="192" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">良性区间：r &lt; g（自然化债）</text>
+    <text x="48" y="218" fill="#e2e8f0" font-size="12">• 经济名义增速跑赢国债利息</text>
+    <text x="48" y="242" fill="#e2e8f0" font-size="12">• 财政赤字有充分反周期空间</text>
+    <text x="48" y="266" fill="#e2e8f0" font-size="12">• 央行专注通胀与就业（货币主导）</text>
+    <rect x="48" y="290" width="248" height="96" rx="8" fill="#064e3b" fill-opacity="0.45" stroke="#10b981"/>
+    <text x="172" y="314" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="700">历史案例：1945–1970 美国</text>
+    <text x="60" y="336" fill="#d1fae5" font-size="11.5">二战后债务/GDP 高达 118%，靠高增长</text>
+    <text x="60" y="354" fill="#d1fae5" font-size="11.5">与温和金融抑制（压低 r）25 年降至 35%</text>
+    <text x="60" y="374" fill="#a7f3d0" font-size="11">资产表现：股票长牛，债市平稳</text>
+
+    <!-- Right Path: Fiscal Dominance Spiral -->
+    <rect x="334" y="164" width="594" height="244" rx="12" fill="#1c1215" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="631" y="192" text-anchor="middle" fill="#f87171" font-size="14.5" font-weight="700">高危体制：「财政主导（Fiscal Dominance）」传导链</text>
+
+    <rect x="354" y="210" width="166" height="86" rx="10" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="437" y="234" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700">① 巨额赤字 + 高利息</text>
+    <text x="437" y="256" text-anchor="middle" fill="#cbd5e1" font-size="11">年利息支出突破万亿美元</text>
+    <text x="437" y="274" text-anchor="middle" fill="#cbd5e1" font-size="11">被迫靠借新还旧滚大供给</text>
+
+    <line x1="520" y1="253" x2="548" y2="253" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="554" y="210" width="166" height="86" rx="10" fill="#0f172a" stroke="#ef4444"/>
+    <text x="637" y="234" text-anchor="middle" fill="#f87171" font-size="12.5" font-weight="700">② QRA 长债供给冲击</text>
+    <text x="637" y="256" text-anchor="middle" fill="#cbd5e1" font-size="11">2/5/8/11 月季度再融资</text>
+    <text x="637" y="274" text-anchor="middle" fill="#cbd5e1" font-size="11">长债增发 → 期限溢价飙升</text>
+
+    <line x1="720" y1="253" x2="748" y2="253" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <rect x="754" y="210" width="154" height="86" rx="10" fill="#2b1215" stroke="#ef4444"/>
+    <text x="831" y="234" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="700">③ 货币政策被绑架</text>
+    <text x="831" y="256" text-anchor="middle" fill="#e2e8f0" font-size="11">加息反推高利息赤字</text>
+    <text x="831" y="274" text-anchor="middle" fill="#e2e8f0" font-size="11">终局倾向容忍更高通胀</text>
+
+    <rect x="354" y="314" width="554" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="372" y="338" fill="#fbbf24" font-size="12.5" font-weight="700">投资含义（为什么近年黄金与长期国债走势出现历史性背离？）</text>
+    <text x="372" y="360" fill="#e2e8f0" font-size="11.5">• 财政主导环境下，超长期名义国债面临“发债供给 + 通胀中枢抬升”双杀，不再是无脑避险神盾</text>
+    <text x="372" y="378" fill="#34d399" font-size="11.5">• 具备稀缺性与主权信用对冲属性的黄金、TIPS 与现金流强劲的优质实物/权益资产战略权重上升</text>
+  </g>
+</svg>

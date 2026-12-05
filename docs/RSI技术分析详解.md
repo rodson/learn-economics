@@ -15,6 +15,8 @@ description: "详解 RSI 的 Wilder 平滑算法、牛熊动态漂移阈值（40
 
 ---
 
+![RSI强弱指标牛熊动态漂移区间对比](./assets/diagrams/rsi-regime-shift.svg)
+
 ## 一、RSI 到底在算什么
 
 ### 1.1 四步公式与一个数值例子

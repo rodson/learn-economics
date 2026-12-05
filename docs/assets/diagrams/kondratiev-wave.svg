@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="康波周期（50–60 年技术长波）：五轮历史长波与四季大类资产坐标">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">康波周期（50–60 年技术长波）：五轮历史长波与四季大类资产坐标</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">长波由通用技术革命（蒸汽→铁路→电气→汽车石油→信息技术→AI/能源）驱动，单轮含回升/繁荣/衰退/萧条四季</text>
+    <!-- Subtle baseline -->
+    <line x1="56" y1="215" x2="910" y2="215" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="48" y="138" text-anchor="end" fill="#34d399" font-size="11">繁荣顶</text>
+    <text x="48" y="219" text-anchor="end" fill="#94a3b8" font-size="11">中枢</text>
+    <text x="48" y="295" text-anchor="end" fill="#f87171" font-size="11">萧条底</text>
+
+    <!-- 5 wave peaks -->
+    <polyline fill="none" stroke="#38bdf8" stroke-width="3.2" points="60.0,293.0 68.4,289.2 76.8,278.1 85.2,260.8 93.6,239.1 102.0,215.0 110.4,190.9 118.8,169.2 127.2,151.9 135.6,140.8 144.0,137.0 152.4,140.8 160.8,151.9 169.2,169.2 177.6,190.9 186.0,215.0 194.4,239.1 202.8,260.8 211.2,278.1 219.6,289.2 228.0,293.0 236.4,289.2 244.8,278.1 253.2,260.8 261.6,239.1 270.0,215.0 278.4,190.9 286.8,169.2 295.2,151.9 303.6,140.8 312.0,137.0 320.4,140.8 328.8,151.9 337.2,169.2 345.6,190.9 354.0,215.0 362.4,239.1 370.8,260.8 379.2,278.1 387.6,289.2 396.0,293.0 404.4,289.2 412.8,278.1 421.2,260.8 429.6,239.1 438.0,215.0 446.4,190.9 454.8,169.2 463.2,151.9 471.6,140.8 480.0,137.0 488.4,140.8 496.8,151.9 505.2,169.2 513.6,190.9 522.0,215.0 530.4,239.1 538.8,260.8 547.2,278.1 555.6,289.2 564.0,293.0 572.4,289.2 580.8,278.1 589.2,260.8 597.6,239.1 606.0,215.0 614.4,190.9 622.8,169.2 631.2,151.9 639.6,140.8 648.0,137.0 656.4,140.8 664.8,151.9 673.2,169.2 681.6,190.9 690.0,215.0 698.4,239.1 706.8,260.8 715.2,278.1 723.6,289.2 732.0,293.0 740.4,289.2 748.8,278.1 757.2,260.8 765.6,239.1 774.0,215.0 782.4,190.9 790.8,169.2 799.2,151.9 807.6,140.8 816.0,137.0 824.4,140.8 832.8,151.9 841.2,169.2 849.6,190.9 858.0,215.0 866.4,239.1 874.8,260.8 883.2,278.1 891.6,289.2 900.0,293.0"/>
+
+    <!-- Wave markers -->
+    <circle cx="144" cy="137" r="5" fill="#34d399"/>
+    <text x="144" y="102" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">第一波</text>
+    <text x="144" y="118" text-anchor="middle" fill="#94a3b8" font-size="10.5">1780–1840 蒸汽机/纺织</text>
+
+    <circle cx="312" cy="137" r="5" fill="#34d399"/>
+    <text x="312" y="102" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">第二波</text>
+    <text x="312" y="118" text-anchor="middle" fill="#94a3b8" font-size="10.5">1840–1890 铁路/钢铁</text>
+
+    <circle cx="480" cy="137" r="5" fill="#34d399"/>
+    <text x="480" y="102" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">第三波</text>
+    <text x="480" y="118" text-anchor="middle" fill="#94a3b8" font-size="10.5">1890–1940 电气/化工</text>
+
+    <circle cx="648" cy="137" r="5" fill="#34d399"/>
+    <text x="648" y="102" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">第四波</text>
+    <text x="648" y="118" text-anchor="middle" fill="#94a3b8" font-size="10.5">1940–1982 汽车/石油</text>
+
+    <circle cx="816" cy="137" r="6" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
+    <text x="816" y="102" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">第五波→第六波</text>
+    <text x="816" y="118" text-anchor="middle" fill="#fde68a" font-size="10.5">1982–今 IT/互联网 → AI</text>
+
+    <!-- Bottom 4 Season Asset Cards -->
+    <rect x="32" y="316" width="214" height="96" rx="10" fill="#0d221c" stroke="#10b981"/>
+    <text x="139" y="340" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">🌱 春·回升期（复苏）</text>
+    <text x="46" y="362" fill="#e2e8f0" font-size="11.5">新技术商业化落地、低通胀</text>
+    <text x="46" y="382" fill="#6ee7b7" font-size="11.5" font-weight="600">占优：科技成长股 + 宽基权益</text>
+    <text x="46" y="400" fill="#94a3b8" font-size="10.5">避开：纯防御现金踏空复利</text>
+
+    <rect x="259" y="316" width="214" height="96" rx="10" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="366" y="340" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">☀️ 夏·繁荣期（滞胀尾）</text>
+    <text x="273" y="362" fill="#e2e8f0" font-size="11.5">产能逼近极限、资源通胀抬头</text>
+    <text x="273" y="382" fill="#fcd34d" font-size="11.5" font-weight="600">占优：大宗商品 + 能源 + 黄金</text>
+    <text x="273" y="400" fill="#94a3b8" font-size="10.5">警惕：长久期国债遭通胀杀伤</text>
+
+    <rect x="486" y="316" width="214" height="96" rx="10" fill="#172033" stroke="#38bdf8"/>
+    <text x="593" y="340" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">🍂 秋·衰退期（金融泡沫）</text>
+    <text x="500" y="362" fill="#e2e8f0" font-size="11.5">实体回报下降、信用金融化扩张</text>
+    <text x="500" y="382" fill="#7dd3fc" font-size="11.5" font-weight="600">占优：优质股债双牛 + 核心资产</text>
+    <text x="500" y="400" fill="#94a3b8" font-size="10.5">警惕：末期资产估值极度泡沫化</text>
+
+    <rect x="713" y="316" width="215" height="96" rx="10" fill="#2b1215" stroke="#ef4444"/>
+    <text x="820" y="340" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">❄️ 冬·萧条期（债务出清）</text>
+    <text x="727" y="362" fill="#e2e8f0" font-size="11.5">去杠杆、地缘摩擦、旧产业出清</text>
+    <text x="727" y="382" fill="#fca5a5" font-size="11.5" font-weight="600">占优：现金/高评级国债 + 黄金</text>
+    <text x="727" y="400" fill="#94a3b8" font-size="10.5">禁忌：绝不加杠杆硬扛债务通缩</text>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="信用周期、高收益债信用利差（HY Spread）三档红绿灯与明斯基时刻">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">信用周期、高收益债信用利差（HY Spread）三档红绿灯与明斯基时刻</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">股票投资人常沉迷叙事，而债券市场的信用利差（垃圾债收益率 − 同期限国债）是全市场最诚实的系统性危机体温计</text>
+    <!-- Top 3 Traffic Light Zones -->
+    <rect x="32" y="76" width="286" height="136" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.6"/>
+    <text x="175" y="102" text-anchor="middle" fill="#34d399" font-size="14.5" font-weight="700">🟢 宽松健康区：HY &lt; 4.0%</text>
+    <text x="50" y="128" fill="#e2e8f0" font-size="12">• 银行放贷意愿高、企业发债顺畅</text>
+    <text x="50" y="150" fill="#cbd5e1" font-size="12">• 风险偏好良好，权益趋势延续</text>
+    <text x="50" y="174" fill="#6ee7b7" font-size="11.5" font-weight="600">注意：跌至 &lt;3.0% 极低位时赔率变差</text>
+    <text x="50" y="196" fill="#94a3b8" font-size="11">此时垃圾债几乎无风险补偿，谨防自满</text>
+
+    <rect x="337" y="76" width="286" height="136" rx="12" fill="#1e1b10" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="480" y="102" text-anchor="middle" fill="#fbbf24" font-size="14.5" font-weight="700">🟡 压力预警区：4.5% – 6.5%</text>
+    <text x="355" y="128" fill="#e2e8f0" font-size="12">• SLOOS 调查显示银行收紧信贷标准</text>
+    <text x="355" y="150" fill="#cbd5e1" font-size="12">• 弱资质企业遭遇「再融资墙」违约抬头</text>
+    <text x="355" y="174" fill="#fcd34d" font-size="11.5" font-weight="600">操作：清退高负债小盘垃圾股、降杠杆</text>
+    <text x="355" y="196" fill="#94a3b8" font-size="11">转向高自由现金流龙头、现金与国债</text>
+
+    <rect x="642" y="76" width="286" height="136" rx="12" fill="#2b1215" stroke="#ef4444" stroke-width="1.6"/>
+    <text x="785" y="102" text-anchor="middle" fill="#f87171" font-size="14.5" font-weight="700">🔴 危机踩踏区：HY &gt; 8.0%</text>
+    <text x="660" y="128" fill="#e2e8f0" font-size="12">• 2008（20%）/ 2020（10.8%）流动性冻结</text>
+    <text x="660" y="150" fill="#cbd5e1" font-size="12">• 庞氏融资者被迫抛售一切优质资产变现</text>
+    <text x="660" y="174" fill="#fca5a5" font-size="11.5" font-weight="600">黄金反转买点：等央行兜底 + 利差见顶回落</text>
+    <text x="660" y="196" fill="#94a3b8" font-size="11">往往孕育 5–10 年一遇的史诗级底部</text>
+
+    <!-- Bottom Minsky Chain -->
+    <rect x="32" y="232" width="896" height="178" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="52" y="260" fill="#38bdf8" font-size="14" font-weight="700">明斯基金融不稳定假说：为什么“长期稳定”本身就会孕育危机？</text>
+
+    <rect x="52" y="278" width="194" height="106" rx="10" fill="#0d221c" stroke="#10b981"/>
+    <text x="149" y="302" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">1. 对冲型融资</text>
+    <text x="149" y="324" text-anchor="middle" fill="#e2e8f0" font-size="11.5">经营现金流足以</text>
+    <text x="149" y="342" text-anchor="middle" fill="#e2e8f0" font-size="11.5">覆盖全部本金 + 利息</text>
+    <text x="149" y="368" text-anchor="middle" fill="#6ee7b7" font-size="11">危机刚过，风控最严</text>
+
+    <line x1="246" y1="331" x2="274" y2="331" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="280" y="278" width="194" height="106" rx="10" fill="#1e1b10" stroke="#f59e0b"/>
+    <text x="377" y="302" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">2. 投机型融资</text>
+    <text x="377" y="324" text-anchor="middle" fill="#e2e8f0" font-size="11.5">现金流仅够付利息，</text>
+    <text x="377" y="342" text-anchor="middle" fill="#e2e8f0" font-size="11.5">本金须靠借新还旧展期</text>
+    <text x="377" y="368" text-anchor="middle" fill="#fcd34d" font-size="11">牛市中段，杠杆抬头</text>
+
+    <line x1="474" y1="331" x2="502" y2="331" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="508" y="278" width="194" height="106" rx="10" fill="#2b1215" stroke="#ef4444"/>
+    <text x="605" y="302" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">3. 庞氏型融资</text>
+    <text x="605" y="324" text-anchor="middle" fill="#e2e8f0" font-size="11.5">连利息都付不起，</text>
+    <text x="605" y="342" text-anchor="middle" fill="#e2e8f0" font-size="11.5">全靠资产涨价继续借债</text>
+    <text x="605" y="368" text-anchor="middle" fill="#fca5a5" font-size="11">泡沫顶峰，脆弱拉满</text>
+
+    <line x1="702" y1="331" x2="730" y2="331" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <rect x="736" y="278" width="172" height="106" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="822" y="302" text-anchor="middle" fill="#fecaca" font-size="13.5" font-weight="800">💥 明斯基时刻</text>
+    <text x="822" y="326" text-anchor="middle" fill="#fee2e2" font-size="11.5">加息/信贷收缩刺破泡沫</text>
+    <text x="822" y="346" text-anchor="middle" fill="#fee2e2" font-size="11.5">抛售→价跌→强平螺旋</text>
+    <text x="822" y="368" text-anchor="middle" fill="#fca5a5" font-size="11">唯一解药：央行最后贷款人</text>
+  </g>
+</svg>
