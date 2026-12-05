@@ -1,4 +1,4 @@
-name: Update Live Macro Dashboard (FRED)
+name: Update Live US-China Macro Dual Thermometer
 
 on:
   schedule:
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch FRED Series & Regenerate Dashboard
+      - name: Fetch US/China Macro Series & Regenerate Dashboard
         run: python3 scripts/update-macro-snapshot.py
 
       - name: Commit Updated Snapshot If Changed
@@ -33,5 +33,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/assets/macro-dashboard.svg docs/assets/macro-latest.json docs/宏观数据与周期快照.md README.md
-          git commit -m "chore(macro): 自动更新 FRED 全球宏观数据与温度计看板"
+          git commit -m "chore(macro): 自动更新中美宏观与股债性价比双温度计"
           git push

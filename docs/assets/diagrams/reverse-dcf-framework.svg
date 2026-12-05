@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" width="1120" height="360" role="img" aria-label="Reverse DCF and Three-Layer Margin of Safety">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="360" rx="16" fill="#0b1120"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif">
+    <text x="28" y="40" fill="#f8fafc" font-size="19" font-weight="700">反向估值（Reverse DCF）与三层安全边际决策流水线</text>
+    <text x="28" y="64" fill="#94a3b8" font-size="12.5">拒绝「拍脑袋算 10 年目标价」的伪精确：从今天的股价反推市场隐含假设，把数学题翻译成商业常识题</text>
+
+    <!-- 4 Pipeline Steps -->
+    <rect x="28" y="92" width="234" height="122" rx="12" fill="#111827" stroke="#334155"/>
+    <text x="44" y="118" fill="#60a5fa" font-size="12" font-weight="700">STEP 1 · 锁定真实企业价值</text>
+    <text x="44" y="144" fill="#f8fafc" font-size="14" font-weight="700">EV = 市值 + 有息债 − 现金</text>
+    <text x="44" y="168" fill="#94a3b8" font-size="11">同时核对扣非利润、真实现金流</text>
+    <text x="44" y="186" fill="#94a3b8" font-size="11">与美股股权激励（SBC）扣除</text>
+    <line x1="264" y1="153" x2="292" y2="153" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-g)"/>
+
+    <rect x="298" y="92" width="244" height="122" rx="12" fill="#111827" stroke="#059669" stroke-width="1.5"/>
+    <text x="314" y="118" fill="#34d399" font-size="12" font-weight="700">STEP 2 · 反向推演隐含增速 g</text>
+    <text x="314" y="144" fill="#f8fafc" font-size="14" font-weight="700">已知 EV 与 WACC → 求解 g</text>
+    <text x="314" y="168" fill="#94a3b8" font-size="11">例：40x EV/FCF + 10% 回报要求</text>
+    <text x="314" y="186" fill="#34d399" font-size="11" font-weight="600">→ 隐含未来 10 年 FCF 年增 16.3%</text>
+    <line x1="544" y1="153" x2="572" y2="153" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-g)"/>
+
+    <rect x="578" y="92" width="244" height="122" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="594" y="118" fill="#fbbf24" font-size="12" font-weight="700">STEP 3 · 商业常识与 ROIC 校验</text>
+    <text x="594" y="144" fill="#f8fafc" font-size="14" font-weight="700">需要正常经营，还是需要奇迹？</text>
+    <text x="594" y="168" fill="#94a3b8" font-size="11">核对行业天花板、护城河宽度、</text>
+    <text x="594" y="186" fill="#94a3b8" font-size="11">ROIC &gt; WACC 及资本开支周期</text>
+    <line x1="824" y1="153" x2="852" y2="153" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-g)"/>
+
+    <rect x="858" y="92" width="234" height="122" rx="12" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+    <text x="874" y="118" fill="#34d399" font-size="12" font-weight="700">STEP 4 · 决策与退出红线</text>
+    <text x="874" y="144" fill="#f8fafc" font-size="14" font-weight="700">写入核心假设监控卡片</text>
+    <text x="874" y="168" fill="#94a3b8" font-size="11">保守情景也不亏钱 → 分批进场</text>
+    <text x="874" y="186" fill="#f87171" font-size="11">透支十年奇迹 → 坚决放弃/止盈</text>
+
+    <!-- Bottom: 3 Layers of Margin of Safety -->
+    <text x="28" y="250" fill="#e2e8f0" font-size="13.5" font-weight="700">三层安全边际叠加（承认预测一定会犯错）</text>
+    <rect x="28" y="264" width="342" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="44" y="288" fill="#34d399" font-size="12.5" font-weight="700">第一层：价格缓冲（估值折扣）</text>
+    <text x="44" y="310" fill="#94a3b8" font-size="11">悲观/基准/乐观三情景测算，保守情景下本金不永久亏损</text>
+
+    <rect x="389" y="264" width="342" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="405" y="288" fill="#60a5fa" font-size="12.5" font-weight="700">第二层：质量缓冲（护城河与资产负债表）</text>
+    <text x="405" y="310" fill="#94a3b8" font-size="11">高净现金 + 低有息负债 + 强 FCF，熬过行业寒冬不暴雷</text>
+
+    <rect x="750" y="264" width="342" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="766" y="288" fill="#fbbf24" font-size="12.5" font-weight="700">第三层：组合缓冲（分批建仓与仓位上限）</text>
+    <text x="766" y="310" fill="#94a3b8" font-size="11">单股 ≤ 10% · 同行业 ≤ 25% · 无杠杆保留再平衡弹药</text>
+  </g>
+</svg>

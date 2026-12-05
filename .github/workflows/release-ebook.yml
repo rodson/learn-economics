@@ -49,6 +49,7 @@ jobs:
           pandoc dist/manuscript.md \
             -o "dist/经济学与A股投资学习笔记合集.epub" \
             --from markdown+tex_math_dollars+pipe_tables \
+            --mathml \
             --toc --toc-depth=2 \
             --metadata title="Learn Economics：宏观经济与 A 股投资全栈开源手册" \
             --metadata author="Learn Economics Contributors" \
@@ -89,10 +90,10 @@ jobs:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: "Learn Economics ${{ steps.meta.outputs.tag }}（EPUB + PDF 电子书合集）"
           body: |
-            自动打包发布的开源电子书合集（共 37 篇常青方法论 + 1 篇实时宏观快照 + 实战模板）：
-            - **EPUB 版**：推荐直接导入 **微信读书 / Apple Books / Kindle** 离线阅读
-            - **PDF 版**：适合电脑大屏或平板批注阅读
-            - **在线阅读与交互计算器**：https://rodson.github.io/learn-economics/
+            自动打包发布的开源电子书合集（共 37 篇常青方法论 + 1 篇中美宏观双温度计快照 + 3 篇真实案例深度解剖 + 实战模板附录）：
+            - **EPUB 版**：内置 MathML 公式排版，推荐直接导入 **微信读书 / Apple Books / Kindle** 离线阅读
+            - **PDF 版**：XeLaTeX 思源宋体精排，适合电脑大屏或平板批注阅读
+            - **在线阅读与五合一交互计算器**：https://rodson.github.io/learn-economics/
           files: |
             dist/经济学与A股投资学习笔记合集.epub
             dist/经济学与A股投资学习笔记合集.pdf

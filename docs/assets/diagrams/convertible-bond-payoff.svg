@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="可转债不对称收益曲线与条款博弈区间">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="400" rx="16" fill="url(#cbg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif">
+    <text x="32" y="38" fill="#f8fafc" font-size="18" font-weight="700">可转债「下有债底、上不封顶」的不对称收益曲线与四大条款博弈区</text>
+    <text x="32" y="58" fill="#94a3b8" font-size="12">可转债 = 一张纯债（债底） + 一张看涨期权（转股权） − 发行人强赎权 + 发行人下修权（信用无违约前提下）</text>
+
+    <!-- Axes -->
+    <line x1="90" y1="330" x2="900" y2="330" stroke="#475569" stroke-width="1.8"/>
+    <line x1="90" y1="88" x2="90" y2="330" stroke="#475569" stroke-width="1.8"/>
+    <text x="895" y="352" text-anchor="end" fill="#94a3b8" font-size="12">转股价值（正股价格 / 转股价 × 100）→</text>
+    <text x="84" y="82" text-anchor="end" fill="#94a3b8" font-size="12">转债价格</text>
+
+    <!-- Zone shading -->
+    <rect x="90" y="92" width="165" height="238" fill="#ef4444" fill-opacity="0.06"/>
+    <rect x="255" y="92" width="205" height="238" fill="#f59e0b" fill-opacity="0.06"/>
+    <rect x="460" y="92" width="215" height="238" fill="#10b981" fill-opacity="0.09"/>
+    <rect x="675" y="92" width="225" height="238" fill="#3b82f6" fill-opacity="0.07"/>
+
+    <!-- Bond floor horizontal dashed -->
+    <line x1="90" y1="248" x2="900" y2="248" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="6,5"/>
+    <text x="98" y="241" fill="#fbbf24" font-size="11.5" font-weight="600">纯债价值债底（~92–102 元，信用违约时失效！）</text>
+
+    <!-- Parity 45-deg line -->
+    <line x1="150" y1="330" x2="880" y2="108" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <text x="875" y="132" text-anchor="end" fill="#94a3b8" font-size="11">平价线（零溢价线）</text>
+
+    <!-- Vertical markers: 85% revise & 130% call -->
+    <line x1="360" y1="92" x2="360" y2="330" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <text x="360" y="348" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="600">85 元（下修博弈线）</text>
+
+    <line x1="675" y1="92" x2="675" y2="330" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="4,4"/>
+    <text x="675" y="348" text-anchor="middle" fill="#f87171" font-size="11.5" font-weight="700">130 元（强赎触发线）</text>
+
+    <!-- Convertible Bond Convex Curve -->
+    <path d="M 105 292 C 160 250, 235 232, 340 220 C 460 206, 555 182, 675 148 C 755 124, 820 112, 880 104"
+          fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Zone Labels -->
+    <text x="172" y="114" text-anchor="middle" fill="#f87171" font-size="12.5" font-weight="700">① 信用违约风险区</text>
+    <text x="172" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">破面深跌·防退市雷</text>
+
+    <text x="358" y="114" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700">② 偏债防守 / 下修博弈区</text>
+    <text x="358" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">看正 YTM 与下修意愿</text>
+
+    <text x="568" y="114" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">③ 双低黄金甜点区 ★</text>
+    <text x="568" y="132" text-anchor="middle" fill="#a7f3d0" font-size="11">105–125 元 · 攻守兼备</text>
+
+    <text x="788" y="114" text-anchor="middle" fill="#60a5fa" font-size="12.5" font-weight="700">④ 强股性 / 强赎警戒区</text>
+    <text x="788" y="132" text-anchor="middle" fill="#fca5a5" font-size="11">高溢价严防公告强赎杀溢价</text>
+
+    <!-- Sweet Spot Dot -->
+    <circle cx="545" cy="186" r="6" fill="#34d399" stroke="#ecfdf5" stroke-width="2"/>
+    <text x="556" y="196" fill="#ecfdf5" font-size="11.5" font-weight="600">凸性最优段（跟涨抗跌）</text>
+
+    <text x="480" y="382" text-anchor="middle" fill="#94a3b8" font-size="11.5">提示：左侧曲线掉穿债底虚线代表“退市/违约信用折价”——低价债必须先过《低价可转债五条排雷红线》</text>
+  </g>
+</svg>

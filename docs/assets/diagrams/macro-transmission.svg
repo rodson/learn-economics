@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="US-China Macro and Credit Transmission Map">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="440" rx="16" fill="url(#bg)"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif">
+    <text x="28" y="40" fill="#f8fafc" font-size="19" font-weight="700">中美双引擎宏观传导图：利率、信用周期与大类资产象限</text>
+    <text x="28" y="64" fill="#94a3b8" font-size="12.5">美国看「通胀 + 利率 + 净流动性（分母端）」· 中国看「宽货币 → 宽信用（社融/M1-M2，分子端）」</text>
+
+    <!-- Left: US Engine -->
+    <rect x="28" y="88" width="490" height="146" rx="12" fill="#111827" stroke="#1e3a5f" stroke-width="1.3"/>
+    <text x="46" y="114" fill="#60a5fa" font-size="14" font-weight="700">🇺🇸 全球分母锚：美联储与美元流动性</text>
+    <rect x="46" y="128" width="136" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="114" y="147" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle">CPI / PCE / NFP</text>
+    <text x="114" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">通胀 vs 就业双目标</text>
+    <line x1="184" y1="150" x2="206" y2="150" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-b)"/>
+    <rect x="210" y="128" width="136" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="278" y="147" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle">10Y 美债 &amp; TIPS</text>
+    <text x="278" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">全球资产折现率总锚</text>
+    <line x1="348" y1="150" x2="370" y2="150" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-b)"/>
+    <rect x="374" y="128" width="128" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="438" y="147" fill="#fbbf24" font-size="12" font-weight="600" text-anchor="middle">美元潮汐 &amp; 港股</text>
+    <text x="438" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">压制长久期与离岸估值</text>
+    <text x="46" y="198" fill="#94a3b8" font-size="11.5">关键管道：净流动性 = WALCL − TGA − ON RRP · 风险阀：高收益债信用利差 HY ≥ 5% 亮红灯</text>
+    <text x="46" y="218" fill="#64748b" font-size="11">核心影响：美股成长估值、黄金实际利率锚、日元套息平仓、港股外资流动性</text>
+
+    <!-- Right: China Engine -->
+    <rect x="540" y="88" width="552" height="146" rx="12" fill="#111827" stroke="#065f46" stroke-width="1.3"/>
+    <text x="558" y="114" fill="#34d399" font-size="14" font-weight="700">🇨🇳 本土分子锚：中国货币与社融信用周期</text>
+    <rect x="558" y="128" width="152" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="634" y="147" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle">7D OMO / LPR / 降准</text>
+    <text x="634" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">宽货币（水进银行间）</text>
+    <line x1="712" y1="150" x2="736" y2="150" stroke="#34d399" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="740" y="128" width="158" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="819" y="147" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle">社融 / M1−M2 / 财政</text>
+    <text x="819" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">宽信用（水进实体经济）</text>
+    <line x1="900" y1="150" x2="924" y2="150" stroke="#34d399" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="928" y="128" width="146" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="1001" y="147" fill="#34d399" font-size="12" font-weight="600" text-anchor="middle">PPI &amp; 企业盈利</text>
+    <text x="1001" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">A/H 顺周期与全面行情</text>
+    <text x="558" y="198" fill="#94a3b8" font-size="11.5">两道硬约束：商业银行净息差（NIM）+ 中美 10Y 利差与稳汇率压力</text>
+    <text x="558" y="218" fill="#64748b" font-size="11">核心区分：只宽货币不宽信用 → 债牛 + 红利/小盘杠铃；宽信用确立 → 权益全面扩散</text>
+
+    <!-- Bottom 4 Quadrants -->
+    <text x="28" y="266" fill="#e2e8f0" font-size="13.5" font-weight="700">中国信用四象限 → 对应占优大类资产与 A 股风格地图</text>
+    <rect x="28" y="280" width="254" height="132" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="44" y="304" fill="#38bdf8" font-size="13" font-weight="700">① 宽货币 + 紧信用（资产荒）</text>
+    <text x="44" y="326" fill="#cbd5e1" font-size="11.5">特征：利率下行、M1 低迷、PPI 偏弱</text>
+    <text x="44" y="348" fill="#34d399" font-size="12" font-weight="600">占优：利率债 · 高股息红利 · 黄金</text>
+    <text x="44" y="370" fill="#94a3b8" font-size="11">风格：极致「红利 + 小盘主题」杠铃</text>
+    <text x="44" y="394" fill="#64748b" font-size="10.5">典型时期：2022–2024.08</text>
+
+    <rect x="298" y="280" width="254" height="132" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.4"/>
+    <text x="314" y="304" fill="#34d399" font-size="13" font-weight="700">② 宽货币 + 宽信用（复苏黄金期）</text>
+    <text x="314" y="326" fill="#cbd5e1" font-size="11.5">特征：社融拐头、中长贷放量、M1 回升</text>
+    <text x="314" y="348" fill="#34d399" font-size="12" font-weight="600">占优：A/H 权益全面牛 · 成长 · 工业金属</text>
+    <text x="314" y="370" fill="#94a3b8" font-size="11">风格：估值 + 盈利戴维斯双击</text>
+    <text x="314" y="394" fill="#64748b" font-size="10.5">典型时期：2009 · 2019–2020 · 政策强反转期</text>
+
+    <rect x="568" y="280" width="254" height="132" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="584" y="304" fill="#fbbf24" font-size="13" font-weight="700">③ 紧货币 + 宽信用（过热盈利期）</text>
+    <text x="584" y="326" fill="#cbd5e1" font-size="11.5">特征：DR007 上行、PPI 走强、盈利兑现</text>
+    <text x="584" y="348" fill="#fbbf24" font-size="12" font-weight="600">占优：上游资源品 · 顺周期低估值</text>
+    <text x="584" y="370" fill="#94a3b8" font-size="11">承压：长久期国债 · 高估值纯概念股</text>
+    <text x="584" y="394" fill="#64748b" font-size="10.5">典型时期：2010–2011 · 2017 · 2021H1</text>
+
+    <rect x="838" y="280" width="254" height="132" rx="10" fill="#111827" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="854" y="304" fill="#f87171" font-size="13" font-weight="700">④ 紧货币 + 紧信用（防御保命期）</text>
+    <text x="854" y="326" fill="#cbd5e1" font-size="11.5">特征：去杠杆、社融回落、信用利差走阔</text>
+    <text x="854" y="348" fill="#f87171" font-size="12" font-weight="600">占优：现金 · 国债逆回购 · 超短债</text>
+    <text x="854" y="370" fill="#94a3b8" font-size="11">承压：高杠杆股 · 弱资质信用债/转债</text>
+    <text x="854" y="394" fill="#64748b" font-size="10.5">典型时期：2018 去杠杆熊市</text>
+  </g>
+</svg>

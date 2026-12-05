@@ -10,11 +10,11 @@
       <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
     <radialGradient id="glow1" cx="85%" cy="18%" r="42%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glow2" cx="15%" cy="88%" r="38%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -34,37 +34,37 @@
   </g>
 
   <!-- Subtle rising trend curve -->
-  <path d="M 760 470 Q 840 430 900 445 T 1030 330 T 1180 185" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
-  <circle cx="1180" cy="185" r="7" fill="#34d399" opacity="0.85"/>
+  <path d="M 760 465 Q 840 420 905 438 T 1035 318 T 1185 170" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity="0.48"/>
+  <circle cx="1185" cy="170" r="7" fill="#34d399" opacity="0.9"/>
 
   <!-- Top badge -->
-  <rect x="84" y="76" width="276" height="36" rx="18" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45"/>
-  <text x="222" y="100" text-anchor="middle" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif" font-size="16" font-weight="600">OPEN SOURCE INVESTING HANDBOOK</text>
+  <rect x="84" y="68" width="368" height="36" rx="18" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="268" y="92" text-anchor="middle" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif" font-size="15" font-weight="600">OPEN SOURCE INVESTING OS · v1.2</text>
 
   <!-- Main Title -->
-  <text x="84" y="210" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif" font-size="76" font-weight="800" letter-spacing="-1">Learn Economics</text>
-  <rect x="84" y="234" width="160" height="6" rx="3" fill="url(#accent)"/>
+  <text x="84" y="198" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif" font-size="76" font-weight="800" letter-spacing="-1">Learn Economics</text>
+  <rect x="84" y="222" width="170" height="6" rx="3" fill="url(#accent)"/>
 
   <!-- Chinese Subtitle -->
-  <text x="84" y="302" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="700">写给理性投资者的宏观经济与 A 股/港股全栈手册</text>
-  <text x="84" y="352" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22">不喊单 · 不画饼 · 第一性原理 · 数学算例 · 历史反例 · 实盘排雷清单</text>
+  <text x="84" y="292" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="33" font-weight="700">写给理性投资者与程序员的宏观与 A/H 股开源投研系统</text>
+  <text x="84" y="340" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21">不喊单 · 不画饼 · 第一性原理 · 数学算例 · 真实公司解剖 · 可复现 Python CLI</text>
 
-  <!-- Feature Pills -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="600">
-    <rect x="84" y="408" width="236" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
-    <text x="202" y="438" text-anchor="middle" fill="#f8fafc">37 篇常青框架 + 实时快照</text>
+  <!-- Feature Pills (2 rows of 3 or 1 row of 4) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600">
+    <rect x="84" y="394" width="266" height="52" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="217" y="426" text-anchor="middle" fill="#f8fafc">37 篇方法论 + 6 篇公司解剖</text>
 
-    <rect x="338" y="408" width="236" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
-    <text x="456" y="438" text-anchor="middle" fill="#f8fafc">宏观 → 中观 → 个股闭环</text>
+    <rect x="368" y="394" width="266" height="52" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="501" y="426" text-anchor="middle" fill="#38bdf8">中美宏观 &amp; ERP 双温度计</text>
 
-    <rect x="592" y="408" width="236" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
-    <text x="710" y="438" text-anchor="middle" fill="#f8fafc">A 股 / 港股 / 转债 / 期权</text>
+    <rect x="652" y="394" width="266" height="52" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="785" y="426" text-anchor="middle" fill="#34d399">六合一计算器 + PNG 卡片</text>
 
-    <rect x="846" y="408" width="236" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
-    <text x="964" y="438" text-anchor="middle" fill="#34d399">交互计算器 + 实战模板</text>
+    <rect x="936" y="394" width="260" height="52" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="1066" y="426" text-anchor="middle" fill="#fbbf24">零依赖 Python 量化 CLI</text>
   </g>
 
   <!-- Footer -->
   <text x="84" y="564" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">github.com/rodson/learn-economics</text>
-  <text x="1196" y="564" text-anchor="end" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18">CC BY-NC-SA 4.0 · Online Docs + EPUB / PDF</text>
+  <text x="1196" y="564" text-anchor="end" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18">CC BY-NC-SA 4.0 · Online Docs + EPUB / PDF + Scripts</text>
 </svg>

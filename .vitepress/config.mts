@@ -8,20 +8,53 @@ export default defineConfig({
   description: '写给理性投资者与程序员的宏观经济学与 A 股/港股投资全栈开源手册',
   lastUpdated: true,
   cleanUrls: true,
+  sitemap: {
+    hostname: 'https://rodson.github.io/learn-economics/'
+  },
   markdown: {
     math: true
   },
   head: [
     ['meta', { name: 'theme-color', content: '#10b981' }],
-    ['meta', { property: 'og:title', content: 'Learn Economics · 宏观经济与 A 股投资全栈开源手册' }],
-    ['meta', { property: 'og:description', content: '37 篇常青方法论 + 自动更新宏观看板 + 五合一投资计算器与财报排雷体检器 + 可复制实盘模板' }]
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:url', content: 'https://rodson.github.io/learn-economics/' }],
+    ['meta', { property: 'og:title', content: 'Learn Economics · 宏观经济与 A 股/港股投资全栈开源操作系统' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content:
+          '37 篇常青方法论 + 6 篇真实公司案例解剖 + 中美宏观双温度计自动看板 + 六合一交互计算器（支持导出 PNG 体检卡）+ 程序员 Python 投研脚本'
+      }
+    ],
+    ['meta', { property: 'og:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: 'Learn Economics · 宏观经济与 A 股/港股投资全栈开源手册' }],
+    [
+      'meta',
+      {
+        name: 'twitter:description',
+        content: '不喊单、无付费群：用第一性原理、数学算例、真实公司复盘与开源工具，建立经得起牛熊检验的个人投资体系。'
+      }
+    ],
+    ['meta', { name: 'twitter:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }]
   ],
   themeConfig: {
     siteTitle: 'Learn Economics',
     nav: [
       { text: '首页', link: '/' },
       { text: '入门起点', link: '/股票涨跌的底层原理' },
-      { text: 'A 股实战', link: '/A股市场生态、资金结构与风格轮动框架' },
+      {
+        text: '实战解剖室',
+        items: [
+          { text: '1. 康美与康得新财务排雷复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
+          { text: '2. 2021 核心资产与光伏反向估值', link: '/cases/2021核心资产泡沫与反向估值复盘' },
+          { text: '3. 高股息红利与港股通税后算账', link: '/cases/高股息红利与港股通税后算账实战' },
+          { text: '4. 银行股 PB-ROE 与不良率排雷', link: '/cases/银行股PB-ROE深度解剖与不良率排雷' },
+          { text: '5. 低价可转债违约排雷复盘', link: '/cases/低价可转债违约排雷复盘' },
+          { text: '6. 硬科技与亏损期创新药估值', link: '/cases/硬科技与亏损期创新药估值实战' }
+        ]
+      },
       { text: '交互计算器', link: '/tools/投资计算器' },
       {
         text: '实战模板',
@@ -30,7 +63,7 @@ export default defineConfig({
           { text: '股票核心假设监控卡片', link: '/templates/股票核心假设监控卡片' }
         ]
       },
-      { text: '宏观快照', link: '/宏观数据与周期快照' }
+      { text: '双温度计', link: '/宏观数据与周期快照' }
     ],
     search: {
       provider: 'local',
@@ -82,9 +115,21 @@ export default defineConfig({
         text: '🛠️ 实战工具与模板',
         collapsed: false,
         items: [
-          { text: '交互式投资计算器（五合一）', link: '/tools/投资计算器' },
+          { text: '交互式投资计算器（六合一）', link: '/tools/投资计算器' },
           { text: '个人投资宪章（IPS）模板', link: '/templates/个人投资宪章IPS模板' },
           { text: '股票核心假设监控卡片', link: '/templates/股票核心假设监控卡片' }
+        ]
+      },
+      {
+        text: '🔍 真实公司与周期实战解剖',
+        collapsed: false,
+        items: [
+          { text: '解剖 1：康美与康得新财务排雷复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
+          { text: '解剖 2：2021 泡沫与光伏反向估值', link: '/cases/2021核心资产泡沫与反向估值复盘' },
+          { text: '解剖 3：高股息与港股通税后算账', link: '/cases/高股息红利与港股通税后算账实战' },
+          { text: '解剖 4：银行股 PB-ROE 与不良率排雷', link: '/cases/银行股PB-ROE深度解剖与不良率排雷' },
+          { text: '解剖 5：低价可转债违约排雷复盘', link: '/cases/低价可转债违约排雷复盘' },
+          { text: '解剖 6：硬科技与亏损期创新药估值', link: '/cases/硬科技与亏损期创新药估值实战' }
         ]
       },
       {
@@ -173,7 +218,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '附：实时市场跟踪',
+        text: '附：中美实时宏观双温度计',
         collapsed: false,
         items: [
           { text: '38. 宏观数据与周期快照', link: '/宏观数据与周期快照' }

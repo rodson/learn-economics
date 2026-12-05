@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="持仓下跌20%决策树：加仓还是割肉">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#sbg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif">
+    <text x="32" y="38" fill="#f8fafc" font-size="18" font-weight="700">持仓下跌 20% 决策树：该逆向加仓、耐心持有，还是果断割肉？</text>
+    <text x="32" y="58" fill="#94a3b8" font-size="12">核心原则：永远围绕「核心假设卡片」做判断，严禁用“等回本再卖”的沉没成本锚定决策</text>
+
+    <!-- Root Trigger -->
+    <rect x="330" y="76" width="300" height="52" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="480" y="99" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">触发预警：单票持仓浮亏 ≥ 20%</text>
+    <text x="480" y="118" text-anchor="middle" fill="#7dd3fc" font-size="11.5">第一步：打开买入前写的《核心假设监控卡片》</text>
+
+    <!-- Branch 1 -->
+    <line x1="480" y1="128" x2="480" y2="156" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="275" y="160" width="410" height="48" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="480" y="182" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="700">检验 1：商业模式 / 护城河 / 财报真伪核心假设是否被证伪？</text>
+    <text x="480" y="199" text-anchor="middle" fill="#94a3b8" font-size="11">例：行业格局永久恶化、现金流塌方、触发八大排雷红灯、管理层违规</text>
+
+    <!-- Left -> Red Sell -->
+    <line x1="360" y1="208" x2="180" y2="256" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="235" y="228" fill="#f87171" font-size="12" font-weight="700">是 · 逻辑证伪</text>
+    <rect x="36" y="262" width="270" height="122" rx="12" fill="#1f1215" stroke="#ef4444" stroke-width="1.6"/>
+    <text x="171" y="288" text-anchor="middle" fill="#f87171" font-size="14" font-weight="700">🔴 果断清仓止损（绝不补仓）</text>
+    <text x="54" y="314" fill="#e2e8f0" font-size="12">• 不幻想“跌多了会反弹再卖”</text>
+    <text x="54" y="336" fill="#e2e8f0" font-size="12">• 逻辑死掉的票越补仓死越惨</text>
+    <text x="54" y="358" fill="#cbd5e1" font-size="11.5">• 回收现金计入《交易日志》错题库</text>
+
+    <!-- Right -> Check 2 -->
+    <line x1="600" y1="208" x2="660" y2="256" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="662" y="232" fill="#34d399" font-size="12" font-weight="700">否 · 只是大盘/情绪杀估值</text>
+    <rect x="375" y="262" width="548" height="44" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+    <text x="649" y="289" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">检验 2：对比当前「预期年化回报」vs 备选池机会成本 &amp; 单票仓位上限</text>
+
+    <!-- Sub-branches under Check 2 -->
+    <line x1="510" y1="306" x2="480" y2="334" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="780" y1="306" x2="800" y2="334" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect x="342" y="340" width="286" height="74" rx="10" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="485" y="363" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">🟢 赔率极佳 + 未达单票上限 → 阶梯加仓</text>
+    <text x="358" y="384" fill="#cbd5e1" font-size="11.5">• 按事前规划每跌 15%–20% 分批加一档</text>
+    <text x="358" y="402" fill="#cbd5e1" font-size="11.5">• 严守单票上限（如 ≤15%），杜绝孤注一掷</text>
+
+    <rect x="648" y="340" width="275" height="74" rx="10" fill="#1e1b10" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="785" y="363" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">🟡 仓位已满 / 有更高赔率标的 → 持有或换股</text>
+    <text x="664" y="384" fill="#cbd5e1" font-size="11.5">• 若新标的 3 年预期回报高出 &gt;5%/年，动态换股</text>
+    <text x="664" y="402" fill="#cbd5e1" font-size="11.5">• 否则锁死仓位、拒绝情绪化频繁交易</text>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+---
+description: "拆解美联储通胀与就业双目标的“三体问题”、泰勒规则参照系及核心指标冲突时的历史出牌顺序。"
+---
+
 # 美联储如何根据CPI、PPI与非农决策
 
 > **核心结论（30 秒版）**
@@ -114,3 +118,9 @@
 三体问题没有解析解，只有不断逼近的数值模拟。美联储也是如此——它永远在用最新的 CPI、PPI 和非农数据修正对经济轨迹的判断，而且自己也会犯错。保持对复杂性的敬畏，才是面对央行政策时最理性的姿态。
 
 > **风险提示**：本文为学习笔记，历史规律不保证未来重现，文中数据仅供参考，不构成任何投资建议。
+
+---
+
+### 权威一手信源与官方数据入口
+- [Federal Reserve FOMC（议息声明、点阵图 SEP 与会议纪要原文）](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
+- [亚特兰大联储 Taylor Rule Utility（泰勒规则实时测算工具）](https://www.atlantafed.org/cqer/research/taylor-rule)

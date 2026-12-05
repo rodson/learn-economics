@@ -1,7 +1,25 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const activeTab = ref<'dcf' | 'margin' | 'hk' | 'position' | 'redflag'>('dcf')
+type TabId = 'dcf' | 'margin' | 'hk' | 'position' | 'redflag' | 'cb'
+
+const props = withDefaults(
+  defineProps<{
+    defaultTab?: TabId
+    singleMode?: boolean
+    title?: string
+  }>(),
+  {
+    defaultTab: 'dcf',
+    singleMode: false,
+    title: ''
+  }
+)
+
+const activeTab = ref<TabId>(props.defaultTab)
+const copyFeedback = ref('')
+const exportFeedback = ref('')
+const labelName = ref('')
 
 // 1. Reverse DCF
 const ev = ref(100)
@@ -96,12 +114,12 @@ const hkTaxType = ref<20 | 28>(20)
 const hkCalc = computed(() => {
   const hPriceCny = Math.max(hPriceHkd.value * fxRate.value, 0.01)
   const aP = Math.max(aPrice.value, 0.01)
-  const ahPremium = ((aP / hPriceCny) - 1) * 100
+  const ahPremium = (aP / hPriceCny - 1) * 100
   const aYield = (dpsCny.value / aP) * 100
   const hGrossYield = (dpsCny.value / hPriceCny) * 100
   const hNetYield = hGrossYield * (1 - hkTaxType.value / 100)
   const spread = hNetYield - aYield
-  const breakevenPremium = ((1 / (1 - hkTaxType.value / 100)) - 1) * 100
+  const breakevenPremium = (1 / (1 - hkTaxType.value / 100) - 1) * 100
   const verdict =
     spread > 0.5
       ? '港股通税后股息显著占优（仍需综合考量汇率波动与港股流动性）'
@@ -155,7 +173,7 @@ const posCalc = computed(() => {
   }
 })
 
-// 5. Annual Report Financial Red-Flag Screener
+// 5. Annual Report 8-Point Financial Red-Flag Screener
 type FlagLevel = 'green' | 'yellow' | 'red'
 
 const vatBase = ref<1.13 | 1.06 | 1.0>(1.13)
@@ -172,10 +190,14 @@ const goodwill = ref(4)
 const netEquity = ref(85)
 const revGrowth = ref(12)
 const arGrowth = ref(9)
+const cip = ref(6)
+const fixedAssets = ref(45)
+const rdCapRatio = ref(5)
 const auditOpinion = ref<'clean' | 'emphasis' | 'qualified'>('clean')
 
 const applyRedFlagPreset = (preset: 'healthy' | 'cash_debt_trap' | 'goodwill_bloat') => {
   if (preset === 'healthy') {
+    labelName.value = '健康制造白马（教学样本）'
     vatBase.value = 1.13
     revenue.value = 100
     cashFromSales.value = 112
@@ -190,24 +212,32 @@ const applyRedFlagPreset = (preset: 'healthy' | 'cash_debt_trap' | 'goodwill_blo
     netEquity.value = 85
     revGrowth.value = 12
     arGrowth.value = 9
+    cip.value = 6
+    fixedAssets.value = 45
+    rdCapRatio.value = 5
     auditOpinion.value = 'clean'
   } else if (preset === 'cash_debt_trap') {
+    labelName.value = '康美/康得新式存贷双高（历史样本）'
     vatBase.value = 1.13
-    revenue.value = 120
-    cashFromSales.value = 96
-    netProfit.value = 14
-    coreProfit.value = 12
-    ocf.value = 6.5
-    cashBal.value = 68
-    interestDebt.value = 55
-    interestIncome.value = 0.35
-    interestExpense.value = 3.8
-    goodwill.value = 12
-    netEquity.value = 90
-    revGrowth.value = 15
-    arGrowth.value = 48
+    revenue.value = 264.8
+    cashFromSales.value = 212.0
+    netProfit.value = 41.0
+    coreProfit.value = 39.2
+    ocf.value = 18.5
+    cashBal.value = 341.5
+    interestDebt.value = 228.0
+    interestIncome.value = 2.6
+    interestExpense.value = 12.8
+    goodwill.value = 4.2
+    netEquity.value = 320.0
+    revGrowth.value = 22
+    arGrowth.value = 54
+    cip.value = 38.0
+    fixedAssets.value = 52.0
+    rdCapRatio.value = 18
     auditOpinion.value = 'emphasis'
   } else {
+    labelName.value = '高商誉+研发资本化虚胖（教学样本）'
     vatBase.value = 1.06
     revenue.value = 80
     cashFromSales.value = 78
@@ -222,6 +252,9 @@ const applyRedFlagPreset = (preset: 'healthy' | 'cash_debt_trap' | 'goodwill_blo
     netEquity.value = 80
     revGrowth.value = 8
     arGrowth.value = 26
+    cip.value = 24
+    fixedAssets.value = 35
+    rdCapRatio.value = 48
     auditOpinion.value = 'clean'
   }
 }
@@ -238,6 +271,8 @@ const redFlagResult = computed(() => {
   const debtCost = interestDebt.value > 0 ? (interestExpense.value / interestDebt.value) * 100 : 0
   const goodwillPct = (goodwill.value / eq) * 100
   const arDiff = arGrowth.value - revGrowth.value
+  const cipRatio = fixedAssets.value > 0 ? (cip.value / fixedAssets.value) * 100 : cip.value > 0 ? 100 : 0
+  const rdCap = Math.max(0, rdCapRatio.value)
 
   const items: Array<{ name: string; value: string; level: FlagLevel; detail: string }> = []
 
@@ -318,16 +353,17 @@ const redFlagResult = computed(() => {
   })
 
   // 5. High cash + High debt trap
-  const isDoubleHigh = cashBal.value > 0 && interestDebt.value >= cashBal.value * 0.6 && interestDebt.value >= netEquity.value * 0.25
+  const isDoubleHigh =
+    cashBal.value > 0 && interestDebt.value >= cashBal.value * 0.6 && interestDebt.value >= netEquity.value * 0.25
   const yieldMismatch = isDoubleHigh && (cashYield < 1.0 || debtCost - cashYield > 3.5)
   let cdLevel: FlagLevel = 'green'
   let cdDetail = `现金收益 ${cashYield.toFixed(2)}% / 债务成本 ${debtCost.toFixed(2)}%，未见典型存贷双高异象。`
   if (yieldMismatch) {
     cdLevel = 'red'
-    cdDetail = `典型「存贷双高」高危信号：账面现金 ¥${cashBal.value} 亿但存款收益率仅 ${cashYield.toFixed(2)}%，却以 ${debtCost.toFixed(2)}% 成本大额借债！`
+    cdDetail = `典型「存贷双高」高危信号：账面现金 ¥${cashBal.value} 亿但隐含存款利率仅 ${cashYield.toFixed(2)}%，却以 ${debtCost.toFixed(2)}% 成本大额借债！`
   } else if (isDoubleHigh) {
     cdLevel = 'yellow'
-    cdDetail = `货币资金与有息负债同时偏高，需核查受限资金、子公司留存或境外资金归集障碍。`
+    cdDetail = '货币资金与有息负债同时偏高，需核查受限资金、子公司留存或境外资金归集障碍。'
   }
   items.push({
     name: '5. 存贷双高体检（存款收益 vs 融资成本）',
@@ -370,34 +406,515 @@ const redFlagResult = computed(() => {
     detail: arDetail
   })
 
+  // 8. Construction in Progress (CIP) & R&D Capitalization
+  let cipLevel: FlagLevel = 'green'
+  let cipDetail = `在建工程/固定资产 ${cipRatio.toFixed(1)}%，研发资本化率 ${rdCap.toFixed(1)}%，会计处理保守。`
+  if (cipRatio >= 60 || rdCap >= 40) {
+    cipLevel = 'red'
+    cipDetail = `在建工程占比（${cipRatio.toFixed(1)}%）或研发资本化率（${rdCap.toFixed(1)}%）触发高危线：高度警惕延迟转固逃避折旧、利益输送或把费用藏进无形资产。`
+  } else if (cipRatio >= 35 || rdCap >= 20) {
+    cipLevel = 'yellow'
+    cipDetail = `在建工程占比（${cipRatio.toFixed(1)}%）或研发资本化率（${rdCap.toFixed(1)}%）偏高，需结合扩产周期检查近 3 年转固率与研发摊销政策。`
+  }
+  items.push({
+    name: '8. 在建工程异常 & 研发资本化率',
+    value: `${cipRatio.toFixed(0)}% / ${rdCap.toFixed(0)}%`,
+    level: cipLevel,
+    detail: cipDetail
+  })
+
   const redCount = items.filter((i) => i.level === 'red').length
   const yellowCount = items.filter((i) => i.level === 'yellow').length
 
   let overallLevel: FlagLevel = 'green'
-  let overallTitle = '绿灯 · 财报基础质量健康'
-  let overallDesc = '核心现金流与资产负债表未见明显排雷项，可进入商业模式、护城河与反向估值阶段。'
+  let overallTitle = '绿灯 · 八大财报排雷项基础健康'
+  let overallDesc = '核心现金流、资产负债表与会计处理未见明显红线，可进入商业模式、护城河与反向估值阶段。'
   if (redCount > 0) {
     overallLevel = 'red'
     overallTitle = `红灯 · 命中 ${redCount} 项高危排雷红线`
-    overallDesc = '存在显著财务质量或造假/减值隐患；除非你能用行业特殊逻辑逐条证伪，否则建议直接一票否决。'
+    overallDesc = '存在显著财务质量、造假或减值隐患；除非你能用行业特殊逻辑逐条证伪，否则建议直接一票否决。'
   } else if (yellowCount > 0) {
     overallLevel = 'yellow'
     overallTitle = `黄灯 · 发现 ${yellowCount} 项需重点深挖信号`
-    overallDesc = '未触发致命红线，但需结合连续 3–5 年年报附注进一步核查异常科目成因。'
+    overallDesc = '未触发致命红线，但需结合连续 3–5 年年报附注与同行对比进一步核查异常成因。'
   }
 
   return { items, redCount, yellowCount, overallLevel, overallTitle, overallDesc }
 })
+
+// 6. Convertible Bond Double-Low / Call-Redemption / Downward-Revision Game
+const cbPrice = ref(114.5)
+const stockPrice = ref(12.6)
+const convPrice = ref(13.0)
+const cbRemainYears = ref(3.5)
+const cbRedeemPrice = ref(112.0)
+const cbCouponSum = ref(3.8)
+const cbDiscountRate = ref(4.2)
+
+const applyCbPreset = (preset: 'double_low' | 'bond_floor' | 'call_danger') => {
+  if (preset === 'double_low') {
+    labelName.value = '均衡双低可转债（教学样本）'
+    cbPrice.value = 114.5
+    stockPrice.value = 12.6
+    convPrice.value = 13.0
+    cbRemainYears.value = 3.5
+    cbRedeemPrice.value = 112.0
+    cbCouponSum.value = 3.8
+    cbDiscountRate.value = 4.2
+  } else if (preset === 'bond_floor') {
+    labelName.value = '深度破面债性防守（教学样本）'
+    cbPrice.value = 96.5
+    stockPrice.value = 7.2
+    convPrice.value = 12.0
+    cbRemainYears.value = 2.6
+    cbRedeemPrice.value = 113.0
+    cbCouponSum.value = 2.8
+    cbDiscountRate.value = 5.0
+  } else {
+    labelName.value = '高溢价强赎风险债（教学样本）'
+    cbPrice.value = 148.0
+    stockPrice.value = 17.5
+    convPrice.value = 13.0
+    cbRemainYears.value = 2.8
+    cbRedeemPrice.value = 110.0
+    cbCouponSum.value = 2.2
+    cbDiscountRate.value = 4.0
+  }
+}
+
+const cbCalc = computed(() => {
+  const price = Math.max(cbPrice.value, 1)
+  const sp = Math.max(stockPrice.value, 0.01)
+  const cp = Math.max(convPrice.value, 0.01)
+  const yrs = Math.max(cbRemainYears.value, 0.25)
+  const redeem = Math.max(cbRedeemPrice.value, 100)
+  const extraCoupons = Math.max(cbCouponSum.value, 0)
+  const disc = Math.max(cbDiscountRate.value, 0.5) / 100
+
+  const convValue = (100 / cp) * sp
+  const premiumPct = ((price - convValue) / convValue) * 100
+  const doubleLow = price + premiumPct
+
+  // Pre-tax & After-tax (20% personal income tax on interest & redemption premium above 100)
+  const preTaxTotalCash = redeem + extraCoupons
+  const preTaxYtm = (Math.pow(preTaxTotalCash / price, 1 / yrs) - 1) * 100
+
+  const interestTax = (Math.max(redeem - 100, 0) + extraCoupons) * 0.2
+  const afterTaxTotalCash = preTaxTotalCash - interestTax
+  const afterTaxYtm = (Math.pow(afterTaxTotalCash / price, 1 / yrs) - 1) * 100
+
+  // Straight bond floor PV approximation
+  const annualCoupon = extraCoupons / yrs
+  let bondFloor = 0
+  const fullYears = Math.floor(yrs)
+  for (let t = 1; t <= fullYears; t++) {
+    bondFloor += annualCoupon / Math.pow(1 + disc, t)
+  }
+  bondFloor += redeem / Math.pow(1 + disc, yrs)
+  const bondFloorGapPct = ((price - bondFloor) / bondFloor) * 100
+
+  const callTriggerStock = cp * 1.3
+  const reviseTriggerStock = cp * 0.85
+  const callTriggered = sp >= callTriggerStock
+
+  let tone: FlagLevel = 'green'
+  let verdict = '攻守兼备的「双低」均衡区，具备债底保护与向上弹性。'
+  if (callTriggered && premiumPct > 5) {
+    tone = 'red'
+    verdict = `高危警告：正股已站上 130% 强赎触发线（¥${callTriggerStock.toFixed(2)}）且溢价率达 ${premiumPct.toFixed(1)}%，一旦公告强赎，溢价将瞬间归零！`
+  } else if (price < 92) {
+    tone = 'yellow'
+    verdict = '价格已显著跌破百元面值：先按「五条违约红线」排除退市/偿债信用风险，切勿闭眼当无风险债底！'
+  } else if (doubleLow > 145) {
+    tone = 'yellow'
+    verdict = `双低值偏高（${doubleLow.toFixed(1)}），若正股回落将承受“杀估值+杀溢价”双重回撤，追高赔率不佳。`
+  } else if (doubleLow <= 125 && afterTaxYtm > 0) {
+    tone = 'green'
+    verdict = `典型低位高赔率区间（双低 ${doubleLow.toFixed(1)}，税后 YTM ${afterTaxYtm.toFixed(2)}%），重点核验发行人偿债能力与下修意愿。`
+  }
+
+  return {
+    convValue: convValue.toFixed(2),
+    premiumPct: premiumPct.toFixed(2),
+    doubleLow: doubleLow.toFixed(1),
+    preTaxYtm: preTaxYtm.toFixed(2),
+    afterTaxYtm: afterTaxYtm.toFixed(2),
+    bondFloor: bondFloor.toFixed(2),
+    bondFloorGapPct: (bondFloorGapPct >= 0 ? '+' : '') + bondFloorGapPct.toFixed(1),
+    callTriggerStock: callTriggerStock.toFixed(2),
+    reviseTriggerStock: reviseTriggerStock.toFixed(2),
+    callStatus: callTriggered ? '⚠️ 已触及 130% 强赎计数区' : `距 130% 强赎还差 +${(((callTriggerStock - sp) / sp) * 100).toFixed(1)}%`,
+    tone,
+    verdict
+  }
+})
+
+const tabMeta: Record<TabId, { title: string; subtitle: string }> = {
+  dcf: { title: '反向估值（Reverse DCF）测算报告', subtitle: '市场隐含增速与安全边际校验' },
+  margin: { title: '两融强平与杠杆磨损测算报告', subtitle: '维保比例生死线与 ½σ² 波动率拖累' },
+  hk: { title: '港股通税后股息 & AH 溢价测算报告', subtitle: '扣除 20%/28% 红利税后的真实性价比' },
+  position: { title: '以损定仓 & 半凯利仓位测算报告', subtitle: '单笔风险预算与几何复利最优仓位' },
+  redflag: { title: '年报八大财务排雷红黄绿灯体检单', subtitle: '现金流含金量 · 存贷双高 · 商誉 · 在建工程与研发资本化' },
+  cb: { title: '可转债双低与强赎/下修博弈报告', subtitle: '转股溢价率 · 税后 YTM · 债底保护垫 · 130% 强赎生死线' }
+}
+
+const buildExportSummary = () => {
+  const targetTitle = labelName.value.trim() ? `【${labelName.value.trim()}】` : ''
+  const meta = tabMeta[activeTab.value]
+  const footer = '由 Learn Economics 开源投资工具箱生成 · github.com/rodson/learn-economics'
+
+  if (activeTab.value === 'dcf') {
+    const r = reverseDcf.value
+    const metrics = [
+      { k: `隐含未来 ${years.value} 年 FCF 年化增速`, v: `${r.gPct}%`, tone: Number(r.gPct) >= 18 ? 'red' : 'brand' },
+      { k: '当前 EV / FCF 倍数', v: `${r.currentMult}x`, tone: 'neutral' },
+      { k: `第 ${years.value} 年需达到 FCF`, v: `${r.finalFcf} 亿（翻 ${r.multiple} 倍）`, tone: 'neutral' },
+      { k: '现值结构（预测期 / 终值）', v: `${r.pvFlowShare}% / ${r.pvTermShare}%`, tone: 'neutral' }
+    ]
+    const md = [
+      `### ${targetTitle}${meta.title}`,
+      `- 输入参数：EV = ${ev.value} 亿 · FCF₀ = ${fcf0.value} 亿 · WACC = ${wacc.value}% · 第 ${years.value} 年退出倍数 = ${exitMult.value}x`,
+      `- **市场隐含 ${years.value} 年 FCF 年化增速**：**${r.gPct}%**（第 ${years.value} 年需增至 ${r.finalFcf} 亿，翻 ${r.multiple} 倍）`,
+      `- **现值占比**：前 ${years.value} 年 ${r.pvFlowShare}% / 终值 ${r.pvTermShare}%`,
+      `- **商业结论**：${r.comment}`,
+      '',
+      `> ${footer}`
+    ].join('\n')
+    return { header: `${targetTitle}${meta.title}`, subtitle: meta.subtitle, verdict: r.comment, verdictTone: Number(r.gPct) >= 18 ? 'red' : 'green', metrics, md }
+  }
+
+  if (activeTab.value === 'margin') {
+    const r = marginCalc.value
+    const metrics = [
+      { k: '总持仓 / 名义杠杆', v: `${r.total} 万（${r.leverage}x）`, tone: 'neutral' },
+      { k: '初始维持担保比例', v: r.initRatio, tone: 'neutral' },
+      { k: `触发 ${forceRatio.value}% 强平线所需跌幅`, v: `−${r.dropToForce}`, tone: 'red' },
+      { k: '触发强平时自有本金亏损', v: `−${r.equityLossAtForce}`, tone: 'red' },
+      { k: '每年刚性融资利息', v: `${r.annualInterest} 万元/年`, tone: 'neutral' },
+      { k: '波动率拖累（½σ²）放大倍数', v: `${r.volDragMult} 倍`, tone: 'yellow' }
+    ]
+    const verdict = `下跌 ${r.dropToWarn} 触发 ${warnRatio.value}% 警戒线；跌至 −${r.dropToForce} 触发券商强平，本金已亏 −${r.equityLossAtForce}。`
+    const md = [
+      `### ${targetTitle}${meta.title}`,
+      `- 输入参数：本金 ${equity.value} 万 · 融资 ${debt.value} 万 · 利率 ${marginRate.value}% · 警戒/强平 ${warnRatio.value}%/${forceRatio.value}%`,
+      `- **名义杠杆**：${r.leverage}x（波动率拖累放大 **${r.volDragMult} 倍**）`,
+      `- **强平红线**：下跌 **${r.dropToForce}** 即触及强平，届时自有本金亏损 **${r.equityLossAtForce}**`,
+      `- **年度刚性利息**：${r.annualInterest} 万元`,
+      '',
+      `> ${footer}`
+    ].join('\n')
+    return { header: `${targetTitle}${meta.title}`, subtitle: meta.subtitle, verdict, verdictTone: 'red', metrics, md }
+  }
+
+  if (activeTab.value === 'hk') {
+    const r = hkCalc.value
+    const metrics = [
+      { k: 'H 股折合人民币 / A/H 溢价', v: `¥${r.hPriceCny}（溢价 ${r.ahPremium}%）`, tone: 'neutral' },
+      { k: 'A 股税后股息率（持股>1年）', v: `${r.aYield}%`, tone: 'neutral' },
+      { k: '港股通税前名义股息率', v: `${r.hGrossYield}%`, tone: 'neutral' },
+      { k: `港股通扣 ${hkTaxType.value}% 税后股息率`, v: `${r.hNetYield}%（差值 ${r.spread}%）`, tone: 'brand' }
+    ]
+    const verdict = `税后打平溢价线 ${r.breakevenPremium}%：${r.verdict}`
+    const md = [
+      `### ${targetTitle}${meta.title}`,
+      `- 输入参数：A 股 ¥${aPrice.value} · H 股 HK$${hPriceHkd.value}（汇率 ${fxRate.value}）· 分红 ¥${dpsCny.value} · 红利税 ${hkTaxType.value}%`,
+      `- **A/H 溢价率**：${r.ahPremium}%（税后打平线 ${r.breakevenPremium}%）`,
+      `- **税后真实股息率**：A 股 **${r.aYield}%** vs 港股通 **${r.hNetYield}%**（差值 **${r.spread}%**）`,
+      `- **结论**：${r.verdict}`,
+      '',
+      `> ${footer}`
+    ].join('\n')
+    return { header: `${targetTitle}${meta.title}`, subtitle: meta.subtitle, verdict, verdictTone: 'green', metrics, md }
+  }
+
+  if (activeTab.value === 'position') {
+    const r = posCalc.value
+    const metrics = [
+      { k: '建议买入股数（100 股整手）', v: `${r.aShareLots} 股`, tone: 'brand' },
+      { k: '建仓金额 / 占总资金比例', v: `¥${r.posAmount}（${r.posPct}%）`, tone: 'neutral' },
+      { k: '触发止损实际亏损额', v: `¥${r.actualRisk}（预算 ¥${r.maxRisk}）`, tone: 'neutral' },
+      { k: '满凯利 / 推荐半凯利上限', v: `${r.fullKellyPct} / ${r.halfKellyPct}`, tone: 'brand' }
+    ]
+    const verdict = `按单笔风险 ${riskPct.value}% 以损定仓买入 ${r.aShareLots} 股（仓位 ${r.posPct}%）；长期复利半凯利上限 ${r.halfKellyPct}。`
+    const md = [
+      `### ${targetTitle}${meta.title}`,
+      `- 以损定仓：总资金 ¥${account.value} · 单笔风险 ${riskPct.value}% · 买入价 ¥${entryPrice.value} · 止损价 ¥${stopPrice.value}`,
+      `- **建议买入**：**${r.aShareLots} 股**（金额 ¥${r.posAmount}，占总资金 **${r.posPct}%**，最大实亏 ¥${r.actualRisk}）`,
+      `- **凯利参考**（胜率 ${winRate.value}% / 盈亏比 ${payOff.value}）：满凯利 ${r.fullKellyPct} · **推荐半凯利 ${r.halfKellyPct}**`,
+      '',
+      `> ${footer}`
+    ].join('\n')
+    return { header: `${targetTitle}${meta.title}`, subtitle: meta.subtitle, verdict, verdictTone: 'green', metrics, md }
+  }
+
+  if (activeTab.value === 'cb') {
+    const r = cbCalc.value
+    const metrics = [
+      { k: '转股价值 / 转股溢价率', v: `¥${r.convValue}（${r.premiumPct}%）`, tone: Number(r.premiumPct) > 40 ? 'yellow' : 'neutral' },
+      { k: '双低值（现价 + 溢价率×100）', v: r.doubleLow, tone: Number(r.doubleLow) <= 130 ? 'brand' : 'yellow' },
+      { k: '税前 / 税后到期收益率 YTM', v: `${r.preTaxYtm}% / ${r.afterTaxYtm}%`, tone: Number(r.afterTaxYtm) > 0 ? 'brand' : 'neutral' },
+      { k: '纯债债底价值 / 偏离债底', v: `¥${r.bondFloor}（${r.bondFloorGapPct}%）`, tone: 'neutral' },
+      { k: '130% 强赎正股触发线', v: `¥${r.callTriggerStock}`, tone: r.tone === 'red' ? 'red' : 'neutral' },
+      { k: '85% 下修博弈正股线', v: `¥${r.reviseTriggerStock}`, tone: 'neutral' }
+    ]
+    const md = [
+      `### ${targetTitle}${meta.title}`,
+      `- 输入参数：转债现价 ¥${cbPrice.value} · 正股 ¥${stockPrice.value} · 转股价 ¥${convPrice.value} · 剩余 ${cbRemainYears.value} 年 · 到期赎回价 ¥${cbRedeemPrice.value}`,
+      `- **双低指标**：转股价值 ¥${r.convValue} · 溢价率 **${r.premiumPct}%** · **双低值 ${r.doubleLow}**`,
+      `- **债底与收益**：纯债价值 ¥${r.bondFloor}（溢价 ${r.bondFloorGapPct}%） · 税前/税后 YTM **${r.preTaxYtm}% / ${r.afterTaxYtm}%**`,
+      `- **条款博弈**：130% 强赎线 ¥${r.callTriggerStock}（${r.callStatus}） · 85% 下修线 ¥${r.reviseTriggerStock}`,
+      `- **结论**：${r.verdict}`,
+      '',
+      `> ${footer}`
+    ].join('\n')
+    return { header: `${targetTitle}${meta.title}`, subtitle: meta.subtitle, verdict: r.verdict, verdictTone: r.tone, metrics, md }
+  }
+
+  // redflag
+  const r = redFlagResult.value
+  const emojiMap: Record<FlagLevel, string> = { green: '🟢', yellow: '🟡', red: '🔴' }
+  const metrics = r.items.map((item) => ({
+    k: item.name,
+    v: item.value,
+    tone: item.level
+  }))
+  const md = [
+    `### ${targetTitle}${meta.title}`,
+    `**综合体检结论**：${r.overallTitle} — ${r.overallDesc}`,
+    '',
+    '| 排雷项目 | 读数 | 状态 | 诊断 |',
+    '| :--- | :---: | :---: | :--- |',
+    ...r.items.map((i) => `| ${i.name} | \`${i.value}\` | ${emojiMap[i.level]} | ${i.detail} |`),
+    '',
+    `> ${footer}`
+  ].join('\n')
+  return {
+    header: `${targetTitle}${meta.title}`,
+    subtitle: meta.subtitle,
+    verdict: `${r.overallTitle}：${r.overallDesc}`,
+    verdictTone: r.overallLevel,
+    metrics,
+    md
+  }
+}
+
+const copyMarkdown = async () => {
+  const { md } = buildExportSummary()
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      await navigator.clipboard.writeText(md)
+    } else {
+      const ta = document.createElement('textarea')
+      ta.value = md
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      document.body.removeChild(ta)
+    }
+    copyFeedback.value = '✅ 已复制 Markdown 结论'
+  } catch {
+    copyFeedback.value = '⚠️ 复制失败，请检查浏览器权限'
+  }
+  setTimeout(() => {
+    copyFeedback.value = ''
+  }, 2400)
+}
+
+const wrapTextLines = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] => {
+  const lines: string[] = []
+  let current = ''
+  for (const ch of text) {
+    const next = current + ch
+    if (ctx.measureText(next).width > maxWidth && current) {
+      lines.push(current)
+      current = ch
+    } else {
+      current = next
+    }
+  }
+  if (current) lines.push(current)
+  return lines
+}
+
+const drawRoundedRect = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) => {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+}
+
+const exportCardPng = () => {
+  if (typeof document === 'undefined') return
+  const summary = buildExportSummary()
+  const W = 1080
+  const cols = 2
+  const rows = Math.ceil(summary.metrics.length / cols)
+  const cardH = 92
+  const gap = 16
+  const gridTop = 250
+  const gridHeight = rows * cardH + (rows - 1) * gap
+  const H = Math.max(620, gridTop + gridHeight + 110)
+
+  const canvas = document.createElement('canvas')
+  const dpr = 2
+  canvas.width = W * dpr
+  canvas.height = H * dpr
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.scale(dpr, dpr)
+
+  const fontStack = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif'
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, W, H)
+  grad.addColorStop(0, '#0b1120')
+  grad.addColorStop(1, '#0f172a')
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, W, H)
+
+  // Subtle border
+  drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 20)
+  ctx.strokeStyle = '#1e293b'
+  ctx.lineWidth = 2
+  ctx.stroke()
+
+  // Brand pill
+  drawRoundedRect(ctx, 52, 48, 250, 32, 16)
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.16)'
+  ctx.fill()
+  ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)'
+  ctx.lineWidth = 1
+  ctx.stroke()
+  ctx.fillStyle = '#34d399'
+  ctx.font = `600 14px ${fontStack}`
+  ctx.fillText('LEARN ECONOMICS · 开源投研工具', 68, 69)
+
+  // Date stamp
+  const today = new Date().toISOString().slice(0, 10)
+  ctx.fillStyle = '#64748b'
+  ctx.font = `500 14px ${fontStack}`
+  ctx.textAlign = 'right'
+  ctx.fillText(`生成日期：${today}`, W - 52, 69)
+  ctx.textAlign = 'left'
+
+  // Title & subtitle
+  ctx.fillStyle = '#f8fafc'
+  ctx.font = `700 30px ${fontStack}`
+  ctx.fillText(summary.header.slice(0, 34), 52, 124)
+
+  ctx.fillStyle = '#94a3b8'
+  ctx.font = `400 16px ${fontStack}`
+  ctx.fillText(summary.subtitle, 52, 154)
+
+  // Verdict banner
+  const toneColors: Record<string, { bg: string; border: string; fg: string }> = {
+    green: { bg: 'rgba(16, 185, 129, 0.14)', border: '#10b981', fg: '#34d399' },
+    brand: { bg: 'rgba(16, 185, 129, 0.14)', border: '#10b981', fg: '#34d399' },
+    yellow: { bg: 'rgba(245, 158, 11, 0.14)', border: '#f59e0b', fg: '#fbbf24' },
+    red: { bg: 'rgba(239, 68, 68, 0.14)', border: '#ef4444', fg: '#f87171' },
+    neutral: { bg: '#111827', border: '#334155', fg: '#f8fafc' }
+  }
+  const vt = toneColors[summary.verdictTone] || toneColors.green
+  drawRoundedRect(ctx, 52, 174, W - 104, 58, 12)
+  ctx.fillStyle = vt.bg
+  ctx.fill()
+  ctx.strokeStyle = vt.border
+  ctx.lineWidth = 1.5
+  ctx.stroke()
+
+  ctx.fillStyle = vt.fg
+  ctx.font = `600 16px ${fontStack}`
+  const verdictLines = wrapTextLines(ctx, summary.verdict, W - 140).slice(0, 2)
+  verdictLines.forEach((line, i) => {
+    ctx.fillText(line, 70, 200 + i * 22)
+  })
+
+  // Metric cards
+  const cardW = (W - 104 - gap) / 2
+  summary.metrics.forEach((m, idx) => {
+    const col = idx % cols
+    const row = Math.floor(idx / cols)
+    const x = 52 + col * (cardW + gap)
+    const y = gridTop + row * (cardH + gap)
+    const t = toneColors[m.tone] || toneColors.neutral
+
+    drawRoundedRect(ctx, x, y, cardW, cardH, 12)
+    ctx.fillStyle = '#111827'
+    ctx.fill()
+    ctx.strokeStyle = '#1f2937'
+    ctx.lineWidth = 1.2
+    ctx.stroke()
+
+    // Left accent bar
+    drawRoundedRect(ctx, x, y, 5, cardH, 3)
+    ctx.fillStyle = t.border
+    ctx.fill()
+
+    ctx.fillStyle = '#94a3b8'
+    ctx.font = `500 14px ${fontStack}`
+    ctx.fillText(m.k, x + 20, y + 32)
+
+    ctx.fillStyle = t.fg
+    ctx.font = `700 24px ${fontStack}`
+    ctx.fillText(m.v, x + 20, y + 70)
+  })
+
+  // Footer
+  const footerY = H - 48
+  ctx.strokeStyle = '#1e293b'
+  ctx.beginPath()
+  ctx.moveTo(52, footerY - 26)
+  ctx.lineTo(W - 52, footerY - 26)
+  ctx.stroke()
+
+  ctx.fillStyle = '#94a3b8'
+  ctx.font = `600 14px ${fontStack}`
+  ctx.fillText('github.com/rodson/learn-economics · 不喊单 · 第一性原理开源投资手册', 52, footerY)
+
+  ctx.fillStyle = '#64748b'
+  ctx.font = `400 13px ${fontStack}`
+  ctx.textAlign = 'right'
+  ctx.fillText('仅作学习测算参考，不构成投资建议', W - 52, footerY)
+
+  const link = document.createElement('a')
+  link.download = `learn-economics-${activeTab.value}-${today}.png`
+  link.href = canvas.toDataURL('image/png')
+  link.click()
+
+  exportFeedback.value = '🖼️ 已导出 PNG 体检卡片'
+  setTimeout(() => {
+    exportFeedback.value = ''
+  }, 2400)
+}
 </script>
 
 <template>
-  <div class="calc-wrap">
-    <div class="calc-tabs">
+  <div class="calc-wrap" :class="{ 'single-mode': props.singleMode }">
+    <div v-if="props.singleMode" class="single-header">
+      <div>
+        <div class="single-badge">交互算一算 · 随读随测</div>
+        <div class="single-title">{{ props.title || tabMeta[activeTab].title }}</div>
+      </div>
+      <a class="single-all-link" href="/learn-economics/tools/投资计算器">打开完整六合一工具箱 →</a>
+    </div>
+
+    <div v-else class="calc-tabs">
       <button :class="{ active: activeTab === 'dcf' }" @click="activeTab = 'dcf'">1. 反向估值 (Reverse DCF)</button>
       <button :class="{ active: activeTab === 'margin' }" @click="activeTab = 'margin'">2. 两融强平与杠杆磨损</button>
       <button :class="{ active: activeTab === 'hk' }" @click="activeTab = 'hk'">3. 港股通税后股息 & AH 溢价</button>
       <button :class="{ active: activeTab === 'position' }" @click="activeTab = 'position'">4. 以损定仓 & 半凯利</button>
-      <button :class="{ active: activeTab === 'redflag' }" @click="activeTab = 'redflag'">5. 年报财务排雷体检器</button>
+      <button :class="{ active: activeTab === 'redflag' }" @click="activeTab = 'redflag'">5. 年报八大财务排雷体检器</button>
+      <button :class="{ active: activeTab === 'cb' }" @click="activeTab = 'cb'">6. 可转债双低与强赎博弈</button>
     </div>
 
     <!-- Tab 1: Reverse DCF -->
@@ -543,13 +1060,13 @@ const redFlagResult = computed(() => {
       </div>
     </div>
 
-    <!-- Tab 5: Financial Red-Flag Screener -->
+    <!-- Tab 5: 8-Point Financial Red-Flag Screener -->
     <div v-if="activeTab === 'redflag'" class="calc-panel">
       <div class="preset-bar">
-        <span>一键载入教学样本：</span>
+        <span>一键载入教学/历史样本：</span>
         <button type="button" @click="applyRedFlagPreset('healthy')">✅ 健康制造白马</button>
-        <button type="button" @click="applyRedFlagPreset('cash_debt_trap')">🚨 存贷双高暴雷样本</button>
-        <button type="button" @click="applyRedFlagPreset('goodwill_bloat')">⚠️ 高商誉+利润虚胖样本</button>
+        <button type="button" @click="applyRedFlagPreset('cash_debt_trap')">🚨 康美式存贷双高样本</button>
+        <button type="button" @click="applyRedFlagPreset('goodwill_bloat')">⚠️ 高商誉+研发虚胖样本</button>
       </div>
       <div class="calc-grid">
         <label>
@@ -581,6 +1098,9 @@ const redFlagResult = computed(() => {
         <label>归母净资产（亿元）<input v-model.number="netEquity" type="number" step="5" min="0.1" /></label>
         <label>营收同比增速（%）<input v-model.number="revGrowth" type="number" step="1" /></label>
         <label>应收账款同比增速（%）<input v-model.number="arGrowth" type="number" step="1" /></label>
+        <label>在建工程（亿元）<input v-model.number="cip" type="number" step="1" min="0" /></label>
+        <label>固定资产（亿元）<input v-model.number="fixedAssets" type="number" step="2" min="0" /></label>
+        <label>研发支出资本化率（%）<input v-model.number="rdCapRatio" type="number" step="2" min="0" max="100" /></label>
       </div>
 
       <div class="verdict-banner" :class="redFlagResult.overallLevel">
@@ -599,8 +1119,75 @@ const redFlagResult = computed(() => {
       </div>
     </div>
 
+    <!-- Tab 6: Convertible Bond Double-Low & Redemption Game -->
+    <div v-if="activeTab === 'cb'" class="calc-panel">
+      <div class="preset-bar">
+        <span>一键载入典型转债形态：</span>
+        <button type="button" @click="applyCbPreset('double_low')">⚖️ 均衡双低债</button>
+        <button type="button" @click="applyCbPreset('bond_floor')">🛡️ 破面债性防守</button>
+        <button type="button" @click="applyCbPreset('call_danger')">🚨 高溢价强赎危险区</button>
+      </div>
+      <div class="calc-grid">
+        <label>转债现价（元/张）<input v-model.number="cbPrice" type="number" step="0.5" min="30" max="500" /></label>
+        <label>正股现价（元）<input v-model.number="stockPrice" type="number" step="0.2" min="0.5" /></label>
+        <label>当前转股价（元）<input v-model.number="convPrice" type="number" step="0.2" min="0.5" /></label>
+        <label>剩余年限（年）<input v-model.number="cbRemainYears" type="number" step="0.2" min="0.3" max="6" /></label>
+        <label>到期赎回价（含最后年息）<input v-model.number="cbRedeemPrice" type="number" step="0.5" min="100" max="130" /></label>
+        <label>剩余期间其余票息合计（元）<input v-model.number="cbCouponSum" type="number" step="0.2" min="0" max="20" /></label>
+        <label>同评级纯债贴现率（%）<input v-model.number="cbDiscountRate" type="number" step="0.2" min="1.5" max="15" /></label>
+      </div>
+      <div class="verdict-banner" :class="cbCalc.tone">
+        <strong>{{ cbCalc.callStatus }} · 双低值 {{ cbCalc.doubleLow }}</strong>
+        <span>{{ cbCalc.verdict }}</span>
+      </div>
+      <div class="calc-results">
+        <div class="metric">
+          <span>转股价值 / 转股溢价率</span>
+          <strong>¥{{ cbCalc.convValue }}（{{ cbCalc.premiumPct }}%）</strong>
+        </div>
+        <div class="metric highlight">
+          <span>双低值（现价 + 溢价率×100）</span>
+          <strong>{{ cbCalc.doubleLow }}</strong>
+        </div>
+        <div class="metric">
+          <span>税前 / 扣20%税后 YTM</span>
+          <strong>{{ cbCalc.preTaxYtm }}% / {{ cbCalc.afterTaxYtm }}%</strong>
+        </div>
+        <div class="metric">
+          <span>纯债债底价值 / 偏离债底</span>
+          <strong>¥{{ cbCalc.bondFloor }}（{{ cbCalc.bondFloorGapPct }}%）</strong>
+        </div>
+        <div class="metric" :class="{ danger: cbCalc.tone === 'red' }">
+          <span>130% 强赎正股触发线</span>
+          <strong>¥{{ cbCalc.callTriggerStock }}</strong>
+        </div>
+        <div class="metric">
+          <span>85% 下修博弈正股线</span>
+          <strong>¥{{ cbCalc.reviseTriggerStock }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export & Share Toolbar -->
+    <div class="export-bar">
+      <input
+        v-model="labelName"
+        type="text"
+        class="label-input"
+        placeholder="可选：输入标的名称（如 600519 贵州茅台）印在导出卡片上"
+      />
+      <div class="export-actions">
+        <button type="button" class="export-btn" @click="copyMarkdown">
+          {{ copyFeedback || '📋 复制 Markdown 结论' }}
+        </button>
+        <button type="button" class="export-btn primary" @click="exportCardPng">
+          {{ exportFeedback || '🖼️ 导出体检卡片 PNG' }}
+        </button>
+      </div>
+    </div>
+
     <div class="calc-footer-cta">
-      <span>觉得这个工具顺手？欢迎去 GitHub 点个 ⭐ 收藏，或在 Discussions 提新工具需求</span>
+      <span>觉得顺手？欢迎去 GitHub 点个 ⭐ 收藏，或在 Discussions 晒出你的体检卡片</span>
       <a href="https://github.com/rodson/learn-economics" target="_blank" rel="noopener noreferrer">
         ⭐ Star Learn Economics
       </a>
@@ -615,6 +1202,40 @@ const redFlagResult = computed(() => {
   padding: 18px;
   margin: 20px 0;
   background: var(--vp-c-bg-soft);
+}
+.single-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.single-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.single-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+.single-all-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+.single-all-link:hover {
+  text-decoration: underline;
 }
 .calc-tabs {
   display: flex;
@@ -638,8 +1259,14 @@ const redFlagResult = computed(() => {
   color: var(--vp-c-brand-1);
 }
 .calc-tabs button.active {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  font-weight: 600;
+}
+:global(.dark) .calc-tabs button.active {
+  background: #059669;
+  border-color: #10b981;
   color: #ffffff;
 }
 .preset-bar {
@@ -666,7 +1293,7 @@ const redFlagResult = computed(() => {
 }
 .calc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -685,6 +1312,12 @@ const redFlagResult = computed(() => {
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   font-size: 0.94rem;
+}
+.calc-grid input:focus,
+.calc-grid select:focus,
+.label-input:focus {
+  outline: none;
+  border-color: var(--vp-c-brand-1);
 }
 .calc-results {
   display: grid;
@@ -722,7 +1355,7 @@ const redFlagResult = computed(() => {
 .metric.danger strong {
   color: #dc2626;
 }
-.dark .metric.danger strong {
+:global(.dark) .metric.danger strong {
   color: #f87171;
 }
 .verdict-banner {
@@ -748,7 +1381,7 @@ const redFlagResult = computed(() => {
 .verdict-banner.green strong {
   color: #059669;
 }
-.dark .verdict-banner.green strong {
+:global(.dark) .verdict-banner.green strong {
   color: #34d399;
 }
 .verdict-banner.yellow {
@@ -758,7 +1391,7 @@ const redFlagResult = computed(() => {
 .verdict-banner.yellow strong {
   color: #d97706;
 }
-.dark .verdict-banner.yellow strong {
+:global(.dark) .verdict-banner.yellow strong {
   color: #fbbf24;
 }
 .verdict-banner.red {
@@ -768,7 +1401,7 @@ const redFlagResult = computed(() => {
 .verdict-banner.red strong {
   color: #dc2626;
 }
-.dark .verdict-banner.red strong {
+:global(.dark) .verdict-banner.red strong {
   color: #f87171;
 }
 .redflag-grid {
@@ -822,8 +1455,57 @@ const redFlagResult = computed(() => {
   border: none;
   border-top: 1px dashed var(--vp-c-divider);
 }
+.export-bar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--vp-c-divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.label-input {
+  flex: 1 1 240px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.84rem;
+}
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.export-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.export-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.export-btn.primary {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+.export-btn.primary:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
 .calc-footer-cta {
-  margin-top: 18px;
+  margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--vp-c-divider);
   display: flex;
@@ -844,7 +1526,8 @@ const redFlagResult = computed(() => {
   transition: background 0.15s ease, color 0.15s ease;
 }
 .calc-footer-cta a:hover {
-  background: var(--vp-c-brand-1);
+  background: #059669;
+  border-color: #059669;
   color: #ffffff;
 }
 </style>
