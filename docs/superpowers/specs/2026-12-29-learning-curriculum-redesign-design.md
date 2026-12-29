@@ -160,7 +160,7 @@ outcomes:            # 2-3 条可验证学习目标（实时看板 38 可省略�
 
 ## 下一课
 
-→ [课程名](链接)
+→ 下一课（指向 `MAINLINE_ORDER` 中的下一课，使用真实 VitePress 路径）
 ```
 
 - 用纯 Markdown + `<details>`，保证 VitePress 折叠交互、EPUB/PDF 自动降级为可展开文本、CI 可正则校验。
