@@ -1,47 +1,58 @@
 ---
 layout: home
-
-hero:
-  name: Learn Economics
-  text: 把理财与投资讲清楚
-  tagline: 从家庭现金流、应急金与复利起步，经公司分析、宏观周期、A/H 本土规则，到组合与交易纪律。以数学算例、真实案例和一手信源为主，不喊单、不构成投资建议。
-  actions:
-    - theme: brand
-      text: 从理财地基读起
-      link: /curriculum/家庭资产负债表与现金流量表
-    - theme: alt
-      text: 阅读顺序
-      link: /学习路线
-
-features:
-  - icon: 📒
-    title: 一、理财地基
-    details: 两张表看清家庭财务、应急金与负债红线、复利与通胀、回撤的不对称性、交易规则与防骗、三层资金架构。
-    link: /curriculum/家庭资产负债表与现金流量表
-  - icon: 🌱
-    title: 二、投资入门
-    details: 股票、基金、债券、定投与再平衡、年报速读五个数、估值三尺子，最后走完一份完整投资决策。
-    link: /curriculum/股票与股权的本质
-  - icon: 🔍
-    title: 三、公司与基本面
-    details: 涨跌底层原理、商业模式与护城河、财务排雷、反向估值与安全边际，配三篇真实公司复盘。
-    link: /股票涨跌的底层原理
-  - icon: 🌏
-    title: 四、宏观、周期与大类资产
-    details: 美联储利率、中国信用周期，以及通胀、就业、财政、汇率、债券、商品、黄金与宏观读数快照。
-    link: /美联储利率政策与美债收益率
-  - icon: 🇨🇳
-    title: 五、A/H 市场实战
-    details: 资金生态与风格轮动、周期股/红利股/成长股打法、港股通避坑、可转债与衍生品，配三篇本土案例。
-    link: /A股市场生态、资金结构与风格轮动框架
-  - icon: ⚖️
-    title: 六、组合与交易纪律
-    details: 卖出决策、杠杆与强平真相、组合构建与行为金融，并附技术分析六篇与研究工作流。
-    link: /卖出艺术、持仓跟踪与动态换股框架
+markdownStyles: false
 ---
 
-## 怎么开始读
+<div class="cover">
+  <p class="cover-eyebrow">Learn Economics · 中文学习文档</p>
+  <h1 class="cover-title">从家庭财务到投资体系</h1>
+  <p class="cover-lead">以数学算例、真实案例与一手信源为主。</p>
+  <div class="cover-actions">
+    <a class="cover-primary" href="/curriculum/家庭资产负债表与现金流量表">开始阅读 <span aria-hidden="true">→</span></a>
+    <a class="cover-secondary" href="/学习路线">阅读顺序</a>
+  </div>
+</div>
 
-零基础建议按 [阅读顺序](/学习路线) 从[家庭资产负债表与现金流量表](/curriculum/家庭资产负债表与现金流量表)一路读下去；已有基础的话，直接从左侧目录选感兴趣的专题即可。
+<div class="home-index">
+  <p class="home-index-label">目录</p>
+  <div class="index-list">
+    <a class="index-row" href="/curriculum/家庭资产负债表与现金流量表">
+      <span class="index-num">01</span>
+      <span class="index-body"><strong>理财地基</strong><em>两张表 · 应急金 · 复利 · 风险 · 账户规则 · 三层资金</em></span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="/curriculum/股票与股权的本质">
+      <span class="index-num">02</span>
+      <span class="index-body"><strong>投资入门</strong><em>股票 · 基金 · 债券 · 定投 · 年报速读 · 估值</em></span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="/股票涨跌的底层原理">
+      <span class="index-num">03</span>
+      <span class="index-body"><strong>公司与基本面</strong><em>定价机制 · 商业模式 · 财务排雷 · 安全边际 · 案例复盘</em></span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="/美联储利率政策与美债收益率">
+      <span class="index-num">04</span>
+      <span class="index-body"><strong>宏观与周期</strong><em>中美利率 · 信用周期 · 通胀 · 汇率 · 大类资产</em></span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="/A股市场生态、资金结构与风格轮动框架">
+      <span class="index-num">05</span>
+      <span class="index-body"><strong>A/H 市场实战</strong><em>资金生态 · 差异化打法 · 港股通 · 可转债</em></span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="/卖出艺术、持仓跟踪与动态换股框架">
+      <span class="index-num">06</span>
+      <span class="index-body"><strong>组合与交易纪律</strong><em>卖出 · 杠杆底线 · 组合构建 · 行为金融</em></span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
 
-读的过程中可随时查 [术语表](/术语表) 与 [新手FAQ](/新手FAQ)，需要落笔记录时参考 [个人投资宪章（IPS）模板](/templates/个人投资宪章IPS模板)、[股票核心假设监控卡片](/templates/股票核心假设监控卡片) 和 [交易日志与年度收益归因表](/templates/交易日志与年度收益归因表.csv)。
+<div class="home-refs">
+  <a href="/学习路线">阅读顺序</a>
+  <a href="/术语表">术语表</a>
+  <a href="/新手FAQ">常见问题</a>
+  <a href="/templates/个人投资宪章IPS模板">投资宪章模板</a>
+  <a href="/templates/股票核心假设监控卡片">假设监控卡片</a>
+</div>

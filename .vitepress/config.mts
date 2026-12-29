@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/learn-economics/',
   lang: 'zh-CN',
   title: 'Learn Economics',
-  description: '从家庭财务到投资体系的中文学习文档：方法论、数学算例、真实案例与宏观周期。',
+  description: '从家庭财务到投资体系的中文学习文档：以数学算例、真实案例与一手信源为主。',
   lastUpdated: true,
   cleanUrls: true,
   sitemap: {
@@ -16,7 +16,16 @@ export default defineConfig({
   },
   ignoreDeadLinks: false,
   head: [
-    ['meta', { name: 'theme-color', content: '#059669' }]
+    ['meta', { name: 'theme-color', content: '#1d5c57' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Learn Economics' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content: '从家庭财务到投资体系的中文学习文档：以数学算例、真实案例与一手信源为主。'
+      }
+    ]
   ],
   themeConfig: {
     siteTitle: 'Learn Economics',
@@ -24,16 +33,15 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '阅读顺序', link: '/学习路线' },
       { text: '术语表', link: '/术语表' },
-      { text: '常见问题', link: '/新手FAQ' },
-      { text: '案例复盘', link: '/cases/康美药业与康得新财务排雷复盘' }
+      { text: '常见问题', link: '/新手FAQ' }
     ],
     search: {
       provider: 'local',
       options: {
         translations: {
           button: {
-            buttonText: '搜索文档',
-            buttonAriaLabel: '搜索文档'
+            buttonText: '搜索',
+            buttonAriaLabel: '搜索'
           },
           modal: {
             noResultsText: '未找到相关内容',
@@ -49,25 +57,25 @@ export default defineConfig({
     },
     outline: {
       level: [2, 3],
-      label: '本页目录'
+      label: '目录'
     },
     docFooter: {
-      prev: '上一篇',
-      next: '下一篇'
+      prev: '上一页',
+      next: '下一页'
     },
     lastUpdated: {
-      text: '最近更新'
+      text: '更新于'
     },
     returnToTopLabel: '返回顶部',
     sidebarMenuLabel: '目录导航',
     darkModeSwitchLabel: '外观主题',
     editLink: {
       pattern: 'https://github.com/rodson/learn-economics/edit/main/docs/:path',
-      text: '在 GitHub 上纠错或改进本页'
+      text: '在 GitHub 上纠错'
     },
     footer: {
-      message: '基于 CC BY-NC-SA 4.0 共享 · 所有内容仅为学习笔记，不构成任何投资建议',
-      copyright: 'Copyright © Learn Economics Contributors'
+      message: 'CC BY-NC-SA 4.0 · 内容仅供学习研究，不构成投资建议',
+      copyright: 'Learn Economics'
     },
     sidebar: [
       {
