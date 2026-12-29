@@ -1,0 +1,135 @@
+{
+  "version": "2.0",
+  "requiredLessonCount": 25,
+  "stages": [
+    {
+      "id": "L0",
+      "title": "理财地基",
+      "subtitle": "先管好钱，再谈投资",
+      "duration": "约 2 周",
+      "outcome": "看清家庭财务全貌，建立安全垫与目标账户",
+      "mainline": [
+        "docs/curriculum/家庭资产负债表与现金流量表.md",
+        "docs/curriculum/应急金、保险与负债红线.md",
+        "docs/curriculum/复利、通胀与真实购买力.md",
+        "docs/curriculum/风险、波动与回撤.md",
+        "docs/curriculum/账户、交易规则与防骗.md",
+        "docs/curriculum/目标导向的三层资金架构.md"
+      ],
+      "deepDives": [],
+      "cases": []
+    },
+    {
+      "id": "L1",
+      "title": "投资入门",
+      "subtitle": "看懂市场与最稳妥的起点",
+      "duration": "约 2–3 周",
+      "outcome": "看懂股票、基金、债券与估值，完成第一份完整投资决策",
+      "mainline": [
+        "docs/curriculum/股票与股权的本质.md",
+        "docs/curriculum/基金与指数入门.md",
+        "docs/curriculum/债券与固收入门.md",
+        "docs/curriculum/定投与再平衡.md",
+        "docs/curriculum/年报速读入门.md",
+        "docs/curriculum/估值入门与低PE陷阱.md",
+        "docs/curriculum/第一份完整投资决策.md"
+      ],
+      "deepDives": [],
+      "cases": []
+    },
+    {
+      "id": "L2",
+      "title": "公司分析与基本面",
+      "subtitle": "判断一门生意值不值得买",
+      "duration": "约 2 周",
+      "outcome": "掌握商业模式、财务排雷与估值安全边际，独立判断生意质量",
+      "mainline": [
+        "docs/股票涨跌的底层原理.md",
+        "docs/基本面选股与商业分析框架.md",
+        "docs/年报快速阅读与财务排雷指南.md",
+        "docs/股票估值方法与安全边际.md"
+      ],
+      "deepDives": [
+        "docs/中观行业研究与产能周期投资框架.md",
+        "docs/企业护城河评估与动态跟踪.md"
+      ],
+      "cases": [
+        "docs/cases/康美药业与康得新财务排雷复盘.md",
+        "docs/cases/2021核心资产泡沫与反向估值复盘.md",
+        "docs/cases/硬科技与亏损期创新药估值实战.md"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "宏观、周期与大类资产",
+      "subtitle": "理解定价的外部坐标",
+      "duration": "约 2 周",
+      "outcome": "理解中美双引擎、信用周期与大类资产定价机制，对照实时看板独立研判",
+      "mainline": [
+        "docs/美联储利率政策与美债收益率.md",
+        "docs/中国宏观经济、信用周期与流动性框架.md"
+      ],
+      "deepDives": [
+        "docs/康波周期理论.md",
+        "docs/CPI与PPI通胀传导与资产定价.md",
+        "docs/非农就业数据（NFP）深度解析.md",
+        "docs/财政政策、主权债务与财政主导机制.md",
+        "docs/美联储如何根据CPI、PPI与非农决策.md",
+        "docs/美联储资产负债表与流动性机制.md",
+        "docs/信用周期、信用利差与金融危机传导机制.md",
+        "docs/汇率定价、美元潮汐与全球套息交易.md",
+        "docs/债券投资与固收配置实操指南.md",
+        "docs/宽基指数与ETF实操选型指南.md",
+        "docs/大宗商品价格驱动与投资框架.md",
+        "docs/黄金价格驱动因素与配置框架.md",
+        "docs/宏观数据与周期快照.md"
+      ],
+      "cases": []
+    },
+    {
+      "id": "L4",
+      "title": "A/H 市场实战",
+      "subtitle": "本土规则、工具与陷阱",
+      "duration": "约 2 周",
+      "outcome": "熟悉 A/H 资金结构、规则红线与工具陷阱，形成差异化实战打法",
+      "mainline": [
+        "docs/A股市场生态、资金结构与风格轮动框架.md",
+        "docs/A股周期股、红利股与科技成长股的差异化实战打法.md",
+        "docs/港股通与离岸中资股实战避坑指南.md"
+      ],
+      "deepDives": [
+        "docs/A股二十年牛熊周期复盘与泡沫解剖.md",
+        "docs/可转债投资与事件驱动套利实操指南.md",
+        "docs/股指期货基差与ETF期权基础应用.md"
+      ],
+      "cases": [
+        "docs/cases/高股息红利与港股通税后算账实战.md",
+        "docs/cases/银行股PB-ROE深度解剖与不良率排雷.md",
+        "docs/cases/低价可转债违约排雷复盘.md"
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "组合、交易纪律与行为金融",
+      "subtitle": "把体系装进账户并长期执行",
+      "duration": "约 2 周",
+      "outcome": "建立卖出纪律、杠杆底线与组合规则，导出个人投资宪章与年度归因表",
+      "mainline": [
+        "docs/卖出艺术、持仓跟踪与动态换股框架.md",
+        "docs/资金负债端管理、两融杠杆真相与低风险现金增强.md",
+        "docs/投资组合构建与行为金融学.md"
+      ],
+      "deepDives": [
+        "docs/股票投资技术分析总论.md",
+        "docs/移动平均线技术分析详解.md",
+        "docs/MACD技术分析详解.md",
+        "docs/RSI技术分析详解.md",
+        "docs/布林带技术分析详解.md",
+        "docs/成交量技术分析详解.md",
+        "docs/投资研究工作流、去噪信息源与收益归因指南.md",
+        "docs/宏观事件下的交易纪律与资产配置.md"
+      ],
+      "cases": []
+    }
+  ]
+}

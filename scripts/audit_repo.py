@@ -7,6 +7,7 @@ Checks:
 3. Ebook manuscript assembly succeeds cleanly with no leaked Vue tags, broken `\\mathbf`,
    YAML frontmatter leftovers, or supplementary-plane emoji.
 4. All Python quant CLI demos & cached macro snapshot builder exit cleanly.
+5. Curriculum manifest structure and Lesson Contract compliance.
 """
 
 from __future__ import annotations
@@ -18,6 +19,10 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = pathlib.Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+import curriculum_lib as curriculum  # noqa: E402
 
 
 def check_markdown_links_and_math() -> list[str]:
@@ -107,8 +112,47 @@ def check_scripts_and_ebook() -> list[str]:
     return errors
 
 
+def check_curriculum() -> list[str]:
+    """Validate the curriculum manifest and every existing lesson's contract.
+
+    During the staged rollout the 13 new L0/L1 lesson files are marked pending
+    while absent, so `validate_manifest()` tolerates only those missing paths.
+    Once all 57 files exist, `pending` is empty and any missing path is a hard
+    error. Frontmatter/self-check gaps on existing docs are reported as
+    `[Lesson frontmatter]` errors until Tasks 5a/5b/6a/6b fill them in.
+    """
+    manifest = curriculum.load_manifest()
+    paths = curriculum.ordered_paths(manifest)
+    mainline = {
+        path
+        for _stage, kind, path, _order in curriculum.iter_stage_entries(manifest)
+        if kind == "mainline"
+    }
+    missing = {path for path in paths if not (curriculum.ROOT / path).is_file()}
+    pending = sorted(missing & curriculum.pending_new_lessons(manifest))
+    errors = curriculum.validate_manifest(manifest, allow_pending=bool(pending))
+
+    contract_errors: list[str] = []
+    for path in paths:
+        if path in missing:
+            continue
+        contract_errors.extend(
+            curriculum.validate_lesson_frontmatter(path, is_mainline=path in mainline)
+        )
+    print(
+        f"[Curriculum] {len(paths)} manifest paths ({len(mainline)} mainline), "
+        f"{len(pending)} pending new lessons, "
+        f"{len(paths) - len(missing)} existing docs checked."
+    )
+    return errors + contract_errors
+
+
 def main() -> int:
-    errors = check_markdown_links_and_math() + check_scripts_and_ebook()
+    errors = (
+        check_markdown_links_and_math()
+        + check_scripts_and_ebook()
+        + check_curriculum()
+    )
     if errors:
         print("\nAudit FAILED:")
         for err in errors:
