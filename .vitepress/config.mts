@@ -82,6 +82,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '学习路线', link: '/学习路线' },
+      { text: '术语表', link: '/术语表' },
       { text: '入门起点', link: '/股票涨跌的底层原理' },
       {
         text: '实战解剖室',
@@ -149,6 +150,17 @@ export default defineConfig({
       message: '基于 CC BY-NC-SA 4.0 协议开源共享 · 所有内容仅为学习笔记，不构成任何投资建议',
       copyright: 'Copyright © Learn Economics Contributors'
     },
-    sidebar: curriculumSidebar
+    sidebar: [
+      ...curriculumSidebar,
+      {
+        text: '新工具书',
+        collapsed: false,
+        items: [
+          { text: '术语表', link: '/术语表' },
+          { text: '新手FAQ', link: '/新手FAQ' },
+          { text: '学习路线', link: '/学习路线' }
+        ]
+      }
+    ]
   }
 })
