@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="估值入门与低PE陷阱示意图：PE、PB、股息率公式与周期股低谷20倍、顶峰4倍、回落腰斩的三阶段算例">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">估值三尺子与周期顶峰「低 PE」陷阱</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">PE = 市值 ÷ 净利润 · PB = 市值 ÷ 净资产 · 股息率 = 每股分红 ÷ 股价；分母虚高时，最低的 PE 反而是最贵的时刻</text>
+    <!-- Left: Three Tools -->
+    <rect x="32" y="76" width="330" height="286" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="48" y="102" fill="#38bdf8" font-size="14" font-weight="700">三把入门尺子</text>
+
+    <rect x="48" y="116" width="298" height="62" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="60" y="138" fill="#7dd3fc" font-size="12" font-weight="700">PE = 市值 ÷ 净利润 = 股价 ÷ EPS</text>
+    <text x="60" y="160" fill="#cbd5e1" font-size="11">先问：分母是扣非吗？顶峰利润可持续吗？</text>
+
+    <rect x="48" y="188" width="298" height="62" rx="8" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="60" y="210" fill="#6ee7b7" font-size="12" font-weight="700">PB = 市值 ÷ 归母净资产</text>
+    <text x="60" y="232" fill="#cbd5e1" font-size="11">破净不必便宜：ROE 低会合理化折价</text>
+
+    <rect x="48" y="260" width="298" height="86" rx="8" fill="#1e1b10" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="60" y="282" fill="#fbbf24" font-size="12" font-weight="700">股息率 = 每股分红 ÷ 股价</text>
+    <text x="60" y="304" fill="#cbd5e1" font-size="11">股价腰斩会让股息率「自动翻倍」</text>
+    <line x1="60" y1="314" x2="334" y2="314" stroke="#334155"/>
+    <text x="60" y="334" fill="#fca5a5" font-size="11" font-weight="600">港股通税后：5% 名义 → H 股 4.0% / 红筹 3.6%</text>
+
+    <!-- Right: Cyclical Trap -->
+    <rect x="378" y="76" width="550" height="286" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="396" y="102" fill="#f87171" font-size="14" font-weight="700">周期股算例：股本 10 亿股 · 股价 10 元 → 市值 100 亿</text>
+
+    <rect x="396" y="116" width="514" height="54" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="410" y="138" fill="#7dd3fc" font-size="12" font-weight="700">阶段 1 · 周期低谷：净利 5 亿 / EPS 0.50 元 → PE = 20.0x</text>
+    <text x="410" y="158" fill="#cbd5e1" font-size="11">表面「太贵」；此时盈利被压缩，分母小</text>
+
+    <rect x="396" y="180" width="514" height="54" rx="8" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.8"/>
+    <text x="410" y="202" fill="#fca5a5" font-size="12" font-weight="800">阶段 2 · 景气顶峰：净利 25 亿 / EPS 2.50 元 → PE = 4.0x</text>
+    <text x="410" y="222" fill="#fecaca" font-size="11">表面「才 4 倍真便宜」；但 25 亿利润不可持续</text>
+
+    <rect x="396" y="244" width="514" height="102" rx="8" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="410" y="268" fill="#6ee7b7" font-size="12" font-weight="700">阶段 3 · 盈利回落至 5 亿（EPS 0.50 元）</text>
+    <text x="410" y="290" fill="#e2e8f0" font-size="11.5">若股价仍 10 元 → PE 又变 20.0x；若市场给 10x → 股价 5 元（−50%）</text>
+    <text x="410" y="314" fill="#fbbf24" font-size="11.5" font-weight="600">周期股常是「高 PE 买、低 PE 卖」，与直觉正好相反</text>
+    <text x="410" y="334" fill="#94a3b8" font-size="11">先用 L1 第 5 课五个数验利润质量，再用倍数问「分母可信吗」</text>
+
+    <!-- Bottom -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">相对估值只是第一道筛子：低 PE / 低 PB / 高股息率是线索而非买点，反向估值与绝对定价留待 L2</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">A 股注意静态 / TTM / 动态口径差异；港股通红利税 H 股 20%、部分红筹 28% 需先扣税再比</text>
+  </g>
+</svg>

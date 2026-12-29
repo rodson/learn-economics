@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="债券与固收入门示意图：3年期3%票息债券现金流、市场收益率2%至5%对应价格与久期敏感度">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">债券与固收入门：一张借条、一条利率反向律、一个久期直觉</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">面值 100 元、票息 3%、3 年期：市场利率每升 1 个百分点，价格约跌 2.8%（修正久期约 2.83 年）</text>
+    <!-- Left: Bond Cash Flows -->
+    <rect x="32" y="76" width="410" height="286" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">借条四要素：面值 100 · 票息 3% · 3 年到期</text>
+    <rect x="50" y="116" width="374" height="30" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="62" y="136" fill="#6ee7b7" font-size="12" font-weight="700">价格 = 3/(1+y) + 3/(1+y)² + 103/(1+y)³</text>
+
+    <text x="50" y="172" fill="#f8fafc" font-size="12" font-weight="700">合同现金流（与市场利率无关）</text>
+    <rect x="50" y="184" width="104" height="44" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="102" y="203" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">第 1 年</text>
+    <text x="102" y="220" text-anchor="middle" fill="#e2e8f0" font-size="12">+3 元</text>
+    <rect x="164" y="184" width="104" height="44" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="216" y="203" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">第 2 年</text>
+    <text x="216" y="220" text-anchor="middle" fill="#e2e8f0" font-size="12">+3 元</text>
+    <rect x="278" y="184" width="146" height="44" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.7"/>
+    <text x="351" y="203" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">第 3 年</text>
+    <text x="351" y="220" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">+103 元（本息）</text>
+
+    <rect x="50" y="244" width="374" height="102" rx="8" fill="#1e1b10" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="64" y="268" fill="#fbbf24" font-size="12" font-weight="700">票息固定 ≠ 收益固定：真正随行情变的是到期收益率 YTM</text>
+    <text x="64" y="292" fill="#e2e8f0" font-size="11.5">新债给 4% 时，旧债 3% 必须降价卖，买家才肯接</text>
+    <text x="64" y="314" fill="#cbd5e1" font-size="11.5">利率涨 → 旧债价格跌；利率跌 → 旧债价格涨</text>
+    <text x="64" y="334" fill="#94a3b8" font-size="11">票面利率是合同价，YTM 才是按市价买入的年化回报</text>
+
+    <!-- Right: Price table + duration -->
+    <rect x="458" y="76" width="470" height="286" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="476" y="102" fill="#f87171" font-size="14" font-weight="700">市场收益率 y → 债券价格（久期约 2.83 年）</text>
+    <text x="476" y="130" fill="#cbd5e1" font-size="12">y = 2%（低于票息）</text>
+    <rect x="660" y="117" width="104" height="18" rx="4" fill="#10b981" fill-opacity="0.75"/>
+    <text x="774" y="131" fill="#6ee7b7" font-size="12" font-weight="700">102.88 元（溢价）</text>
+    <text x="476" y="164" fill="#f8fafc" font-size="12" font-weight="700">y = 3%（等于票息）</text>
+    <rect x="660" y="151" width="94" height="18" rx="4" fill="#38bdf8" fill-opacity="0.75"/>
+    <text x="764" y="165" fill="#7dd3fc" font-size="12" font-weight="700">100.00 元（平价）</text>
+    <text x="476" y="198" fill="#cbd5e1" font-size="12">y = 4%（高于票息）</text>
+    <rect x="660" y="185" width="84" height="18" rx="4" fill="#f59e0b" fill-opacity="0.8"/>
+    <text x="754" y="199" fill="#fbbf24" font-size="12" font-weight="700">97.22 元（−2.78%）</text>
+    <text x="476" y="232" fill="#cbd5e1" font-size="12">y = 5%（再升 1pct）</text>
+    <rect x="660" y="219" width="74" height="18" rx="4" fill="#ef4444" fill-opacity="0.8"/>
+    <text x="744" y="233" fill="#fca5a5" font-size="12" font-weight="700">94.55 元（−5.45%）</text>
+
+    <rect x="476" y="254" width="434" height="92" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="490" y="278" fill="#7dd3fc" font-size="12" font-weight="700">久期直觉：价格变动% ≈ −修正久期 × 利率变动</text>
+    <text x="490" y="300" fill="#e2e8f0" font-size="11.5">3 年期：−2.83 × 1% ≈ −2.83%；10 年期常约 −8% 至 −9%</text>
+    <line x1="490" y1="312" x2="896" y2="312" stroke="#334155"/>
+    <text x="490" y="332" fill="#cbd5e1" font-size="11.5">利率债怕加息与通胀；信用债另怕违约与利差走阔</text>
+
+    <!-- Bottom -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="700">固收 ≠ 保本：银行理财已净值化，纯债基金也会回撤；第二层资金要匹配到期日而非赌利率方向</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">央行资产负债表与 H.4.1 等流动性机制留待 L3；以上为教学示例，不构成产品推荐</text>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="年报速读五个数示意图：示例制造2024与2025两年营收、扣非净利、经营现金流、资产负债率、ROE对照及净现比1.13降至0.44">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">年报速读五个数：先证伪，再谈亮点</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">营业收入 · 扣非净利润 · 经营现金流 · 资产负债率 · ROE：五分钟看出利润有没有变成真金白银</text>
+    <!-- Five-number table -->
+    <rect x="32" y="76" width="560" height="286" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">虚构「示例制造」两年对照（教学示例）</text>
+    <rect x="50" y="114" width="524" height="26" rx="5" fill="#172033"/>
+    <text x="62" y="132" fill="#7dd3fc" font-size="11.5" font-weight="700">五个数</text>
+    <text x="290" y="132" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">2024 年</text>
+    <text x="420" y="132" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">2025 年</text>
+    <text x="562" y="132" text-anchor="end" fill="#fbbf24" font-size="11.5" font-weight="700">读法</text>
+
+    <text x="62" y="166" fill="#f8fafc" font-size="11.5">① 营业收入</text>
+    <text x="290" y="166" text-anchor="middle" fill="#cbd5e1" font-size="11.5">100 亿</text>
+    <text x="420" y="166" text-anchor="middle" fill="#6ee7b7" font-size="11.5">110 亿</text>
+    <text x="562" y="166" text-anchor="end" fill="#6ee7b7" font-size="11">+10.0%</text>
+    <line x1="50" y1="178" x2="574" y2="178" stroke="#334155"/>
+
+    <text x="62" y="200" fill="#f8fafc" font-size="11.5">② 扣非归母净利润</text>
+    <text x="290" y="200" text-anchor="middle" fill="#cbd5e1" font-size="11.5">8 亿</text>
+    <text x="420" y="200" text-anchor="middle" fill="#6ee7b7" font-size="11.5">9 亿</text>
+    <text x="562" y="200" text-anchor="end" fill="#6ee7b7" font-size="11">+12.5%</text>
+    <line x1="50" y1="212" x2="574" y2="212" stroke="#334155"/>
+
+    <text x="62" y="234" fill="#f8fafc" font-size="11.5" font-weight="700">③ 经营活动现金流净额</text>
+    <text x="290" y="234" text-anchor="middle" fill="#cbd5e1" font-size="11.5">9 亿</text>
+    <text x="420" y="234" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">4 亿</text>
+    <text x="562" y="234" text-anchor="end" fill="#fca5a5" font-size="11">−55.6%</text>
+    <line x1="50" y1="246" x2="574" y2="246" stroke="#334155"/>
+
+    <text x="62" y="268" fill="#f8fafc" font-size="11.5">④ 资产负债率</text>
+    <text x="290" y="268" text-anchor="middle" fill="#cbd5e1" font-size="11.5">45%</text>
+    <text x="420" y="268" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">62%</text>
+    <text x="562" y="268" text-anchor="end" fill="#fca5a5" font-size="11">+17pct</text>
+    <line x1="50" y1="280" x2="574" y2="280" stroke="#334155"/>
+
+    <text x="62" y="302" fill="#f8fafc" font-size="11.5">⑤ ROE</text>
+    <text x="290" y="302" text-anchor="middle" fill="#cbd5e1" font-size="11.5">12%</text>
+    <text x="420" y="302" text-anchor="middle" fill="#fca5a5" font-size="11.5">10%</text>
+    <text x="562" y="302" text-anchor="end" fill="#fca5a5" font-size="11">−2pct</text>
+
+    <rect x="50" y="316" width="524" height="34" rx="6" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
+    <text x="312" y="337" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">利润在涨、现金却腰斩 → 先停下查应收账款与存货，不急着下结论</text>
+
+    <!-- Right: Cross-check -->
+    <rect x="608" y="76" width="320" height="286" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="626" y="102" fill="#34d399" font-size="14" font-weight="700">交叉验证：净现比</text>
+    <rect x="626" y="116" width="284" height="30" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="768" y="136" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">经营现金流 ÷ 扣非净利润</text>
+
+    <text x="626" y="174" fill="#f8fafc" font-size="12" font-weight="700">2024 年</text>
+    <text x="626" y="200" fill="#6ee7b7" font-size="16" font-weight="800">9 ÷ 8 = 1.13</text>
+    <text x="626" y="220" fill="#cbd5e1" font-size="11">制造/消费业经验参考线 ≈ 1.13</text>
+    <line x1="626" y1="234" x2="910" y2="234" stroke="#334155"/>
+
+    <text x="626" y="258" fill="#f8fafc" font-size="12" font-weight="700">2025 年</text>
+    <text x="626" y="284" fill="#f87171" font-size="16" font-weight="800">4 ÷ 9 ≈ 0.44</text>
+    <text x="626" y="304" fill="#fca5a5" font-size="11">每记 1 元利润只收回约 0.44 元现金</text>
+    <text x="626" y="336" fill="#fbbf24" font-size="11" font-weight="600">升级：八大科目排雷 + 审计意见核查</text>
+
+    <!-- Bottom -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">五个数是筛查器不是判决书：银行/保险/地产口径不同；至少连看 3–5 年，并与去年承诺交叉对照</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">A 股年报次年 4 月底前披露、巨潮资讯网为法定平台；港股按 HKFRS/IFRS 口径需自行剔一次性项目</text>
+  </g>
+</svg>

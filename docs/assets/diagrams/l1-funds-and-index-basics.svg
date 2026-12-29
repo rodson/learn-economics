@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="基金与指数入门示意图：宽基红利主题三类指数、10万本金20年费率差算例与场内场外机制对比">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">基金与指数入门：选对类别、算清费率、认清交易机制</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">宽基靠自动新陈代谢与低成本胜出；每年 1 个百分点的费率差，20 年复利可差出约 6.62 万元</text>
+    <!-- Three Index Species -->
+    <rect x="32" y="76" width="286" height="166" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="175" y="102" text-anchor="middle" fill="#34d399" font-size="13.5" font-weight="800">宽基指数 · 核心仓</text>
+    <text x="48" y="128" fill="#cbd5e1" font-size="11.5">按规则覆盖全市场</text>
+    <text x="48" y="150" fill="#cbd5e1" font-size="11.5">定期调样：淘汰衰落公司</text>
+    <text x="48" y="172" fill="#cbd5e1" font-size="11.5">自动纳入新晋龙头</text>
+    <text x="48" y="202" fill="#6ee7b7" font-size="11.5" font-weight="700">低费率 + 分散单一公司风险</text>
+    <text x="48" y="226" fill="#94a3b8" font-size="10.5">沪深300 / 中证A500 / 标普500 等</text>
+
+    <rect x="337" y="76" width="286" height="166" rx="12" fill="#172033" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="480" y="102" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="800">红利 / 策略 · 风格仓</text>
+    <text x="353" y="128" fill="#cbd5e1" font-size="11.5">按股息率、分红稳定性筛选</text>
+    <text x="353" y="150" fill="#cbd5e1" font-size="11.5">偏现金流与低波动风格</text>
+    <text x="353" y="182" fill="#fca5a5" font-size="11.5" font-weight="700">误判：把高股息当保本</text>
+    <text x="353" y="204" fill="#cbd5e1" font-size="11">盈利下滑时分红同样会砍</text>
+    <text x="353" y="226" fill="#94a3b8" font-size="10.5">需扣港股通 20% / 28% 红利税</text>
+
+    <rect x="642" y="76" width="286" height="166" rx="12" fill="#1e1b10" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="785" y="102" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="800">行业 / 主题 · 卫星仓</text>
+    <text x="658" y="128" fill="#cbd5e1" font-size="11.5">限定单一赛道，集中度高</text>
+    <text x="658" y="150" fill="#cbd5e1" font-size="11.5">用于表达特定行业判断</text>
+    <text x="658" y="182" fill="#fca5a5" font-size="11.5" font-weight="700">误判：景气顶峰追新发产品</text>
+    <text x="658" y="204" fill="#cbd5e1" font-size="11">批量发行常是情绪高点信号</text>
+    <text x="658" y="226" fill="#94a3b8" font-size="10.5">仓位应严格小于宽基核心仓</text>
+
+    <!-- Fee drag -->
+    <rect x="32" y="256" width="510" height="106" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="50" y="280" fill="#f87171" font-size="13" font-weight="700">费率复利账：10 万本金 · 毛年化 6%（假设）· 20 年</text>
+    <text x="50" y="304" fill="#cbd5e1" font-size="11.5">综合费率 0.20%（宽基 ETF）</text>
+    <rect x="256" y="292" width="160" height="16" rx="4" fill="#10b981"/>
+    <text x="426" y="305" fill="#6ee7b7" font-size="11.5" font-weight="700">30.81 万</text>
+    <text x="50" y="328" fill="#cbd5e1" font-size="11.5">综合费率 0.60%（场外指数）</text>
+    <rect x="256" y="316" width="146" height="16" rx="4" fill="#38bdf8"/>
+    <text x="412" y="329" fill="#7dd3fc" font-size="11.5" font-weight="700">28.43 万</text>
+    <text x="50" y="352" fill="#cbd5e1" font-size="11.5">综合费率 1.40%（主动权益）</text>
+    <rect x="256" y="340" width="124" height="16" rx="4" fill="#f59e0b"/>
+    <text x="390" y="353" fill="#fbbf24" font-size="11.5" font-weight="700">24.19 万（少 6.62 万）</text>
+
+    <!-- On-exchange vs OTC -->
+    <rect x="558" y="256" width="370" height="106" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="576" y="280" fill="#38bdf8" font-size="13" font-weight="700">场内 ETF vs 场外基金</text>
+    <text x="576" y="302" fill="#e2e8f0" font-size="11.5">场内：实时撮合价 · A 股股票 ETF 多为 T+1</text>
+    <text x="576" y="324" fill="#fca5a5" font-size="11.5" font-weight="700">溢价坑：净值 1.000 买入 1.020，回归亏 1.96%</text>
+    <text x="576" y="346" fill="#cbd5e1" font-size="11.5">场外：按收盘净值确认 · 15:00 后顺延下一日</text>
+
+    <!-- Bottom -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#1e1b10" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700">费率确定、超额不确定：新手先用低费率宽基 + 定投跑通纪律，权益基金只进 L0 第三层</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">跨境 QDII 除溢价外还需注意额度、确认与赎回到账更慢；不构成具体产品推荐</text>
+  </g>
+</svg>

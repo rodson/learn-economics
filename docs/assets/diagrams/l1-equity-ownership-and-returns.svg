@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="股票所有权与回报来源示意图，展示分红40%与回购40%对EPS的影响，以及长期非零和与短期交易摩擦对比">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">股票的本质：所有权份额与三条回报来源</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">买股票 = 买公司的一小块所有权；长期回报来自企业利润再投资、分红与合理价格的回购</text>
+    <!-- Left: Ownership & Return Sources -->
+    <rect x="32" y="76" width="440" height="286" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">一张营业执照的碎片：10 亿股中的 1 万股 = 万分之一</text>
+    <rect x="50" y="116" width="404" height="30" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="62" y="136" fill="#6ee7b7" font-size="12" font-weight="700">股东回报 = 利润留存再投资 + 现金分红 + 回购注销</text>
+
+    <text x="50" y="172" fill="#f8fafc" font-size="12.5" font-weight="700">算例：股本 10 亿股 · 净利润 10 亿（EPS 1.00 元）</text>
+    <rect x="50" y="184" width="404" height="56" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="62" y="204" fill="#7dd3fc" font-size="11.5" font-weight="700">方案 A · 分红 4 亿（0.40 元/股），留存 6 亿 × 10% → 10.6 亿</text>
+    <text x="62" y="226" fill="#cbd5e1" font-size="11.5">次年 EPS = 10.6 ÷ 10 = 1.06 元；现金进股东口袋</text>
+
+    <rect x="50" y="248" width="404" height="56" rx="8" fill="#1e1b10" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="62" y="268" fill="#fbbf24" font-size="11.5" font-weight="700">方案 B · 回购 40%：4 亿 ÷ 10 元 = 0.4 亿股注销 → 股本 9.6 亿</text>
+    <text x="62" y="290" fill="#cbd5e1" font-size="11.5">次年 EPS = 10.6 ÷ 9.6 ≈ 1.10 元；公司现金同步少 4 亿</text>
+
+    <text x="50" y="326" fill="#fca5a5" font-size="11.5" font-weight="600">判据：回购价低于内在价值才增厚股东权益，高价回购反而毁损价值</text>
+    <text x="50" y="346" fill="#94a3b8" font-size="11">A 股红利税：≤1 月 20% · 1 月–1 年 10% · &gt;1 年免征</text>
+
+    <!-- Right: Non-zero-sum vs Trading -->
+    <rect x="488" y="76" width="440" height="286" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="506" y="102" fill="#34d399" font-size="14" font-weight="700">长期非零和 vs 短期负和</text>
+
+    <rect x="506" y="118" width="404" height="88" rx="10" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="520" y="142" fill="#6ee7b7" font-size="12.5" font-weight="700">长期：所有股东整体分享企业创造的利润</text>
+    <text x="520" y="164" fill="#cbd5e1" font-size="11.5">利润留存再投资带来增量，分红与回购返还现金</text>
+    <text x="520" y="188" fill="#94a3b8" font-size="11">企业持续赚钱 → 不需要有人「输」才能有人「赢」</text>
+
+    <rect x="506" y="218" width="404" height="88" rx="10" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
+    <text x="520" y="242" fill="#fca5a5" font-size="12.5" font-weight="700">短期：频繁互搏还要持续扣掉交易摩擦</text>
+    <text x="520" y="264" fill="#e2e8f0" font-size="11.5">1 万元买卖来回约 15 元（≈ 0.15%，见 L0 第 5 课）</text>
+    <text x="520" y="288" fill="#fbbf24" font-size="11.5" font-weight="600">每月 4 次 → 一年约 7.2% 摩擦成本直接吃掉复利</text>
+
+    <text x="506" y="330" fill="#cbd5e1" font-size="11.5">港股通红利税：H 股 20% / 部分红筹 28%</text>
+    <text x="506" y="348" fill="#94a3b8" font-size="11">订单簿撮合与边际定价留待 L2 关卡课展开</text>
+
+    <!-- Bottom takeaway -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">短期价格是情绪与资金的报价，长期回报是所有权创造的现金流；股权只进 L0 第三层长期闲钱</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">教育内容，不构成投资建议；以上为教学示例数字，请代入自己的真实账单与规则</text>
+  </g>
+</svg>
