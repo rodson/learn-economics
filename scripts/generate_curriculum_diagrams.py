@@ -493,10 +493,15 @@ def build_l1() -> dict[str, str]:
     )
 
     # 10. 定投与再平衡
+    rebalance_span = 334
+    before_stock = round(rebalance_span * 7.8 / 11.8)  # 221 px = 66.1%
+    before_bond = rebalance_span - before_stock        # 113 px = 33.9%
+    after_stock = round(rebalance_span * 0.60)         # 200 px = 60.0%
+    after_bond = rebalance_span - after_stock          # 134 px = 40.0%
     svgs["l1-dca-and-rebalancing.svg"] = svg_wrap(
         "定投与再平衡：跌时多买份额，涨回目标比例",
         "10 期各投 1,000 元共买 1,350 份、平均成本约 7.41 元；但标的若一直不涨，定投照样亏钱",
-        """    <!-- Left: DCA Backtest -->
+        f"""    <!-- Left: DCA Backtest -->
     <rect x="32" y="76" width="510" height="286" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
     <text x="50" y="102" fill="#34d399" font-size="14" font-weight="700">历史情景回测（教学简化）：10 期 × 1,000 元</text>
     <text x="50" y="122" fill="#94a3b8" font-size="11">价格路径：10 → 8 → 6 → 5 → 5 → 6 → 8 → 10 → 12 → 12 元</text>
@@ -526,17 +531,17 @@ def build_l1() -> dict[str, str]:
     <text x="576" y="124" fill="#94a3b8" font-size="11">初始 10 万（股 6 万 / 债 4 万），股涨 30%、债持平</text>
 
     <text x="576" y="156" fill="#f8fafc" font-size="12" font-weight="700">调整前（总 11.80 万）</text>
-    <rect x="576" y="166" width="196" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
-    <rect x="772" y="166" width="138" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
-    <text x="674" y="180" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.80 万（66.1%）</text>
-    <text x="841" y="180" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.00 万</text>
+    <rect x="576" y="166" width="{before_stock}" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
+    <rect x="{576 + before_stock}" y="166" width="{before_bond}" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
+    <text x="{576 + before_stock // 2}" y="180" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.80 万（66.1%）</text>
+    <text x="{576 + before_stock + before_bond // 2}" y="180" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.00 万</text>
 
     <text x="576" y="216" fill="#fbbf24" font-size="11.5" font-weight="700">偏离 +6.1pct → 卖 0.72 万股票买入债券</text>
     <text x="576" y="246" fill="#f8fafc" font-size="12" font-weight="700">调整后（总 11.80 万，不增减本金）</text>
-    <rect x="576" y="256" width="178" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
-    <rect x="754" y="256" width="156" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
-    <text x="665" y="270" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.08 万（60%）</text>
-    <text x="832" y="270" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.72 万（40%）</text>
+    <rect x="576" y="256" width="{after_stock}" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
+    <rect x="{576 + after_stock}" y="256" width="{after_bond}" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
+    <text x="{576 + after_stock // 2}" y="270" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.08 万（60%）</text>
+    <text x="{576 + after_stock + after_bond // 2}" y="270" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.72 万（40%）</text>
 
     <rect x="576" y="294" width="334" height="52" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
     <text x="590" y="316" fill="#7dd3fc" font-size="11.5" font-weight="700">规则：每年固定日期或偏离 ±5 个百分点</text>

@@ -48,17 +48,17 @@
     <text x="576" y="124" fill="#94a3b8" font-size="11">初始 10 万（股 6 万 / 债 4 万），股涨 30%、债持平</text>
 
     <text x="576" y="156" fill="#f8fafc" font-size="12" font-weight="700">调整前（总 11.80 万）</text>
-    <rect x="576" y="166" width="196" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
-    <rect x="772" y="166" width="138" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
-    <text x="674" y="180" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.80 万（66.1%）</text>
-    <text x="841" y="180" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.00 万</text>
+    <rect x="576" y="166" width="221" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
+    <rect x="797" y="166" width="113" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
+    <text x="686" y="180" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.80 万（66.1%）</text>
+    <text x="853" y="180" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.00 万</text>
 
     <text x="576" y="216" fill="#fbbf24" font-size="11.5" font-weight="700">偏离 +6.1pct → 卖 0.72 万股票买入债券</text>
     <text x="576" y="246" fill="#f8fafc" font-size="12" font-weight="700">调整后（总 11.80 万，不增减本金）</text>
-    <rect x="576" y="256" width="178" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
-    <rect x="754" y="256" width="156" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
-    <text x="665" y="270" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.08 万（60%）</text>
-    <text x="832" y="270" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.72 万（40%）</text>
+    <rect x="576" y="256" width="200" height="20" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
+    <rect x="776" y="256" width="134" height="20" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
+    <text x="676" y="270" text-anchor="middle" fill="#1e1b10" font-size="11" font-weight="700">股 7.08 万（60%）</text>
+    <text x="843" y="270" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="700">债 4.72 万（40%）</text>
 
     <rect x="576" y="294" width="334" height="52" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
     <text x="590" y="316" fill="#7dd3fc" font-size="11.5" font-weight="700">规则：每年固定日期或偏离 ±5 个百分点</text>
