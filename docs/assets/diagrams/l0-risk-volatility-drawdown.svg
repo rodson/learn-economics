@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="回撤恢复涨幅对照图，展示跌10%、20%、30%、50%、70%分别需涨11.1%、25%、42.9%、100%、233.3%才能回本">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">回撤的不对称数学：跌得越深，回本越难</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">所需回本涨幅 = 1 ÷ (1 − 回撤) − 1；亏损 50% 需要翻倍才能打平，所以控制回撤比追逐高收益更重要</text>
+    <!-- Left: Drawdown Recovery Table -->
+    <rect x="32" y="76" width="510" height="286" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="50" y="102" fill="#f87171" font-size="14" font-weight="700">回撤 d → 回本所需涨幅 1 / (1 − d) − 1</text>
+    <text x="50" y="124" fill="#94a3b8" font-size="11.5">分子是「回本」，分母却越跌越小：两者不是对称的</text>
+
+    <!-- Table rows -->
+    <text x="52" y="156" fill="#cbd5e1" font-size="12">跌 10%</text>
+    <rect x="136" y="143" width="44" height="18" rx="4" fill="#f59e0b" fill-opacity="0.6"/>
+    <text x="190" y="157" fill="#fbbf24" font-size="12" font-weight="700">需涨 11.1%</text>
+
+    <text x="52" y="190" fill="#cbd5e1" font-size="12">跌 20%</text>
+    <rect x="136" y="177" width="88" height="18" rx="4" fill="#f59e0b" fill-opacity="0.7"/>
+    <text x="234" y="191" fill="#fbbf24" font-size="12" font-weight="700">需涨 25.0%</text>
+
+    <text x="52" y="224" fill="#cbd5e1" font-size="12">跌 30%</text>
+    <rect x="136" y="211" width="151" height="18" rx="4" fill="#ef4444" fill-opacity="0.65"/>
+    <text x="297" y="225" fill="#fca5a5" font-size="12" font-weight="700">需涨 42.9%</text>
+
+    <text x="52" y="258" fill="#f8fafc" font-size="12" font-weight="700">跌 50%</text>
+    <rect x="136" y="245" width="256" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+    <text x="402" y="259" fill="#fecaca" font-size="12" font-weight="800">需涨 100%</text>
+
+    <text x="52" y="292" fill="#f8fafc" font-size="12" font-weight="700">跌 70%</text>
+    <rect x="136" y="279" width="250" height="18" rx="4" fill="#b91c1c"/>
+    <text x="396" y="293" fill="#fee2e2" font-size="11.5" font-weight="800">需涨 233.3%</text>
+
+    <rect x="50" y="314" width="474" height="34" rx="6" fill="#1e293b"/>
+    <text x="287" y="336" text-anchor="middle" fill="#cbd5e1" font-size="11.5">10 万 → 跌 30% 剩 7 万 → 涨 30% 只有 9.1 万（净亏 9%）</text>
+
+    <!-- Right: Volatility Drag & Risk Capacity -->
+    <rect x="558" y="76" width="370" height="286" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="576" y="102" fill="#38bdf8" font-size="14" font-weight="700">两个必须分清的概念</text>
+
+    <rect x="576" y="118" width="334" height="104" rx="10" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
+    <text x="590" y="142" fill="#fca5a5" font-size="12.5" font-weight="700">① 波动拖累：涨跌幅交替也会亏钱</text>
+    <text x="590" y="166" fill="#e2e8f0" font-size="11.5">+30% 再 −30%：1.3 × 0.7 = 0.91（−9%）</text>
+    <text x="590" y="188" fill="#cbd5e1" font-size="11.5">算术平均 0%，几何年化却约 −4.6%</text>
+    <text x="590" y="210" fill="#fbbf24" font-size="11" font-weight="600">波动越大，复利被「抽税」越重</text>
+
+    <rect x="576" y="234" width="334" height="112" rx="10" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="590" y="258" fill="#6ee7b7" font-size="12.5" font-weight="700">② 风险容量：由「用钱期限」决定</text>
+    <text x="590" y="282" fill="#e2e8f0" font-size="11.5">能承受波动 ≠ 必须承受波动</text>
+    <text x="590" y="304" fill="#cbd5e1" font-size="11.5">明天要交首付的钱，哪怕只跌 5% 也不能赌</text>
+    <text x="590" y="328" fill="#34d399" font-size="11.5" font-weight="600">解法：先隔离短期刚需，再谈长期波动</text>
+
+    <!-- Bottom A/H rules -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#1e1b10" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700">本土提醒：A 股 T+1 与涨跌停（主板 ±10% / 双创 ±20%）不等于没有大回撤；港股无涨跌幅限制</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">连续跌停可能卖不出去，港股还可能遇上合股供股——规则只改变路径，不改变亏损数学</text>
+  </g>
+</svg>

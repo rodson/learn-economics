@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="三层资金架构示意图：应急活钱、目标稳健钱、长期闲钱的用途、工具、红线与30%回撤压力测试">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">三层资金架构：按「用钱时间」分层，而不是按「想赚多少」</text>
+    <text x="32" y="56" fill="#94a3b8" font-size="12">同样是 50 万，分层放与全仓押注，遇到 30% 回撤时是「账面波动」和「生活危机」的区别</text>
+    <!-- Three Columns -->
+    <rect x="32" y="76" width="286" height="286" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.6"/>
+    <text x="175" y="102" text-anchor="middle" fill="#34d399" font-size="14" font-weight="800">第一层 · 应急活钱</text>
+    <text x="175" y="122" text-anchor="middle" fill="#a7f3d0" font-size="11.5">0–1 年可用 · 示例 12 万（24%）</text>
+    <line x1="50" y1="136" x2="300" y2="136" stroke="#10b981" stroke-opacity="0.35"/>
+    <text x="48" y="160" fill="#f8fafc" font-size="12" font-weight="700">用途</text>
+    <text x="48" y="180" fill="#cbd5e1" font-size="11.5">6 个月刚性开支 + 突发医疗 / 失业</text>
+    <text x="48" y="208" fill="#f8fafc" font-size="12" font-weight="700">工具</text>
+    <text x="48" y="228" fill="#6ee7b7" font-size="11.5">活期 + 货币基金 + 短期逆回购</text>
+    <text x="48" y="256" fill="#f8fafc" font-size="12" font-weight="700">红线</text>
+    <text x="48" y="276" fill="#fca5a5" font-size="11.5">绝不买股票、权益基金或封闭产品</text>
+    <rect x="48" y="296" width="254" height="48" rx="8" fill="#064e3b" fill-opacity="0.45"/>
+    <text x="175" y="318" text-anchor="middle" fill="#ecfdf5" font-size="11.5" font-weight="700">目标：随时能取出，不赚高收益</text>
+    <text x="175" y="336" text-anchor="middle" fill="#a7f3d0" font-size="10.5">这笔钱买的是「不被迫割肉」的权利</text>
+
+    <rect x="337" y="76" width="286" height="286" rx="12" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="480" y="102" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="800">第二层 · 目标稳健钱</text>
+    <text x="480" y="122" text-anchor="middle" fill="#bae6fd" font-size="11.5">1–3 年刚需 · 示例 18 万（36%）</text>
+    <line x1="355" y1="136" x2="605" y2="136" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="353" y="160" fill="#f8fafc" font-size="12" font-weight="700">用途</text>
+    <text x="353" y="180" fill="#cbd5e1" font-size="11.5">买房首付、学费、大额还贷等确定支出</text>
+    <text x="353" y="208" fill="#f8fafc" font-size="12" font-weight="700">工具</text>
+    <text x="353" y="228" fill="#7dd3fc" font-size="11.5">存款 / 大额存单 / 短债与存单指数基金</text>
+    <text x="353" y="256" fill="#f8fafc" font-size="12" font-weight="700">红线</text>
+    <text x="353" y="276" fill="#fca5a5" font-size="11.5">到期日必须早于用款日，不赌反弹</text>
+    <rect x="353" y="296" width="254" height="48" rx="8" fill="#172554" fill-opacity="0.45"/>
+    <text x="480" y="318" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">目标：本金稳、日期对得上</text>
+    <text x="480" y="336" text-anchor="middle" fill="#93c5fd" font-size="10.5">用款日越近，波动容忍度越低</text>
+
+    <rect x="642" y="76" width="286" height="286" rx="12" fill="#1e1b10" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="785" y="102" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="800">第三层 · 长期闲钱</text>
+    <text x="785" y="122" text-anchor="middle" fill="#fde68a" font-size="11.5">3–5 年+ 不动 · 示例 20 万（40%）</text>
+    <line x1="660" y1="136" x2="910" y2="136" stroke="#fbbf24" stroke-opacity="0.35"/>
+    <text x="658" y="160" fill="#f8fafc" font-size="12" font-weight="700">用途</text>
+    <text x="658" y="180" fill="#cbd5e1" font-size="11.5">养老、长期增值，允许承受周期波动</text>
+    <text x="658" y="208" fill="#f8fafc" font-size="12" font-weight="700">工具</text>
+    <text x="658" y="228" fill="#fcd34d" font-size="11.5">宽基指数、债券与权益组合（L1 展开）</text>
+    <text x="658" y="256" fill="#f8fafc" font-size="12" font-weight="700">红线</text>
+    <text x="658" y="276" fill="#fca5a5" font-size="11.5">严禁混入消费贷、信用卡或下月房租</text>
+    <rect x="658" y="296" width="254" height="48" rx="8" fill="#451a03" fill-opacity="0.45"/>
+    <text x="785" y="318" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="700">目标：用时间换复利，年度再平衡</text>
+    <text x="785" y="336" text-anchor="middle" fill="#fde68a" font-size="10.5">心态稳，靠的是期限长，不是意志力</text>
+
+    <!-- Stress test bar -->
+    <rect x="32" y="378" width="896" height="44" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="480" y="398" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="700">压力测试（权益跌 30%）：分层方案仅第三层亏 6 万 = 总金融资产 12%；全仓 50 万则亏 15 万 = 30% 且生活用钱被迫割肉</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">账户或券商只是交易通道，不会替你分层；每年把各层金额拉回目标比例即为再平衡</text>
+  </g>
+</svg>
