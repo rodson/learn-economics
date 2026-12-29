@@ -17,7 +17,12 @@ DIST = ROOT / "dist"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
-from curriculum_lib import iter_stage_entries, load_manifest, ordered_paths  # noqa: E402
+from curriculum_lib import (
+    iter_stage_entries,
+    load_manifest,
+    ordered_paths,
+    pending_new_lessons,
+)  # noqa: E402
 
 ONLINE_CALC_URL = "https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8"
 ONLINE_ROADMAP_URL = "https://rodson.github.io/learn-economics/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF"
@@ -48,8 +53,9 @@ def normalize_content(content: str) -> str:
         r"> *［图表：\1（高清矢量图请访问在线阅读站查看）］*",
         text,
     )
-    # Convert internal markdown links (with optional anchors) to Chinese book-title references
+    # Convert internal markdown links (relative and VitePress root-relative) to Chinese book-title references
     text = re.sub(r"\[([^\]]+)\]\((?:\./|\.\./)[^)]+\.md(?:#[^)]+)?\)", r"《\1》", text)
+    text = re.sub(r"\[([^\]]+)\]\(/(?!learn-economics)[^)]+\)", r"《\1》", text)
     text = re.sub(r"<br\s*/?>", "；", text, flags=re.I)
     # Strip supplementary-plane emoji glyphs that XeLaTeX default CJK fonts cannot render
     text = re.sub(f"[{chr(0x10000)}-{chr(0x10FFFF)}]", "", text)
@@ -80,18 +86,21 @@ def main() -> None:
         "围绕宏观机制、行业周期、技术分析工具与实战选型按需查阅。\n"
         f"- **第三部分 实战解剖（{counts['cases']} 篇，第 {deep_end + 1}–{len(ordered)} 章）**："
         "真实公司与周期复盘，把主线方法论落到具体财报与估值算例。\n"
-        "- **附录模板**：个人投资宪章（IPS）、股票核心假设监控卡片等可打印复用表单。\n\n"
+        "- **附录模板**：个人投资宪章（IPS）、股票核心假设监控卡片等可打印复用表单。\n"
         f"- **在线学习路线页（10–12 周学习路径）**：[学习路线]({ONLINE_ROADMAP_URL})\n"
         "- **在线文档站与六合一交互计算器**：https://rodson.github.io/learn-economics/"
         f"（计算器直达：{ONLINE_CALC_URL}）\n"
         "- **协议说明**：基于 CC BY-NC-SA 4.0 协议开源共享。文中所有数据与案例仅作学习参考，不构成任何投资建议。\n"
     ]
 
+    pending = pending_new_lessons(manifest)
     missing: list[str] = []
     assembled = 0
     for idx, rel in enumerate(ordered, start=1):
         note_path = ROOT / rel
         if not note_path.is_file():
+            if rel not in pending:
+                raise FileNotFoundError(f"Unexpected missing manifest path: {rel}")
             missing.append(rel)
             continue
         raw = note_path.read_text(encoding="utf-8").strip()

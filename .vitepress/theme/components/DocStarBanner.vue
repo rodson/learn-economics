@@ -28,6 +28,7 @@ const route = useRoute()
 const readSet = ref<string[]>([])
 const startedAt = ref<string>(today())
 const exportFeedback = ref('')
+let feedbackTimer: number | undefined
 
 const base = computed(() => site.value.base.replace(/\/$/, ''))
 const normalizePath = (raw: string): string => {
@@ -59,7 +60,9 @@ const stageProgress = computed(() =>
 const nextLessonKey = computed(() => {
   const afterCurrent = nextMainlineLesson(normalizedPath.value)
   if (afterCurrent) return afterCurrent
-  return MAINLINE_ORDER.find((key) => !doneSet.value.has(key)) ?? null
+  return MAINLINE_ORDER.find(
+    (key) => key !== normalizedPath.value && !doneSet.value.has(key)
+  ) ?? null
 })
 const nextLessonTitle = computed(() => nextLessonKey.value?.replace(/^.*\//, '') ?? '')
 const nextLessonHref = computed(() => (nextLessonKey.value ? withBase(nextLessonKey.value) : ''))
@@ -116,15 +119,17 @@ const toggleRead = () => {
 }
 
 const handleExport = () => {
-  exportLearningCard({
+  const ok = exportLearningCard({
     completed: mainlineDone.value,
     total: mainlineTotal,
     stageProgress: stageProgress.value.map(({ id, done, total }) => ({ id, done, total })),
     startedAt: startedAt.value
   })
-  exportFeedback.value = '🖼️ 已导出学习成果卡 PNG'
-  window.setTimeout(() => {
+  if (feedbackTimer !== undefined) window.clearTimeout(feedbackTimer)
+  exportFeedback.value = ok ? '🖼️ 已导出学习成果卡 PNG' : '⚠️ 导出失败，请重试或换用支持 Canvas 的浏览器'
+  feedbackTimer = window.setTimeout(() => {
     exportFeedback.value = ''
+    feedbackTimer = undefined
   }, 2400)
 }
 
@@ -153,7 +158,12 @@ watch(() => route.path, loadProgress)
         >
           {{ isRead ? '✅ 已打卡本篇（点击取消）' : '☑️ 标记本篇已学完' }}
         </button>
-        <a v-if="nextLessonKey" class="doc-next-btn" :href="nextLessonHref">
+        <a
+          v-if="nextLessonKey"
+          class="doc-next-btn"
+          :href="nextLessonHref"
+          :title="'下一课：' + nextLessonTitle"
+        >
           下一课：{{ nextLessonTitle }} →
         </a>
         <button type="button" class="doc-export-btn" @click="handleExport">

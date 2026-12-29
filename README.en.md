@@ -6,7 +6,7 @@
 
 *25 structured mainline lessons (L0 → L5, each with a 3-minute self-check + homework) + 26 topic deep dives + 6 real-world case studies + weekly US/China macro dashboard + 6-in-1 calculators + Python quant CLIs. No stock picks · No paid groups · Not investment advice.*
 
-[中文主文档 (Chinese README)](./README.md) · [🚀 Start L0 Lesson 1](https://rodson.github.io/learn-economics/curriculum/%E5%AE%B6%E5%BA%AD%E8%B5%84%E4%BA%A7%E8%B4%A8%E5%8D%95%E4%B8%8E%E7%8E%B0%E9%87%91%E6%B5%81%E9%87%8F%E8%A1%A8) · [📖 Learning Roadmap](./docs/学习路线.md) · [🧮 6-in-1 Interactive Calculators](https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8) · [📥 EPUB / PDF Releases](https://github.com/rodson/learn-economics/releases)
+[中文主文档 (Chinese README)](./README.md) · [🚀 Start L0 Lesson 1](https://rodson.github.io/learn-economics/curriculum/%E5%AE%B6%E5%BA%AD%E8%B5%84%E4%BA%A7%E8%B4%9F%E5%80%BA%E8%A1%A8%E4%B8%8E%E7%8E%B0%E9%87%91%E6%B5%81%E9%87%8F%E8%A1%A8) · [📖 Learning Roadmap](./docs/学习路线.md) · [🧮 6-in-1 Interactive Calculators](https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8) · [📥 EPUB / PDF Releases](https://github.com/rodson/learn-economics/releases)
 
 [![25-Lesson Curriculum](https://img.shields.io/badge/25%20Lessons-L0%20%E2%86%92%20L5%20Curriculum-059669?style=for-the-badge&logo=vitepress&logoColor=white)](./docs/学习路线.md)
 [![Online Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-059669?style=for-the-badge&logo=vitepress&logoColor=white)](https://rodson.github.io/learn-economics/)
@@ -64,4 +64,4 @@ python3 scripts/audit_repo.py
 
 ## License & Disclaimer
 
-Licensed under **[CC BY-NC-SA 4.0](./LICENSE)**. All content, formulas, tools, and scripts are strictly for educational and research purposes and do not constitute investment advice.
+Licensed under **[CC BY-NC-SA 4.0](./LICENSE)** for all editorial content, formulas, charts and case studies; the code under `scripts/` and `.vitepress/theme/` is additionally available under **[MIT](./CODE-LICENSE)**. All content, formulas, tools, and scripts are strictly for educational and research purposes and do not constitute investment advice.

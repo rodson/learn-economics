@@ -42,7 +42,7 @@
 
 **Lesson Contract（由 `scripts/curriculum_lib.py` 校验）：**
 
-- 每篇 manifest 内的文档都必须在顶部 YAML frontmatter 提供 `description`、`level`（`入门` / `进阶` / `硬核`）、`minutes`（正整数）、`prerequisites`（数组，可为空）、`outcomes`（非空字符串数组；实时看板 `docs/宏观数据与周期快照.md` 除外）。
+- 每篇 manifest 内的文档都必须在顶部 YAML frontmatter 提供 `level`（`入门` / `进阶` / `硬核`）、`minutes`（正整数）、`prerequisites`（数组，可为空）、`outcomes`（非空字符串数组；实时看板 `docs/宏观数据与周期快照.md` 除外）；`description` 为推荐字段（SEO 摘要）。
 - 每篇 **主线课** 正文必须包含 `## 3 分钟自测`（至少 2 个 `<details>` 折叠答案块）与 `## 课后作业` 两节。
 - 文件名不含空格，且与一级标题、目录标题保持一致；实时看板只可放在 `deepDives` 中。
 

@@ -4,7 +4,6 @@ import { useData, useRoute, withBase } from 'vitepress'
 import {
   LESSONS_BY_PATH,
   MAINLINE_ORDER,
-  curriculum,
   resolvePrerequisiteLink
 } from '../../curriculum'
 
@@ -13,7 +12,13 @@ const route = useRoute()
 
 const normalizedPath = computed(() => {
   const base = site.value.base.replace(/\/$/, '')
-  let path = decodeURIComponent(route.path).replace(/\.html$/, '').replace(/\/$/, '')
+  let raw = route.path
+  try {
+    raw = decodeURIComponent(raw)
+  } catch {
+    // Keep the raw path if it contains malformed percent-encoding
+  }
+  let path = raw.replace(/\.html$/, '').replace(/\/$/, '')
   if (base && path.startsWith(base + '/')) path = path.slice(base.length)
   return path
 })
@@ -45,10 +50,16 @@ const prerequisites = computed(() =>
     : []
 )
 const prereqLinks = computed(() =>
-  prerequisites.value.map((raw) => ({
-    label: raw.replace(/^.*\//, '').replace(/\.(md|html)$/, ''),
-    href: withBase(resolvePrerequisiteLink(raw, normalizedPath.value))
-  }))
+  prerequisites.value
+    .map((raw) => {
+      const key = resolvePrerequisiteLink(raw, normalizedPath.value)
+      return {
+        label: raw.replace(/^.*\//, '').replace(/\.(md|html)$/, ''),
+        href: withBase(key),
+        key
+      }
+    })
+    .filter((item) => item.key in LESSONS_BY_PATH)
 )
 </script>
 
@@ -60,7 +71,7 @@ const prereqLinks = computed(() =>
         <span v-if="level" class="lesson-pill">{{ level }}</span>
         <span v-if="minutes" class="lesson-pill">预计 {{ minutes }} 分钟</span>
         <span class="lesson-pill lesson-progress">
-          主线第 {{ mainlineNumber }} / {{ curriculum.requiredLessonCount }} 课
+          主线第 {{ mainlineNumber }} / {{ MAINLINE_ORDER.length }} 课
         </span>
       </template>
     </div>
@@ -74,7 +85,7 @@ const prereqLinks = computed(() =>
       </div>
       <div v-if="prereqLinks.length" class="lesson-prereqs">
         <span class="lesson-header-label">先修：</span>
-        <template v-for="(item, index) in prereqLinks" :key="item.href">
+        <template v-for="(item, index) in prereqLinks" :key="index">
           <span v-if="index > 0"> · </span>
           <a :href="item.href">{{ item.label }}</a>
         </template>

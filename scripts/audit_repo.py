@@ -20,9 +20,20 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = pathlib.Path(__file__).resolve().parent
+SITE_PREFIX = "https://rodson.github.io/learn-economics/"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 import curriculum_lib as curriculum  # noqa: E402
+
+
+def _resolve_doc_candidates(rel: str) -> list[pathlib.Path]:
+    rel = rel.lstrip("/")
+    return [
+        ROOT / "docs" / rel,
+        ROOT / "docs/public" / rel,
+        ROOT / "docs" / f"{rel}.md",
+        ROOT / "docs" / rel / "index.md",
+    ]
 
 
 def check_markdown_links_and_math() -> list[str]:
@@ -50,6 +61,15 @@ def check_markdown_links_and_math() -> list[str]:
 
         for match in link_re.finditer(text):
             target = match.group(2).strip().split()[0]
+            if target.startswith(SITE_PREFIX):
+                path_part = urllib.parse.unquote(
+                    target[len(SITE_PREFIX) :].split("#", 1)[0].split("?", 1)[0]
+                )
+                if not path_part:
+                    continue
+                if not any(c.exists() for c in _resolve_doc_candidates(path_part)):
+                    errors.append(f"[Broken absolute link] {md.relative_to(ROOT)} -> {target}")
+                continue
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             path_part = target.split("#", 1)[0]
@@ -57,20 +77,34 @@ def check_markdown_links_and_math() -> list[str]:
                 continue
             decoded = urllib.parse.unquote(path_part)
             if decoded.startswith("/"):
-                rel = decoded.lstrip("/")
-                candidates = [
-                    ROOT / "docs" / rel,
-                    ROOT / "docs/public" / rel,
-                    ROOT / "docs" / f"{rel}.md",
-                    ROOT / "docs" / rel / "index.md",
-                ]
-                ok = any(c.exists() for c in candidates)
+                ok = any(c.exists() for c in _resolve_doc_candidates(decoded))
             else:
                 ok = (md.parent / decoded).resolve().exists()
             if not ok:
                 errors.append(f"[Broken link] {md.relative_to(ROOT)} -> {target}")
 
     print(f"Checked {len(md_files)} markdown files.")
+    return errors
+
+
+def check_details_markdown() -> list[str]:
+    """Ensure `<details>` answer bodies are blank-line separated so Markdown parses inside them."""
+    errors: list[str] = []
+    md_files = sorted((ROOT / "docs").rglob("*.md"))
+    blocks = 0
+    for md in md_files:
+        text = md.read_text(encoding="utf-8")
+        for match in re.finditer(r"<details>(.*?)</details>", text, re.S):
+            body = match.group(1)
+            if "**答案：" not in body:
+                continue
+            blocks += 1
+            if "</summary>\n\n" not in body or not body.endswith("\n\n"):
+                errors.append(
+                    f"[Details markdown] {md.relative_to(ROOT)}: "
+                    "need a blank line after </summary> and before </details>"
+                )
+    print(f"Checked {blocks} self-test <details> answer blocks.")
     return errors
 
 
@@ -113,14 +147,7 @@ def check_scripts_and_ebook() -> list[str]:
 
 
 def check_curriculum() -> list[str]:
-    """Validate the curriculum manifest and every existing lesson's contract.
-
-    During the staged rollout the 13 new L0/L1 lesson files are marked pending
-    while absent, so `validate_manifest()` tolerates only those missing paths.
-    Once all 57 files exist, `pending` is empty and any missing path is a hard
-    error. Frontmatter/self-check gaps on existing docs are reported as
-    `[Lesson frontmatter]` errors until Tasks 5a/5b/6a/6b fill them in.
-    """
+    """Validate the curriculum manifest and every existing lesson's contract."""
     manifest = curriculum.load_manifest()
     paths = curriculum.ordered_paths(manifest)
     mainline = {
@@ -129,8 +156,7 @@ def check_curriculum() -> list[str]:
         if kind == "mainline"
     }
     missing = {path for path in paths if not (curriculum.ROOT / path).is_file()}
-    pending = sorted(missing & curriculum.pending_new_lessons(manifest))
-    errors = curriculum.validate_manifest(manifest, allow_pending=bool(pending))
+    errors = curriculum.validate_manifest(manifest)
 
     contract_errors: list[str] = []
     for path in paths:
@@ -141,17 +167,65 @@ def check_curriculum() -> list[str]:
         )
     print(
         f"[Curriculum] {len(paths)} manifest paths ({len(mainline)} mainline), "
-        f"{len(pending)} pending new lessons, "
         f"{len(paths) - len(missing)} existing docs checked."
     )
     return errors + contract_errors
 
 
+def check_manifest_readme_consistency() -> list[str]:
+    """Ensure manually maintained README stage table matches `docs/curriculum.json`."""
+    manifest = curriculum.load_manifest()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    row_re = re.compile(
+        r"^\|\s*\*\*(?P<sid>L\d)\*\*\s*\|\s*(?P<title>[^|]+?)\s*\|\s*"
+        r"(?P<count>\d+)\s*课[^|]*\|\s*[^|]+\|\s*"
+        r"\[第 (?P<order>\d+) 课\]\(\./(?P<path>docs/[^)]+\.md)\)\s*\|$",
+        re.M,
+    )
+    rows = list(row_re.finditer(readme))
+    errors: list[str] = []
+    prefix = "[README ↔ manifest]"
+    if len(rows) != len(manifest["stages"]):
+        errors.append(
+            f"{prefix} README stage rows ({len(rows)}) != manifest stages ({len(manifest['stages'])})"
+        )
+        return errors
+
+    cumulative = 0
+    for row, stage in zip(rows, manifest["stages"]):
+        sid = row.group("sid")
+        title = row.group("title")
+        count = int(row.group("count"))
+        order = int(row.group("order"))
+        start_path = row.group("path")
+        expected_count = len(stage["mainline"])
+        if sid != stage["id"]:
+            errors.append(f"{prefix} stage ID {sid} != {stage['id']}")
+        if not title.startswith(stage["title"]):
+            errors.append(f"{prefix} stage {sid} title {title!r} should start with {stage['title']!r}")
+        if count != expected_count:
+            errors.append(f"{prefix} stage {sid} README count {count} != manifest {expected_count}")
+        if order != cumulative + 1:
+            errors.append(f"{prefix} stage {sid} start lesson {order} != {cumulative + 1}")
+        if start_path != stage["mainline"][0]:
+            errors.append(
+                f"{prefix} stage {sid} start path {start_path!r} != {stage['mainline'][0]!r}"
+            )
+        cumulative += expected_count
+
+    if cumulative != curriculum.EXPECTED_MAINLINE:
+        errors.append(f"{prefix} README mainline total {cumulative} != {curriculum.EXPECTED_MAINLINE}")
+    print(f"[README ↔ manifest] {len(rows)} stage rows, {cumulative} mainline lessons consistent.")
+    return errors
+
+
 def main() -> int:
     errors = (
         check_markdown_links_and_math()
+        + check_details_markdown()
         + check_scripts_and_ebook()
         + check_curriculum()
+        + check_manifest_readme_consistency()
     )
     if errors:
         print("\nAudit FAILED:")

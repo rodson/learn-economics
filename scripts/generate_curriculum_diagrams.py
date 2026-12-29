@@ -173,34 +173,30 @@ def build_l0() -> dict[str, str]:
     )
 
     # 4. 风险、波动与回撤
+    recovery_bars = [
+        (10, 11.1),
+        (20, 25.0),
+        (30, 42.9),
+        (50, 100.0),
+        (70, 233.3),
+    ]
+    recovery_w = lambda pct: round(280 * pct / 233.3)  # noqa: E731
+    recovery_rows = "\n".join(
+        f"""    <text x="52" y="{156 + i * 34}" fill="{'#f8fafc' if d >= 50 else '#cbd5e1'}" font-size="12"{' font-weight="700"' if d >= 50 else ''}>跌 {d}%</text>
+    <rect x="136" y="{143 + i * 34}" width="{recovery_w(pct)}" height="18" rx="4" fill="{'#ef4444' if d >= 30 else '#f59e0b'}" fill-opacity="{0.85 if d >= 50 else 0.7}"/>
+    <text x="{136 + recovery_w(pct) + 8}" y="{157 + i * 34}" fill="{'#fecaca' if d >= 50 else '#fbbf24'}" font-size="12" font-weight="800">需涨 {pct:.1f}%</text>"""
+        for i, (d, pct) in enumerate(recovery_bars)
+    )
     svgs["l0-risk-volatility-drawdown.svg"] = svg_wrap(
         "回撤的不对称数学：跌得越深，回本越难",
         "所需回本涨幅 = 1 ÷ (1 − 回撤) − 1；亏损 50% 需要翻倍才能打平，所以控制回撤比追逐高收益更重要",
-        """    <!-- Left: Drawdown Recovery Table -->
+        f"""    <!-- Left: Drawdown Recovery Table (bar widths proportional to required gain) -->
     <rect x="32" y="76" width="510" height="286" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
     <text x="50" y="102" fill="#f87171" font-size="14" font-weight="700">回撤 d → 回本所需涨幅 1 / (1 − d) − 1</text>
-    <text x="50" y="124" fill="#94a3b8" font-size="11.5">分子是「回本」，分母却越跌越小：两者不是对称的</text>
+    <text x="50" y="124" fill="#94a3b8" font-size="11.5">分子是「回本」，分母却越跌越小：两者不是对称的（条长按所需涨幅等比绘制）</text>
 
     <!-- Table rows -->
-    <text x="52" y="156" fill="#cbd5e1" font-size="12">跌 10%</text>
-    <rect x="136" y="143" width="44" height="18" rx="4" fill="#f59e0b" fill-opacity="0.6"/>
-    <text x="190" y="157" fill="#fbbf24" font-size="12" font-weight="700">需涨 11.1%</text>
-
-    <text x="52" y="190" fill="#cbd5e1" font-size="12">跌 20%</text>
-    <rect x="136" y="177" width="88" height="18" rx="4" fill="#f59e0b" fill-opacity="0.7"/>
-    <text x="234" y="191" fill="#fbbf24" font-size="12" font-weight="700">需涨 25.0%</text>
-
-    <text x="52" y="224" fill="#cbd5e1" font-size="12">跌 30%</text>
-    <rect x="136" y="211" width="151" height="18" rx="4" fill="#ef4444" fill-opacity="0.65"/>
-    <text x="297" y="225" fill="#fca5a5" font-size="12" font-weight="700">需涨 42.9%</text>
-
-    <text x="52" y="258" fill="#f8fafc" font-size="12" font-weight="700">跌 50%</text>
-    <rect x="136" y="245" width="256" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
-    <text x="402" y="259" fill="#fecaca" font-size="12" font-weight="800">需涨 100%</text>
-
-    <text x="52" y="292" fill="#f8fafc" font-size="12" font-weight="700">跌 70%</text>
-    <rect x="136" y="279" width="250" height="18" rx="4" fill="#b91c1c"/>
-    <text x="396" y="293" fill="#fee2e2" font-size="11.5" font-weight="800">需涨 233.3%</text>
+{recovery_rows}
 
     <rect x="50" y="314" width="474" height="34" rx="6" fill="#1e293b"/>
     <text x="287" y="336" text-anchor="middle" fill="#cbd5e1" font-size="11.5">10 万 → 跌 30% 剩 7 万 → 涨 30% 只有 9.1 万（净亏 9%）</text>
@@ -437,10 +433,29 @@ def build_l1() -> dict[str, str]:
     )
 
     # 9. 债券与固收入门
+    bond_prices = [
+        (2, "低于票息", 102.88, "溢价", "#10b981", "#6ee7b7"),
+        (3, "等于票息", 100.00, "平价", "#38bdf8", "#7dd3fc"),
+        (4, "高于票息", 97.22, "−2.78%", "#f59e0b", "#fbbf24"),
+        (5, "再升 1pct", 94.55, "−5.45%", "#ef4444", "#fca5a5"),
+    ]
+    bond_x = lambda price: round(660 + (price - 94) / (103 - 94) * 130)  # noqa: E731
+    bond_caption = lambda y, label: (  # noqa: E731
+        f'<text x="476" y="{y}" fill="#f8fafc" font-size="12" font-weight="700">y = {label}</text>'
+        if "等于" in label
+        else f'<text x="476" y="{y}" fill="#cbd5e1" font-size="12">y = {label}</text>'
+    )
+    bond_rows = "\n".join(
+        f"""    {bond_caption(130 + i * 34, f'{y}%（{desc}）')}
+    <line x1="660" y1="{121 + i * 34}" x2="790" y2="{121 + i * 34}" stroke="#334155" stroke-width="1"/>
+    <circle cx="{bond_x(price)}" cy="{121 + i * 34}" r="6" fill="{dot_color}"/>
+    <text x="800" y="{131 + i * 34}" fill="{text_color}" font-size="11.5" font-weight="700">{price:.2f} 元（{note}）</text>"""
+        for i, (y, desc, price, note, dot_color, text_color) in enumerate(bond_prices)
+    )
     svgs["l1-bonds-and-fixed-income.svg"] = svg_wrap(
         "债券与固收入门：一张借条、一条利率反向律、一个久期直觉",
         "面值 100 元、票息 3%、3 年期：市场利率每升 1 个百分点，价格约跌 2.8%（修正久期约 2.83 年）",
-        """    <!-- Left: Bond Cash Flows -->
+        f"""    <!-- Left: Bond Cash Flows -->
     <rect x="32" y="76" width="410" height="286" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
     <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">借条四要素：面值 100 · 票息 3% · 3 年到期</text>
     <rect x="50" y="116" width="374" height="30" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
@@ -461,23 +476,14 @@ def build_l1() -> dict[str, str]:
     <text x="64" y="268" fill="#fbbf24" font-size="12" font-weight="700">票息固定 ≠ 收益固定：真正随行情变的是到期收益率 YTM</text>
     <text x="64" y="292" fill="#e2e8f0" font-size="11.5">新债给 4% 时，旧债 3% 必须降价卖，买家才肯接</text>
     <text x="64" y="314" fill="#cbd5e1" font-size="11.5">利率涨 → 旧债价格跌；利率跌 → 旧债价格涨</text>
-    <text x="64" y="334" fill="#94a3b8" font-size="11">票面利率是合同价，YTM 才是按市价买入的年化回报</text>
+    <text x="64" y="334" fill="#94a3b8" font-size="11">票面利率是合同约定的计息利率，YTM 才是按市价买入的年化回报</text>
 
-    <!-- Right: Price table + duration -->
+    <!-- Right: Price dot/line scale + duration -->
     <rect x="458" y="76" width="470" height="286" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
-    <text x="476" y="102" fill="#f87171" font-size="14" font-weight="700">市场收益率 y → 债券价格（久期约 2.83 年）</text>
-    <text x="476" y="130" fill="#cbd5e1" font-size="12">y = 2%（低于票息）</text>
-    <rect x="660" y="117" width="104" height="18" rx="4" fill="#10b981" fill-opacity="0.75"/>
-    <text x="774" y="131" fill="#6ee7b7" font-size="12" font-weight="700">102.88 元（溢价）</text>
-    <text x="476" y="164" fill="#f8fafc" font-size="12" font-weight="700">y = 3%（等于票息）</text>
-    <rect x="660" y="151" width="94" height="18" rx="4" fill="#38bdf8" fill-opacity="0.75"/>
-    <text x="764" y="165" fill="#7dd3fc" font-size="12" font-weight="700">100.00 元（平价）</text>
-    <text x="476" y="198" fill="#cbd5e1" font-size="12">y = 4%（高于票息）</text>
-    <rect x="660" y="185" width="84" height="18" rx="4" fill="#f59e0b" fill-opacity="0.8"/>
-    <text x="754" y="199" fill="#fbbf24" font-size="12" font-weight="700">97.22 元（−2.78%）</text>
-    <text x="476" y="232" fill="#cbd5e1" font-size="12">y = 5%（再升 1pct）</text>
-    <rect x="660" y="219" width="74" height="18" rx="4" fill="#ef4444" fill-opacity="0.8"/>
-    <text x="744" y="233" fill="#fca5a5" font-size="12" font-weight="700">94.55 元（−5.45%）</text>
+    <text x="476" y="102" fill="#f87171" font-size="14" font-weight="700">市场收益率 y → 债券价格（久期约 2.83 年 · 点位刻度 94–103 元）</text>
+    <line x1="{bond_x(100)}" y1="112" x2="{bond_x(100)}" y2="240" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+    <text x="{bond_x(100)}" y="122" text-anchor="middle" fill="#7dd3fc" font-size="10">100 元平价</text>
+{bond_rows}
 
     <rect x="476" y="254" width="434" height="92" rx="8" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
     <text x="490" y="278" fill="#7dd3fc" font-size="12" font-weight="700">久期直觉：价格变动% ≈ −修正久期 × 利率变动</text>
@@ -489,7 +495,7 @@ def build_l1() -> dict[str, str]:
     <rect x="32" y="378" width="896" height="44" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="1.3"/>
     <text x="480" y="398" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="700">固收 ≠ 保本：银行理财已净值化，纯债基金也会回撤；第二层资金要匹配到期日而非赌利率方向</text>
     <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">央行资产负债表与 H.4.1 等流动性机制留待 L3；以上为教学示例，不构成产品推荐</text>""",
-        aria="债券与固收入门示意图：3年期3%票息债券现金流、市场收益率2%至5%对应价格与久期敏感度",
+        aria="债券与固收入门示意图：3年期3%票息债券现金流、市场收益率2%至5%对应价格点位与久期敏感度",
     )
 
     # 10. 定投与再平衡
@@ -503,8 +509,8 @@ def build_l1() -> dict[str, str]:
         "10 期各投 1,000 元共买 1,350 份、平均成本约 7.41 元；但标的若一直不涨，定投照样亏钱",
         f"""    <!-- Left: DCA Backtest -->
     <rect x="32" y="76" width="510" height="286" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-    <text x="50" y="102" fill="#34d399" font-size="14" font-weight="700">历史情景回测（教学简化）：10 期 × 1,000 元</text>
-    <text x="50" y="122" fill="#94a3b8" font-size="11">价格路径：10 → 8 → 6 → 5 → 5 → 6 → 8 → 10 → 12 → 12 元</text>
+    <text x="50" y="102" fill="#34d399" font-size="14" font-weight="700">虚构价格路径示例（情景回测算例）：10 期 × 1,000 元</text>
+    <text x="50" y="122" fill="#94a3b8" font-size="11">虚构路径：10 → 8 → 6 → 5 → 5 → 6 → 8 → 10 → 12 → 12 元（非真实历史回测）</text>
 
     <!-- Share bars -->
     <text x="50" y="152" fill="#cbd5e1" font-size="11">5 元时买 200 份</text>

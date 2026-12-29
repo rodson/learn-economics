@@ -54,15 +54,15 @@ function drawBar(
   ctx.fill()
 }
 
-export function exportLearningCard(data: LearningCardData): void {
-  if (typeof document === 'undefined') return
+export function exportLearningCard(data: LearningCardData): boolean {
+  if (typeof document === 'undefined') return false
 
   const canvas = document.createElement('canvas')
   const dpr = 2
   canvas.width = W * dpr
   canvas.height = H * dpr
   const ctx = canvas.getContext('2d')
-  if (!ctx) return
+  if (!ctx) return false
   ctx.scale(dpr, dpr)
 
   const today = new Date().toISOString().slice(0, 10)
@@ -195,8 +195,13 @@ export function exportLearningCard(data: LearningCardData): void {
   ctx.fillText('仅作学习记录分享，不构成投资建议', W - 52, 510)
   ctx.textAlign = 'left'
 
-  const link = document.createElement('a')
-  link.download = `learn-economics-learning-card-${today}.png`
-  link.href = canvas.toDataURL('image/png')
-  link.click()
+  try {
+    const link = document.createElement('a')
+    link.download = `learn-economics-learning-card-${today}.png`
+    link.href = canvas.toDataURL('image/png')
+    link.click()
+    return true
+  } catch {
+    return false
+  }
 }

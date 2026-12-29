@@ -145,12 +145,16 @@ outcomes:            # 2-3 条可验证学习目标（实时看板 38 可省略�
 
 <details>
 <summary>1. ……（单选题）</summary>
+
 **答案：B**。解析……（回指正文对应小节）
+
 </details>
 
 <details>
 <summary>2. ……（判断题/算例题）</summary>
+
 **答案：错**。解析……
+
 </details>
 
 ## 课后作业

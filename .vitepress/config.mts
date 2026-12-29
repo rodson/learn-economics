@@ -1,18 +1,8 @@
-import { existsSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
 import { curriculum, docPathToKey } from './curriculum'
 
 type CurriculumSidebarItem = DefaultTheme.SidebarItem & { required?: boolean }
-
-// During the staged rollout, manifest lessons whose files land in Tasks 5a/5b are
-// linked from the roadmap page before they exist; ignore only those exact links.
-const pendingLessonLinks = new Set(
-  curriculum.stages
-    .flatMap((stage) => [...stage.mainline, ...stage.deepDives, ...stage.cases])
-    .filter((path) => !existsSync(new URL(`../${path}`, import.meta.url)))
-    .map(docPathToKey)
-)
 
 const titleFromPath = (path: string): string =>
   docPathToKey(path).replace(/^.*\//, '')
@@ -48,10 +38,7 @@ export default defineConfig({
   markdown: {
     math: true
   },
-  ignoreDeadLinks:
-    pendingLessonLinks.size > 0
-      ? [(link: string) => pendingLessonLinks.has(decodeURIComponent(link))]
-      : false,
+  ignoreDeadLinks: false,
   head: [
     ['meta', { name: 'theme-color', content: '#10b981' }],
     ['meta', { property: 'og:type', content: 'website' }],
@@ -62,7 +49,7 @@ export default defineConfig({
       {
         property: 'og:description',
         content:
-          '37 篇常青方法论 + 6 篇真实公司案例解剖 + 中美宏观双温度计自动看板 + 六合一交互计算器（支持导出 PNG 体检卡）+ 程序员 Python 投研脚本'
+          '25 课主线 + 26 篇专题深挖 + 6 篇案例解剖（每课含自测与作业）+ 双温度计自动看板 + 六合一交互计算器（支持导出 PNG 体检卡）+ 程序员 Python 投研脚本'
       }
     ],
     ['meta', { property: 'og:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }],
@@ -83,7 +70,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '学习路线', link: '/学习路线' },
       { text: '术语表', link: '/术语表' },
-      { text: '入门起点', link: '/股票涨跌的底层原理' },
+      { text: '入门起点', link: '/curriculum/家庭资产负债表与现金流量表' },
       {
         text: '实战解剖室',
         items: [

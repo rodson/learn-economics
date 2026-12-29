@@ -18,31 +18,27 @@
   <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
     <text x="32" y="36" fill="#f8fafc" font-size="18" font-weight="700">回撤的不对称数学：跌得越深，回本越难</text>
     <text x="32" y="56" fill="#94a3b8" font-size="12">所需回本涨幅 = 1 ÷ (1 − 回撤) − 1；亏损 50% 需要翻倍才能打平，所以控制回撤比追逐高收益更重要</text>
-    <!-- Left: Drawdown Recovery Table -->
+    <!-- Left: Drawdown Recovery Table (bar widths proportional to required gain) -->
     <rect x="32" y="76" width="510" height="286" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
     <text x="50" y="102" fill="#f87171" font-size="14" font-weight="700">回撤 d → 回本所需涨幅 1 / (1 − d) − 1</text>
-    <text x="50" y="124" fill="#94a3b8" font-size="11.5">分子是「回本」，分母却越跌越小：两者不是对称的</text>
+    <text x="50" y="124" fill="#94a3b8" font-size="11.5">分子是「回本」，分母却越跌越小：两者不是对称的（条长按所需涨幅等比绘制）</text>
 
     <!-- Table rows -->
     <text x="52" y="156" fill="#cbd5e1" font-size="12">跌 10%</text>
-    <rect x="136" y="143" width="44" height="18" rx="4" fill="#f59e0b" fill-opacity="0.6"/>
-    <text x="190" y="157" fill="#fbbf24" font-size="12" font-weight="700">需涨 11.1%</text>
-
+    <rect x="136" y="143" width="13" height="18" rx="4" fill="#f59e0b" fill-opacity="0.7"/>
+    <text x="157" y="157" fill="#fbbf24" font-size="12" font-weight="800">需涨 11.1%</text>
     <text x="52" y="190" fill="#cbd5e1" font-size="12">跌 20%</text>
-    <rect x="136" y="177" width="88" height="18" rx="4" fill="#f59e0b" fill-opacity="0.7"/>
-    <text x="234" y="191" fill="#fbbf24" font-size="12" font-weight="700">需涨 25.0%</text>
-
+    <rect x="136" y="177" width="30" height="18" rx="4" fill="#f59e0b" fill-opacity="0.7"/>
+    <text x="174" y="191" fill="#fbbf24" font-size="12" font-weight="800">需涨 25.0%</text>
     <text x="52" y="224" fill="#cbd5e1" font-size="12">跌 30%</text>
-    <rect x="136" y="211" width="151" height="18" rx="4" fill="#ef4444" fill-opacity="0.65"/>
-    <text x="297" y="225" fill="#fca5a5" font-size="12" font-weight="700">需涨 42.9%</text>
-
+    <rect x="136" y="211" width="51" height="18" rx="4" fill="#ef4444" fill-opacity="0.7"/>
+    <text x="195" y="225" fill="#fbbf24" font-size="12" font-weight="800">需涨 42.9%</text>
     <text x="52" y="258" fill="#f8fafc" font-size="12" font-weight="700">跌 50%</text>
-    <rect x="136" y="245" width="256" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
-    <text x="402" y="259" fill="#fecaca" font-size="12" font-weight="800">需涨 100%</text>
-
+    <rect x="136" y="245" width="120" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+    <text x="264" y="259" fill="#fecaca" font-size="12" font-weight="800">需涨 100.0%</text>
     <text x="52" y="292" fill="#f8fafc" font-size="12" font-weight="700">跌 70%</text>
-    <rect x="136" y="279" width="250" height="18" rx="4" fill="#b91c1c"/>
-    <text x="396" y="293" fill="#fee2e2" font-size="11.5" font-weight="800">需涨 233.3%</text>
+    <rect x="136" y="279" width="280" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+    <text x="424" y="293" fill="#fecaca" font-size="12" font-weight="800">需涨 233.3%</text>
 
     <rect x="50" y="314" width="474" height="34" rx="6" fill="#1e293b"/>
     <text x="287" y="336" text-anchor="middle" fill="#cbd5e1" font-size="11.5">10 万 → 跌 30% 剩 7 万 → 涨 30% 只有 9.1 万（净亏 9%）</text>

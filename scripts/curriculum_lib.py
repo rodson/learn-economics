@@ -36,7 +36,13 @@ REAL_TIME_DASHBOARD = "docs/宏观数据与周期快照.md"
 def load_manifest(path: str | Path | None = None) -> dict[str, Any]:
     """Load `docs/curriculum.json` (or an explicit path) as a dict."""
     target = Path(path) if path is not None else MANIFEST_PATH
-    return json.loads(target.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Malformed curriculum manifest JSON in {target}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"Curriculum manifest {target} must be a JSON object")
+    return data
 
 
 def iter_stage_entries(
@@ -44,6 +50,8 @@ def iter_stage_entries(
 ) -> Iterator[tuple[str, str, str, int]]:
     """Yield `(stage_id, kind, path, order)` in stage-major order."""
     m = manifest if manifest is not None else load_manifest()
+    if not isinstance(m, dict):
+        raise ValueError("Curriculum manifest must be a dict")
     for stage in m.get("stages", []):
         if not isinstance(stage, dict):
             continue
@@ -51,19 +59,25 @@ def iter_stage_entries(
         for kind in KIND_ORDER:
             entries = stage.get(kind)
             if isinstance(entries, list):
-                for order, path in enumerate(entries, start=1):
+                order = 0
+                for path in entries:
+                    if not isinstance(path, str) or not path:
+                        continue
+                    order += 1
                     yield stage_id, kind, path, order
 
 
 def ordered_paths(manifest: dict[str, Any] | None = None) -> list[str]:
     """Return all 57 paths in ebook order: mainline -> deepDives -> cases."""
     m = manifest if manifest is not None else load_manifest()
+    if not isinstance(m, dict):
+        raise ValueError("Curriculum manifest must be a dict")
     paths: list[str] = []
     for kind in KIND_ORDER:
         for stage in m.get("stages", []):
             entries = stage.get(kind) if isinstance(stage, dict) else None
             if isinstance(entries, list):
-                paths.extend(entries)
+                paths.extend(path for path in entries if isinstance(path, str) and path)
     return paths
 
 
@@ -91,14 +105,10 @@ def _validate_path_shape(path: Any, label: str, errors: list[str]) -> None:
 
 def validate_manifest(
     manifest: dict[str, Any] | None = None,
-    *,
-    allow_pending: bool = False,
 ) -> list[str]:
     """Validate manifest structure, counts, uniqueness and path existence.
 
-    With `allow_pending=True`, the 13 not-yet-created L0/L1 new-lesson paths
-    reported by `pending_new_lessons()` are tolerated; all other missing paths
-    remain hard errors. The default (`False`) reports every missing path.
+    Every missing path is a hard error; there are no pending/staged paths.
     """
     m = manifest if manifest is not None else load_manifest()
     errors: list[str] = []
@@ -120,7 +130,6 @@ def validate_manifest(
         errors.append(f"{prefix} stage IDs must be exactly {list(STAGE_IDS)} (got {stage_ids})")
 
     seen: dict[str, str] = {}
-    pending = pending_new_lessons(m) if allow_pending else set()
     kind_totals = {kind: 0 for kind in KIND_ORDER}
 
     for stage in stages:
@@ -160,8 +169,6 @@ def validate_manifest(
                         f"{prefix} {path} (real-time dashboard) must be in deepDives only"
                     )
                 if not (ROOT / path).is_file():
-                    if allow_pending and path in pending:
-                        continue
                     errors.append(f"{prefix} missing path: {path}")
 
     if kind_totals["mainline"] != EXPECTED_MAINLINE:
@@ -188,9 +195,11 @@ def validate_manifest(
 def _parse_scalar(raw: str) -> str:
     """Decode a YAML scalar string, stripping optional quotes and trailing comment."""
     text = raw.strip()
-    if len(text) >= 2 and text[0] == text[-1] and text[0] in ('"', "'"):
-        quote = text[0]
-        inner = text[1:-1]
+    quoted = re.match(r"""^("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*(?:#.*)?$""", text)
+    if quoted:
+        token = quoted.group(1)
+        quote = token[0]
+        inner = token[1:-1]
         return inner.replace('\\"', '"') if quote == '"' else inner
     text = re.sub(r"\s+#.*$", "", text).strip()
     return text
@@ -236,7 +245,11 @@ def _split_frontmatter(text: str) -> tuple[dict[str, Any], str]:
         if stripped.startswith("- ") and list_key is not None:
             item = _parse_scalar(stripped[2:])
             if item:
-                data[list_key].append(item)
+                current = data.get(list_key)
+                if isinstance(current, list):
+                    current.append(item)
+                else:
+                    data[list_key] = [item]
             continue
         if ":" not in stripped:
             list_key = None
@@ -247,7 +260,7 @@ def _split_frontmatter(text: str) -> tuple[dict[str, Any], str]:
             list_key = None
             continue
         if raw == "":
-            data[key] = []
+            data[key] = ""
             list_key = key
         elif raw.startswith("[") and raw.endswith("]"):
             inner = raw[1:-1].strip()
@@ -321,8 +334,10 @@ def validate_lesson_frontmatter(
     if is_mainline:
         if not re.search(r"^## 3 分钟自测\s*$", body, re.M):
             errors.append(f"{prefix} mainline lesson missing '## 3 分钟自测'")
-        if len(re.findall(r"<details\b", body)) < 2:
-            errors.append(f"{prefix} mainline lesson needs >= 2 <details> blocks")
+        selftest = re.search(r"^## 3 分钟自测\s*$([\s\S]*?)(?=^## |\Z)", body, re.M)
+        details_in_selftest = len(re.findall(r"<details\b", selftest.group(1))) if selftest else 0
+        if details_in_selftest < 2:
+            errors.append(f"{prefix} mainline lesson needs >= 2 <details> blocks in '## 3 分钟自测'")
         if not re.search(r"^## 课后作业\s*$", body, re.M):
             errors.append(f"{prefix} mainline lesson missing '## 课后作业'")
     return errors

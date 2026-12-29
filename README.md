@@ -14,7 +14,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/rodson/learn-economics?style=for-the-badge&color=f59e0b)](https://github.com/rodson/learn-economics/stargazers)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-64748b?style=for-the-badge)](./LICENSE)
 
-[🚀 从 L0 第 1 课开始](https://rodson.github.io/learn-economics/curriculum/%E5%AE%B6%E5%BA%AD%E8%B5%84%E4%BA%A7%E8%B4%A8%E5%8D%95%E4%B8%8E%E7%8E%B0%E9%87%91%E6%B5%81%E9%87%8F%E8%A1%A8) · [📖 学习路线](./docs/学习路线.md) · [📚 术语表](./docs/术语表.md) · [❓ 新手FAQ](./docs/新手FAQ.md) · [🧮 六合一计算器](https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8) · [🔍 真实公司解剖室](#真实公司与周期实战解剖) · [🐍 程序员 CLI 脚本](./scripts/quant/README.md) · [📥 微信读书 EPUB / PDF](https://github.com/rodson/learn-economics/releases) · [🌐 English README](./README.en.md)
+[🚀 从 L0 第 1 课开始](https://rodson.github.io/learn-economics/curriculum/%E5%AE%B6%E5%BA%AD%E8%B5%84%E4%BA%A7%E8%B4%9F%E5%80%BA%E8%A1%A8%E4%B8%8E%E7%8E%B0%E9%87%91%E6%B5%81%E9%87%8F%E8%A1%A8) · [📖 学习路线](./docs/学习路线.md) · [📚 术语表](./docs/术语表.md) · [❓ 新手FAQ](./docs/新手FAQ.md) · [🧮 六合一计算器](https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8) · [🔍 真实公司解剖室](#真实公司与周期实战解剖) · [🐍 程序员 CLI 脚本](./scripts/quant/README.md) · [📥 微信读书 EPUB / PDF](https://github.com/rodson/learn-economics/releases) · [🌐 English README](./README.en.md)
 
 </div>
 
@@ -42,7 +42,7 @@
 
 > 主线合计 **6 + 7 + 4 + 2 + 3 + 3 = 25 课**，全部打卡即 100% 通关；另有 **26 篇专题深挖 + 6 篇案例解剖**作为扩展，不计入通关分母。每课含预计时长、可验证学习目标、3 分钟自测与课后作业，浏览器本地记录进度（只存在你的设备）并支持导出可分享学习成果卡 PNG。完整逐课清单见 [学习路线](./docs/学习路线.md)，名词解释与常见问题见 [术语表](./docs/术语表.md) 与 [新手FAQ](./docs/新手FAQ.md)。
 
-**[🚀 从 L0 第 1 课开始：家庭资产负债表与现金流量表](https://rodson.github.io/learn-economics/curriculum/%E5%AE%B6%E5%BA%AD%E8%B5%84%E4%BA%A7%E8%B4%A8%E5%8D%95%E4%B8%8E%E7%8E%B0%E9%87%91%E6%B5%81%E9%87%8F%E8%A1%A8)** · 按阶段完整目录见下方 · [🧮 六合一计算器](https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8)
+**[🚀 从 L0 第 1 课开始：家庭资产负债表与现金流量表](https://rodson.github.io/learn-economics/curriculum/%E5%AE%B6%E5%BA%AD%E8%B5%84%E4%BA%A7%E8%B4%9F%E5%80%BA%E8%A1%A8%E4%B8%8E%E7%8E%B0%E9%87%91%E6%B5%81%E9%87%8F%E8%A1%A8)** · 按阶段完整目录见下方 · [🧮 六合一计算器](https://rodson.github.io/learn-economics/tools/%E6%8A%95%E8%B5%84%E8%AE%A1%E7%AE%97%E5%99%A8)
 
 ---
 
@@ -50,7 +50,7 @@
 
 ### 30 秒颠覆认知的 5 个硬核真相（为什么值得 Star 收藏？）
 
-市面上从不缺情绪化的财经大 V 和动辄上千元的焦虑课，稀缺的是**能经得起数学推演、覆盖 A/H 本土规则、且能直接落到代码和账户执行**的开源投研手册。全库 **25 万+ 字符（37 篇常青方法论 + 6 篇真实案例解剖）** 围绕投资者最容易亏大钱的盲区给出硬核刻度：
+市面上从不缺情绪化的财经大 V 和动辄上千元的焦虑课，稀缺的是**能经得起数学推演、覆盖 A/H 本土规则、且能直接落到代码和账户执行**的开源投研手册。全库 **25 课主线 + 26 篇专题深挖 + 6 篇真实案例解剖** 围绕投资者最容易亏大钱的盲区给出硬核刻度：
 
 | 常见直觉误区 | 本库用数学与历史算出的真实答案 | 对应工具 / 专题 |
 | :--- | :--- | :--- |
@@ -69,7 +69,7 @@
 
 ## 中美宏观与股债性价比双温度计（自动更新）
 
-> 本看板由 [`scripts/update-macro-snapshot.py`](./scripts/update-macro-snapshot.py) 与 GitHub Actions 每周一自动同步 **美国 FRED 流动性/利率 + 中国 10Y 国债 / 沪深 300 股债性价比 ERP / 恒生 AH 溢价 / USD-CNY**，完整周期解读见 [38. 宏观数据与周期快照](./docs/宏观数据与周期快照.md)。
+> 本看板由 [`scripts/update-macro-snapshot.py`](./scripts/update-macro-snapshot.py) 与 GitHub Actions 每周一自动同步 **美国 FRED 流动性/利率 + 中国 10Y 国债 / 沪深 300 股债性价比 ERP / 恒生 AH 溢价 / USD-CNY**，完整周期解读见 [宏观数据与周期快照](./docs/宏观数据与周期快照.md)。
 
 <!-- AUTO-MACRO:START -->
 ![中美宏观与股债性价比双温度计](./docs/assets/macro-dashboard.svg)

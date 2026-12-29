@@ -20,8 +20,8 @@
     <text x="32" y="56" fill="#94a3b8" font-size="12">10 期各投 1,000 元共买 1,350 份、平均成本约 7.41 元；但标的若一直不涨，定投照样亏钱</text>
     <!-- Left: DCA Backtest -->
     <rect x="32" y="76" width="510" height="286" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-    <text x="50" y="102" fill="#34d399" font-size="14" font-weight="700">历史情景回测（教学简化）：10 期 × 1,000 元</text>
-    <text x="50" y="122" fill="#94a3b8" font-size="11">价格路径：10 → 8 → 6 → 5 → 5 → 6 → 8 → 10 → 12 → 12 元</text>
+    <text x="50" y="102" fill="#34d399" font-size="14" font-weight="700">虚构价格路径示例（情景回测算例）：10 期 × 1,000 元</text>
+    <text x="50" y="122" fill="#94a3b8" font-size="11">虚构路径：10 → 8 → 6 → 5 → 5 → 6 → 8 → 10 → 12 → 12 元（非真实历史回测）</text>
 
     <!-- Share bars -->
     <text x="50" y="152" fill="#cbd5e1" font-size="11">5 元时买 200 份</text>
