@@ -1,5 +1,12 @@
 ---
 description: "拆解美联储通胀与就业双目标的“三体问题”、泰勒规则参照系及核心指标冲突时的历史出牌顺序。"
+level: 进阶
+minutes: 15
+prerequisites: ["docs/CPI与PPI通胀传导与资产定价.md", "docs/非农就业数据（NFP）深度解析.md"]
+outcomes:
+  - "能说明美联储以 PCE 2% 为目标，并用 CPI、PPI 提前拼出核心 PCE"
+  - "能复述通胀距离、劳动力市场、通胀预期与金融条件的出牌顺序"
+  - "能对比泰勒规则、点阵图与 CME FedWatch 的差距，判断数据是确认还是改写市场定价"
 ---
 
 # 美联储如何根据CPI、PPI与非农决策

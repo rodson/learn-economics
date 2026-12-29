@@ -1,5 +1,12 @@
 ---
 description: "读懂 IH/IF/IC/IM 期货深度贴水信号、ETF 期权隐含波动率 IV 温度计及备兑开仓/保护性认沽/现金担保卖沽三大稳健策略。"
+level: 硬核
+minutes: 20
+prerequisites: ["docs/宽基指数与ETF实操选型指南.md"]
+outcomes:
+  - "能用 IC/IM 深度贴水与 ETF 期权 IV、Skew 读取对冲拥挤度与市场恐慌贪婪水位"
+  - "能用内在价值加时间价值及 Delta、Gamma、Theta、Vega 解释期权盈亏与末日轮归零"
+  - "能区分备兑开仓、保护性认沽与现金担保卖沽三种稳健用法，并坚守不加高杠杆、不裸卖期权铁律"
 ---
 
 # 股指期货基差与ETF期权基础应用

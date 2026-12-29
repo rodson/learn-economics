@@ -1,5 +1,12 @@
 ---
 description: "深度拆解 MACD 快慢线 DIF 速度与柱状图加速度含义、跨价格区间 PPO 修正以及单边趋势背离钝化陷阱。"
+level: 进阶
+minutes: 15
+prerequisites: ["docs/股票投资技术分析总论.md", "docs/移动平均线技术分析详解.md"]
+outcomes:
+  - "能用 DIF = EMA12 − EMA26 说明 MACD 是均线再加工而非独立新信息"
+  - "能区分 DIF 的趋势速度与柱状图的加速度，并解释信号越早越不可靠的排序"
+  - "能识别强趋势背离钝化与下跌中的假底背离，先判断市场状态再使用 MACD"
 ---
 
 # MACD技术分析详解
