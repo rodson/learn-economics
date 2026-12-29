@@ -5,7 +5,7 @@
   --vp-c-bg-elv: #fbfaf7;
   --vp-c-text-1: #23211e;
   --vp-c-text-2: #5f5b54;
-  --vp-c-text-3: #8a857c;
+  --vp-c-text-3: #6f6a61;
   --vp-c-divider: #e6e2da;
   --vp-c-brand-1: #1d5c57;
   --vp-c-brand-2: #164a46;
@@ -25,12 +25,19 @@
   --vp-c-bg-elv: #171715;
   --vp-c-text-1: #ebe8e1;
   --vp-c-text-2: #a8a49b;
-  --vp-c-text-3: #757168;
+  --vp-c-text-3: #9a958b;
   --vp-c-divider: #31302b;
   --vp-c-brand-1: #7ebbb0;
   --vp-c-brand-2: #95cfc5;
   --vp-c-brand-3: #5e9e94;
   --vp-c-brand-soft: rgba(126, 187, 176, 0.12);
+}
+
+/* 键盘焦点统一用强调色，键盘导航时不丢失位置 */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 /* 导航与边栏：低对比度，让正文成为主角 */
@@ -42,6 +49,11 @@
 
 .VPNavBarMenu .VPLink {
   font-size: 13.5px;
+}
+
+.VPNavBarMenu .VPNavBarMenuLink.active {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 
 .VPSidebar {
@@ -59,9 +71,25 @@
   line-height: 1.5;
 }
 
+/* 竖线只标当前所在条目，不给侧栏每一项都挂一根 */
 .VPSidebarItem > .item .indicator {
   width: 2px;
+  background: transparent;
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item > .indicator {
   background: var(--vp-c-brand-1);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item {
+  background: var(--vp-c-brand-soft);
+  border-radius: 4px;
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text,
+.VPSidebar .VPSidebarItem.level-1.is-active > .item > .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 
 .VPOutline .outline-title {
@@ -74,10 +102,44 @@
   font-size: 12.5px;
 }
 
+.VPOutline .outline-marker {
+  background: var(--vp-c-brand-1);
+}
+
+.VPOutline .outline-link.active {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
 .VPFooter {
   border-top: 1px solid var(--vp-c-divider);
   font-size: 12.5px;
   color: var(--vp-c-text-3);
+}
+
+/* 上下篇：带标题的朴素卡片 */
+.VPDocFooter .pager-link {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 14px 18px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.VPDocFooter .pager-link .desc {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--vp-c-text-3);
+}
+
+.VPDocFooter .pager-link .title {
+  font-family: var(--vp-editorial-serif);
+  font-size: 15px;
+  color: var(--vp-c-brand-1);
 }
 
 /* 首页封面 */
@@ -100,10 +162,20 @@
 }
 
 .cover-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
   font-size: 12px;
   letter-spacing: 0.16em;
   color: var(--vp-c-text-3);
+}
+
+.cover-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--vp-c-brand-1);
 }
 
 .cover-title {
@@ -118,6 +190,7 @@
 
 .cover-lead {
   margin: 22px 0 0;
+  max-width: 620px;
   font-size: 17px;
   line-height: 1.8;
   color: var(--vp-c-text-2);
@@ -237,6 +310,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 28px;
   padding-bottom: 96px;
   font-size: 13.5px;
 }
@@ -261,7 +336,7 @@
 }
 
 .vp-doc {
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.85;
 }
 
@@ -287,23 +362,34 @@
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
+/* 小节只留一段短标尺，避免全篇 400 余条通栏横线切碎节奏 */
 .vp-doc h2 {
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   line-height: 1.45;
-  border-top: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-  padding: 0.5em 0 0.35em;
-  margin: 2.6em 0 1em;
+  border: 0;
+  margin: 2.8em 0 0.9em;
+  padding: 0;
+}
+
+.vp-doc h2::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-bottom: 0.75em;
+  background: var(--vp-c-brand-1);
+  opacity: 0.75;
 }
 
 .vp-doc h3 {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   line-height: 1.5;
   margin: 2em 0 0.6em;
+  color: var(--vp-c-text-1);
 }
 
 .vp-doc h2 .header-anchor {
-  top: 0.5em;
+  top: 0.6em;
 }
 
 .vp-doc a {
@@ -317,11 +403,13 @@
   text-decoration-color: var(--vp-c-brand-1);
 }
 
+/* 引用块统一为浅底卡片；「要点」块的眉题由 :has() 精确锁定 */
 .vp-doc blockquote {
-  margin: 1.5em 0;
-  padding: 0 0 0 1.15em;
+  margin: 1.7em 0;
+  padding: 0.9em 1.2em;
   border-left: 2px solid var(--vp-c-brand-1);
-  background: transparent;
+  border-radius: 0 6px 6px 0;
+  background: var(--vp-c-bg-alt);
   color: var(--vp-c-text-2);
 }
 
@@ -331,13 +419,69 @@
   line-height: 1.8;
 }
 
-.vp-doc blockquote > p:first-child > strong:only-child {
+.vp-doc blockquote:has(> ol) > p:first-child > strong:only-child {
   display: block;
-  margin-bottom: 0.35em;
+  margin-bottom: 0.5em;
   font-family: var(--vp-editorial-serif);
   font-size: 0.82rem;
   letter-spacing: 0.14em;
   color: var(--vp-c-brand-1);
+}
+
+.vp-doc blockquote > ol,
+.vp-doc blockquote > ul {
+  margin: 0.6em 0 0.3em;
+  padding-left: 1.4em;
+}
+
+.vp-doc blockquote > ol > li,
+.vp-doc blockquote > ul > li {
+  margin: 0.45em 0;
+}
+
+.vp-doc :not(pre) > code {
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-brand-2);
+  font-size: 0.9em;
+}
+
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-alt);
+}
+
+.vp-doc div[class*="language-"] pre {
+  background: transparent;
+}
+
+.vp-doc .language-mermaid {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.vp-doc .language-mermaid pre {
+  margin: 0;
+  background: transparent;
+}
+
+.vp-doc mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 2px 0;
+}
+
+.vp-doc mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  margin: 1.5em 0;
+  padding: 0.8em 1em;
+  border-radius: 6px;
+  background: var(--vp-c-bg-alt);
 }
 
 .vp-doc table {
@@ -347,6 +491,7 @@
   margin: 1.7em 0;
   font-size: 0.9rem;
   line-height: 1.65;
+  font-variant-numeric: tabular-nums;
 }
 
 .vp-doc tr,
@@ -355,11 +500,16 @@
   border-top: 0;
 }
 
+.vp-doc tr:hover {
+  background: var(--vp-c-bg-soft);
+}
+
 .vp-doc th,
 .vp-doc td {
   border: 0;
   border-bottom: 1px solid var(--vp-c-divider);
   padding: 11px 12px;
+  vertical-align: top;
 }
 
 .vp-doc th:first-child,
@@ -381,6 +531,13 @@
   border-bottom-color: var(--vp-c-text-3);
 }
 
+.vp-doc caption {
+  margin-bottom: 0.6em;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-3);
+  text-align: left;
+}
+
 .vp-doc hr {
   margin: 2.4em 0;
   border-top: 1px solid var(--vp-c-divider);
@@ -393,30 +550,11 @@
   border-radius: 4px;
 }
 
-.vp-doc mjx-container {
-  overflow-x: auto;
-  overflow-y: hidden;
-  max-width: 100%;
-  padding: 2px 0;
-}
-
 .vp-doc details {
   margin: 1em 0;
   padding: 0.5em 1em;
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
-}
-
-.vp-doc .language-mermaid {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  padding: 12px;
-  overflow-x: auto;
-}
-
-.vp-doc .language-mermaid pre {
-  margin: 0;
-  background: transparent;
 }
 
 @media (max-width: 639px) {
@@ -427,6 +565,11 @@
     padding-right: 22px;
   }
 
+  .cover {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
   .index-row {
     grid-template-columns: 32px 1fr;
   }
@@ -435,8 +578,67 @@
     display: none;
   }
 
+  .vp-doc h1 {
+    font-size: 1.8rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.32rem;
+  }
+
   .vp-doc table {
     display: block;
     overflow-x: auto;
+  }
+
+  .VPDocFooter .pager-link {
+    padding: 12px 14px;
+  }
+}
+
+/* 打印：只留下正文与图表 */
+@media print {
+  .VPNav,
+  .VPSidebar,
+  .VPDocAside,
+  .VPLocalNav,
+  .VPDocFooter,
+  .VPFooter,
+  .cover-actions,
+  .home-refs {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .VPDoc .content .content-container {
+    max-width: none !important;
+  }
+
+  .vp-doc a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .vp-doc h2,
+  .vp-doc h3,
+  .vp-doc blockquote,
+  .vp-doc table,
+  .vp-doc img {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }

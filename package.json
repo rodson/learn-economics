@@ -2,7 +2,7 @@
   "name": "learn-economics",
   "version": "1.0.0",
   "private": true,
-  "description": "中文金融投资知识文档：宏观、基本面、技术面与组合管理的可复算框架、算例与一手信源",
+  "description": "金融投资文档：覆盖从股票与基金入门、公司与基本面、宏观周期与大类资产，到 A/H 实战、技术面、组合管理与行为金融。",
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",

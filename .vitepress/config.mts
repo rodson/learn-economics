@@ -1,11 +1,13 @@
 import { defineConfig } from 'vitepress'
 
+const base = '/learn-economics/'
+
 export default defineConfig({
   srcDir: 'docs',
-  base: '/learn-economics/',
+  base,
   lang: 'zh-CN',
   title: 'Learn Economics',
-  description: '覆盖宏观、基本面、技术面与组合管理的中文金融投资知识文档：以可复算的公式与算例、失效边界、真实案例和一手信源为主。',
+  description: '金融投资文档：覆盖从股票与基金入门、公司与基本面、宏观周期与大类资产，到 A/H 实战、技术面、组合管理与行为金融。',
   lastUpdated: true,
   cleanUrls: true,
   sitemap: {
@@ -23,7 +25,7 @@ export default defineConfig({
       'meta',
       {
         property: 'og:description',
-        content: '覆盖宏观、基本面、技术面与组合管理的中文金融投资知识文档：以可复算的公式与算例、失效边界、真实案例和一手信源为主。'
+        content: '金融投资文档：覆盖从股票与基金入门、公司与基本面、宏观周期与大类资产，到 A/H 实战、技术面、组合管理与行为金融。'
       }
     ]
   ],
@@ -177,7 +179,7 @@ export default defineConfig({
           { text: '新手FAQ', link: '/新手FAQ' },
           { text: '个人投资宪章（IPS）模板', link: '/templates/个人投资宪章IPS模板' },
           { text: '股票核心假设监控卡片', link: '/templates/股票核心假设监控卡片' },
-          { text: '交易日志与年度收益归因表（CSV）', link: '/templates/交易日志与年度收益归因表.csv' }
+          { text: '交易日志与年度收益归因表（CSV）', link: `${base}templates/交易日志与年度收益归因表.csv` }
         ]
       }
     ]
