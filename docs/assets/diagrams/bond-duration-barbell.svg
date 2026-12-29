@@ -35,7 +35,7 @@
     <rect x="208" y="286" width="28" height="24" rx="3" fill="#334155"/>
     <rect x="248" y="294" width="28" height="16" rx="3" fill="#334155"/>
     <text x="175" y="328" text-anchor="middle" fill="#7dd3fc" font-size="11">1Y   3Y     5Y     10Y  30Y</text>
-    <text x="48" y="356" fill="#e2e8f0" font-size="11.5">• 适合：明确 5 年后有一笔刚性支出</text>
+    <text x="48" y="356" fill="#e2e8f0" font-size="11.5">• 适合：负债端有明确 5 年到期日</text>
     <text x="48" y="376" fill="#cbd5e1" font-size="11.5">• 优点：到期日精准免疫价格波动</text>
     <text x="48" y="394" fill="#94a3b8" font-size="11">• 缺点：对单一期限利率拐点敏感</text>
 

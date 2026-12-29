@@ -2,7 +2,7 @@
   "name": "learn-economics",
   "version": "1.0.0",
   "private": true,
-  "description": "从家庭财务到投资体系的中文经济学与投资学习文档",
+  "description": "中文金融投资知识文档：宏观、基本面、技术面与组合管理的可复算框架、算例与一手信源",
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",

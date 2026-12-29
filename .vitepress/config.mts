@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/learn-economics/',
   lang: 'zh-CN',
   title: 'Learn Economics',
-  description: '从家庭财务到投资体系的中文学习文档：以数学算例、真实案例与一手信源为主。',
+  description: '覆盖宏观、基本面、技术面与组合管理的中文金融投资知识文档：以可复算的公式与算例、失效边界、真实案例和一手信源为主。',
   lastUpdated: true,
   cleanUrls: true,
   sitemap: {
@@ -23,7 +23,7 @@ export default defineConfig({
       'meta',
       {
         property: 'og:description',
-        content: '从家庭财务到投资体系的中文学习文档：以数学算例、真实案例与一手信源为主。'
+        content: '覆盖宏观、基本面、技术面与组合管理的中文金融投资知识文档：以可复算的公式与算例、失效边界、真实案例和一手信源为主。'
       }
     ]
   ],
@@ -79,19 +79,7 @@ export default defineConfig({
     },
     sidebar: [
       {
-        text: '一、理财地基',
-        collapsed: true,
-        items: [
-          { text: '家庭资产负债表与现金流量表', link: '/curriculum/家庭资产负债表与现金流量表' },
-          { text: '应急金、保险与负债红线', link: '/curriculum/应急金、保险与负债红线' },
-          { text: '复利、通胀与真实购买力', link: '/curriculum/复利、通胀与真实购买力' },
-          { text: '风险、波动与回撤', link: '/curriculum/风险、波动与回撤' },
-          { text: '账户、交易规则与防骗', link: '/curriculum/账户、交易规则与防骗' },
-          { text: '目标导向的三层资金架构', link: '/curriculum/目标导向的三层资金架构' }
-        ]
-      },
-      {
-        text: '二、投资入门',
+        text: '一、投资入门',
         collapsed: true,
         items: [
           { text: '股票与股权的本质', link: '/curriculum/股票与股权的本质' },
@@ -104,12 +92,13 @@ export default defineConfig({
         ]
       },
       {
-        text: '三、公司与基本面',
+        text: '二、公司与基本面',
         collapsed: true,
         items: [
           { text: '股票涨跌的底层原理', link: '/股票涨跌的底层原理' },
           { text: '基本面选股与商业分析框架', link: '/基本面选股与商业分析框架' },
           { text: '年报快速阅读与财务排雷指南', link: '/年报快速阅读与财务排雷指南' },
+          { text: '财务报表勾稽与营运资本', link: '/财务报表勾稽与营运资本' },
           { text: '股票估值方法与安全边际', link: '/股票估值方法与安全边际' },
           { text: '中观行业研究与产能周期投资框架', link: '/中观行业研究与产能周期投资框架' },
           { text: '企业护城河评估与动态跟踪', link: '/企业护城河评估与动态跟踪' },
@@ -119,11 +108,12 @@ export default defineConfig({
         ]
       },
       {
-        text: '四、宏观、周期与大类资产',
+        text: '三、宏观、周期与大类资产',
         collapsed: true,
         items: [
           { text: '美联储利率政策与美债收益率', link: '/美联储利率政策与美债收益率' },
           { text: '中国宏观经济、信用周期与流动性框架', link: '/中国宏观经济、信用周期与流动性框架' },
+          { text: '宏观周期与指标口径', link: '/宏观周期与指标口径' },
           { text: '康波周期理论', link: '/康波周期理论' },
           { text: 'CPI与PPI通胀传导与资产定价', link: '/CPI与PPI通胀传导与资产定价' },
           { text: '非农就业数据（NFP）深度解析', link: '/非农就业数据（NFP）深度解析' },
@@ -140,7 +130,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '五、A/H 市场实战',
+        text: '四、A/H 市场实战',
         collapsed: true,
         items: [
           { text: 'A股市场生态、资金结构与风格轮动框架', link: '/A股市场生态、资金结构与风格轮动框架' },
@@ -155,13 +145,17 @@ export default defineConfig({
         ]
       },
       {
-        text: '六、组合、交易纪律与行为金融',
+        text: '五、组合、交易纪律与行为金融',
         collapsed: true,
         items: [
           { text: '卖出艺术、持仓跟踪与动态换股框架', link: '/卖出艺术、持仓跟踪与动态换股框架' },
           { text: '资金负债端管理、两融杠杆真相与低风险现金增强', link: '/资金负债端管理、两融杠杆真相与低风险现金增强' },
           { text: '投资组合构建与行为金融学', link: '/投资组合构建与行为金融学' },
+          { text: '组合数学与收益归因', link: '/组合数学与收益归因' },
           { text: '股票投资技术分析总论', link: '/股票投资技术分析总论' },
+          { text: '回测方法与市场状态判别', link: '/回测方法与市场状态判别' },
+          { text: '图表形态与趋势结构', link: '/图表形态与趋势结构' },
+          { text: '筹码分布与多周期执行', link: '/筹码分布与多周期执行' },
           { text: '移动平均线技术分析详解', link: '/移动平均线技术分析详解' },
           { text: 'MACD技术分析详解', link: '/MACD技术分析详解' },
           { text: 'RSI技术分析详解', link: '/RSI技术分析详解' },
@@ -172,10 +166,13 @@ export default defineConfig({
         ]
       },
       {
-        text: '索引与模板',
+        text: '总纲、索引与模板',
         collapsed: true,
         items: [
+          { text: '资产定价总纲', link: '/资产定价总纲' },
+          { text: '完整投资决策全链条算例', link: '/完整投资决策全链条算例' },
           { text: '阅读顺序', link: '/学习路线' },
+          { text: '口径与阈值对照表', link: '/口径与阈值对照表' },
           { text: '术语表', link: '/术语表' },
           { text: '新手FAQ', link: '/新手FAQ' },
           { text: '个人投资宪章（IPS）模板', link: '/templates/个人投资宪章IPS模板' },

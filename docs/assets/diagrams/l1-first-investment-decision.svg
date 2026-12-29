@@ -23,7 +23,7 @@
     <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">六步决策流水线（顺序不可倒置）</text>
 
     <rect x="50" y="116" width="509" height="34" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
-    <text x="62" y="138" fill="#6ee7b7" font-size="11.5" font-weight="700">1 · 资金归属：只用第三层长期闲钱；第一、二层钱直接停止</text>
+    <text x="62" y="138" fill="#6ee7b7" font-size="11.5" font-weight="700">1 · 账户与风险预算：先定单笔风险上限；超出上限直接停止</text>
     <rect x="50" y="156" width="509" height="34" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
     <text x="62" y="178" fill="#7dd3fc" font-size="11.5" font-weight="700">2 · 标的定性：宽基 / 债券 / 个股所有权，讲不清靠什么赚钱就暂缓</text>
     <rect x="50" y="196" width="509" height="34" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
@@ -46,9 +46,9 @@
     <text x="611" y="226" fill="#94a3b8" font-size="11">仓位能扛住亏损 ≠ 逻辑值得下注</text>
 
     <rect x="593" y="254" width="335" height="108" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
-    <text x="611" y="278" fill="#34d399" font-size="13" font-weight="700">仓位与压力测试（50 万金融资产）</text>
-    <text x="611" y="300" fill="#cbd5e1" font-size="11.5">第三层 20 万中取 2 万 = 总金融资产 4%</text>
-    <text x="611" y="322" fill="#cbd5e1" font-size="11.5">跌 30% → 亏 6,000 元 = 总金融资产 1.2%</text>
+    <text x="611" y="278" fill="#34d399" font-size="13" font-weight="700">仓位与压力测试（50 万投资账户）</text>
+    <text x="611" y="300" fill="#cbd5e1" font-size="11.5">权益腿 20 万中取 2 万 = 投资账户 50 万的 4%</text>
+    <text x="611" y="322" fill="#cbd5e1" font-size="11.5">跌 30% → 亏 6,000 元 = 投资账户 1.2%</text>
     <text x="611" y="344" fill="#6ee7b7" font-size="11" font-weight="600">≥3% 仓位按模板铁律必填核心假设监控卡片</text>
 
     <!-- Bottom -->

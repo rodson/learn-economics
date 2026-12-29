@@ -47,7 +47,7 @@
 
     <rect x="506" y="218" width="404" height="88" rx="10" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
     <text x="520" y="242" fill="#fca5a5" font-size="12.5" font-weight="700">短期：频繁互搏还要持续扣掉交易摩擦</text>
-    <text x="520" y="264" fill="#e2e8f0" font-size="11.5">1 万元买卖来回约 15 元（≈ 0.15%，见《账户、交易规则与防骗》）</text>
+    <text x="520" y="264" fill="#e2e8f0" font-size="11.5">1 万元买卖来回约 15 元（≈ 0.15%，口径见《口径与阈值对照表》）</text>
     <text x="520" y="288" fill="#fbbf24" font-size="11.5" font-weight="600">每月 4 次 → 一年约 7.2% 摩擦成本直接吃掉复利</text>
 
     <text x="506" y="330" fill="#cbd5e1" font-size="11.5">港股通红利税：H 股 20% / 部分红筹 28%</text>
@@ -55,7 +55,7 @@
 
     <!-- Bottom takeaway -->
     <rect x="32" y="378" width="896" height="44" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="1.3"/>
-    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">短期价格是情绪与资金的报价，长期回报是所有权创造的现金流；股权只进第三层长期闲钱</text>
-    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">教育内容，不构成投资建议；以上为教学示例数字，请代入自己的真实账单与规则</text>
+    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">短期价格是情绪与资金的报价，长期回报是所有权创造的现金流；股权仓位须落在风险预算内</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">教育内容，不构成投资建议；以上为教学示例数字，请按实际费率与交易规则复核</text>
   </g>
 </svg>
