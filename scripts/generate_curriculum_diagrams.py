@@ -59,8 +59,9 @@ def build_l0() -> dict[str, str]:
 
     <text x="508" y="222" fill="#f8fafc" font-size="12" font-weight="700">总支出 21,500 元（刚性 18,500 + 弹性 3,000）</text>
     <rect x="508" y="230" width="380" height="18" rx="4" fill="#1e293b"/>
-    <rect x="508" y="230" width="327" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
-    <rect x="835" y="230" width="53" height="18" rx="4" fill="#fbbf24" fill-opacity="0.55"/>
+    <rect x="508" y="230" width="281" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+    <rect x="789" y="230" width="46" height="18" rx="4" fill="#fbbf24" fill-opacity="0.55"/>
+    <text x="861" y="243" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">结余</text>
 
     <text x="508" y="272" fill="#6ee7b7" font-size="12" font-weight="700">月结余 3,500 元 → 月结余率 = 3,500 ÷ 25,000 = 14%</text>
     <rect x="506" y="286" width="404" height="58" rx="8" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
@@ -81,7 +82,7 @@ def build_l0() -> dict[str, str]:
         """    <!-- Formula Banner -->
     <rect x="32" y="76" width="896" height="62" rx="12" fill="#0d221c" stroke="#10b981" stroke-width="1.5"/>
     <text x="480" y="102" text-anchor="middle" fill="#34d399" font-size="14.5" font-weight="700">应急金覆盖月数 = 随时可取用的现金 ÷ 家庭月刚性支出</text>
-    <text x="480" y="126" text-anchor="middle" fill="#cbd5e1" font-size="11.5">示例：45,000 ÷ 18,500 ≈ 2.43 个月 → 距 6 个月目标 111,000 还差 66,000（按结余 3,500/月需约 19 个月补齐）</text>
+    <text x="480" y="126" text-anchor="middle" fill="#cbd5e1" font-size="11.5">基准账单示例：45,000 ÷ 18,500 ≈ 2.43 个月 → 距 6 个月目标 111,000 还差 66,000（按结余 3,500/月需约 19 个月补齐）</text>
 
     <!-- Three Defense Cards -->
     <rect x="32" y="156" width="286" height="204" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
@@ -106,12 +107,13 @@ def build_l0() -> dict[str, str]:
     <rect x="642" y="156" width="286" height="204" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
     <text x="785" y="182" text-anchor="middle" fill="#f87171" font-size="14" font-weight="700">防线 3 · 负债红线</text>
     <text x="658" y="210" fill="#f8fafc" font-size="12" font-weight="600">月供 ÷ 月到手收入 ≤ 35%–40%</text>
-    <text x="658" y="232" fill="#cbd5e1" font-size="11.5">示例：11,700 ÷ 25,000 = 46.8%（越线）</text>
+    <text x="658" y="232" fill="#cbd5e1" font-size="11.5">压力假设：11,700 ÷ 25,000 = 46.8%（越线）</text>
     <line x1="658" y1="246" x2="912" y2="246" stroke="#334155"/>
     <text x="658" y="268" fill="#fca5a5" font-size="11.5" font-weight="700">优先清：信用卡分期 / 消费贷 / 网贷</text>
-    <text x="658" y="290" fill="#cbd5e1" font-size="11">月费率 0.6% × 12 ≈ 年化 13%–14%</text>
-    <text x="658" y="314" fill="#34d399" font-size="11.5" font-weight="600">红线：绝不借高息钱去投资</text>
-    <text x="658" y="336" fill="#94a3b8" font-size="11">应急金不是「备用杠杆额度」</text>
+    <text x="658" y="288" fill="#cbd5e1" font-size="11">月费率 0.6%（名义 7.2%）→</text>
+    <text x="658" y="304" fill="#cbd5e1" font-size="11">按 IRR 实际年化约 13%–14%</text>
+    <text x="658" y="324" fill="#34d399" font-size="11.5" font-weight="600">红线：绝不借高息钱去投资</text>
+    <text x="658" y="344" fill="#94a3b8" font-size="11">应急金不是「备用杠杆额度」</text>
 
     <!-- Bottom lever warning -->
     <rect x="32" y="378" width="896" height="44" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="1.3"/>

@@ -51,8 +51,9 @@
 
     <text x="508" y="222" fill="#f8fafc" font-size="12" font-weight="700">总支出 21,500 元（刚性 18,500 + 弹性 3,000）</text>
     <rect x="508" y="230" width="380" height="18" rx="4" fill="#1e293b"/>
-    <rect x="508" y="230" width="327" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
-    <rect x="835" y="230" width="53" height="18" rx="4" fill="#fbbf24" fill-opacity="0.55"/>
+    <rect x="508" y="230" width="281" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+    <rect x="789" y="230" width="46" height="18" rx="4" fill="#fbbf24" fill-opacity="0.55"/>
+    <text x="861" y="243" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">结余</text>
 
     <text x="508" y="272" fill="#6ee7b7" font-size="12" font-weight="700">月结余 3,500 元 → 月结余率 = 3,500 ÷ 25,000 = 14%</text>
     <rect x="506" y="286" width="404" height="58" rx="8" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
