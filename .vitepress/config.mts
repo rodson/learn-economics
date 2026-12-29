@@ -1,35 +1,11 @@
 import { defineConfig } from 'vitepress'
-import type { DefaultTheme } from 'vitepress'
-import { curriculum, docPathToKey } from './curriculum'
-
-type CurriculumSidebarItem = DefaultTheme.SidebarItem & { required?: boolean }
-
-const titleFromPath = (path: string): string =>
-  docPathToKey(path).replace(/^.*\//, '')
-
-const curriculumSidebar: CurriculumSidebarItem[] = curriculum.stages.map((stage) => {
-  const entries: Array<{ path: string; required: boolean }> = [
-    ...stage.mainline.map((path) => ({ path, required: true })),
-    ...stage.deepDives.map((path) => ({ path, required: false })),
-    ...stage.cases.map((path) => ({ path, required: false }))
-  ]
-  return {
-    text: `${stage.id} · ${stage.title}`,
-    collapsed: false,
-    items: entries.map(({ path, required }) => ({
-      text: required ? `✅ ${titleFromPath(path)}` : titleFromPath(path),
-      link: docPathToKey(path),
-      required
-    }))
-  }
-})
 
 export default defineConfig({
   srcDir: 'docs',
   base: '/learn-economics/',
   lang: 'zh-CN',
   title: 'Learn Economics',
-  description: '写给理性投资者与程序员的宏观经济学与 A 股/港股投资全栈开源手册',
+  description: '从家庭财务到投资体系的中文学习文档：方法论、数学算例、真实案例与宏观周期。',
   lastUpdated: true,
   cleanUrls: true,
   sitemap: {
@@ -40,65 +16,24 @@ export default defineConfig({
   },
   ignoreDeadLinks: false,
   head: [
-    ['meta', { name: 'theme-color', content: '#10b981' }],
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:url', content: 'https://rodson.github.io/learn-economics/' }],
-    ['meta', { property: 'og:title', content: 'Learn Economics · 宏观经济与 A 股/港股投资全栈开源操作系统' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          '25 课主线 + 26 篇专题深挖 + 6 篇案例解剖（每课含自测与作业）+ 双温度计自动看板 + 六合一交互计算器（支持导出 PNG 体检卡）+ 程序员 Python 投研脚本'
-      }
-    ],
-    ['meta', { property: 'og:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'Learn Economics · 宏观经济与 A 股/港股投资全栈开源手册' }],
-    [
-      'meta',
-      {
-        name: 'twitter:description',
-        content: '不喊单、无付费群：用第一性原理、数学算例、真实公司复盘与开源工具，建立经得起牛熊检验的个人投资体系。'
-      }
-    ],
-    ['meta', { name: 'twitter:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }]
+    ['meta', { name: 'theme-color', content: '#059669' }]
   ],
   themeConfig: {
     siteTitle: 'Learn Economics',
     nav: [
       { text: '首页', link: '/' },
-      { text: '学习路线', link: '/学习路线' },
+      { text: '阅读顺序', link: '/学习路线' },
       { text: '术语表', link: '/术语表' },
-      { text: '入门起点', link: '/curriculum/家庭资产负债表与现金流量表' },
-      {
-        text: '实战解剖室',
-        items: [
-          { text: '1. 康美与康得新财务排雷复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
-          { text: '2. 2021 核心资产与光伏反向估值', link: '/cases/2021核心资产泡沫与反向估值复盘' },
-          { text: '3. 高股息红利与港股通税后算账', link: '/cases/高股息红利与港股通税后算账实战' },
-          { text: '4. 银行股 PB-ROE 与不良率排雷', link: '/cases/银行股PB-ROE深度解剖与不良率排雷' },
-          { text: '5. 低价可转债违约排雷复盘', link: '/cases/低价可转债违约排雷复盘' },
-          { text: '6. 硬科技与亏损期创新药估值', link: '/cases/硬科技与亏损期创新药估值实战' }
-        ]
-      },
-      { text: '交互计算器', link: '/tools/投资计算器' },
-      {
-        text: '实战模板',
-        items: [
-          { text: '个人投资宪章（IPS）模板', link: '/templates/个人投资宪章IPS模板' },
-          { text: '股票核心假设监控卡片', link: '/templates/股票核心假设监控卡片' }
-        ]
-      },
-      { text: '双温度计', link: '/宏观数据与周期快照' }
+      { text: '常见问题', link: '/新手FAQ' },
+      { text: '案例复盘', link: '/cases/康美药业与康得新财务排雷复盘' }
     ],
     search: {
       provider: 'local',
       options: {
         translations: {
           button: {
-            buttonText: '搜索笔记与指标',
-            buttonAriaLabel: '搜索笔记与指标'
+            buttonText: '搜索文档',
+            buttonAriaLabel: '搜索文档'
           },
           modal: {
             noResultsText: '未找到相关内容',
@@ -130,22 +65,114 @@ export default defineConfig({
       pattern: 'https://github.com/rodson/learn-economics/edit/main/docs/:path',
       text: '在 GitHub 上纠错或改进本页'
     },
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/rodson/learn-economics' }
-    ],
     footer: {
-      message: '基于 CC BY-NC-SA 4.0 协议开源共享 · 所有内容仅为学习笔记，不构成任何投资建议',
+      message: '基于 CC BY-NC-SA 4.0 共享 · 所有内容仅为学习笔记，不构成任何投资建议',
       copyright: 'Copyright © Learn Economics Contributors'
     },
     sidebar: [
-      ...curriculumSidebar,
       {
-        text: '新工具书',
-        collapsed: false,
+        text: '一、理财地基',
+        collapsed: true,
         items: [
+          { text: '家庭资产负债表与现金流量表', link: '/curriculum/家庭资产负债表与现金流量表' },
+          { text: '应急金、保险与负债红线', link: '/curriculum/应急金、保险与负债红线' },
+          { text: '复利、通胀与真实购买力', link: '/curriculum/复利、通胀与真实购买力' },
+          { text: '风险、波动与回撤', link: '/curriculum/风险、波动与回撤' },
+          { text: '账户、交易规则与防骗', link: '/curriculum/账户、交易规则与防骗' },
+          { text: '目标导向的三层资金架构', link: '/curriculum/目标导向的三层资金架构' }
+        ]
+      },
+      {
+        text: '二、投资入门',
+        collapsed: true,
+        items: [
+          { text: '股票与股权的本质', link: '/curriculum/股票与股权的本质' },
+          { text: '基金与指数入门', link: '/curriculum/基金与指数入门' },
+          { text: '债券与固收入门', link: '/curriculum/债券与固收入门' },
+          { text: '定投与再平衡', link: '/curriculum/定投与再平衡' },
+          { text: '年报速读入门', link: '/curriculum/年报速读入门' },
+          { text: '估值入门与低PE陷阱', link: '/curriculum/估值入门与低PE陷阱' },
+          { text: '第一份完整投资决策', link: '/curriculum/第一份完整投资决策' }
+        ]
+      },
+      {
+        text: '三、公司与基本面',
+        collapsed: true,
+        items: [
+          { text: '股票涨跌的底层原理', link: '/股票涨跌的底层原理' },
+          { text: '基本面选股与商业分析框架', link: '/基本面选股与商业分析框架' },
+          { text: '年报快速阅读与财务排雷指南', link: '/年报快速阅读与财务排雷指南' },
+          { text: '股票估值方法与安全边际', link: '/股票估值方法与安全边际' },
+          { text: '中观行业研究与产能周期投资框架', link: '/中观行业研究与产能周期投资框架' },
+          { text: '企业护城河评估与动态跟踪', link: '/企业护城河评估与动态跟踪' },
+          { text: '康美药业与康得新财务排雷复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
+          { text: '2021核心资产泡沫与反向估值复盘', link: '/cases/2021核心资产泡沫与反向估值复盘' },
+          { text: '硬科技与亏损期创新药估值实战', link: '/cases/硬科技与亏损期创新药估值实战' }
+        ]
+      },
+      {
+        text: '四、宏观、周期与大类资产',
+        collapsed: true,
+        items: [
+          { text: '美联储利率政策与美债收益率', link: '/美联储利率政策与美债收益率' },
+          { text: '中国宏观经济、信用周期与流动性框架', link: '/中国宏观经济、信用周期与流动性框架' },
+          { text: '康波周期理论', link: '/康波周期理论' },
+          { text: 'CPI与PPI通胀传导与资产定价', link: '/CPI与PPI通胀传导与资产定价' },
+          { text: '非农就业数据（NFP）深度解析', link: '/非农就业数据（NFP）深度解析' },
+          { text: '财政政策、主权债务与财政主导机制', link: '/财政政策、主权债务与财政主导机制' },
+          { text: '美联储如何根据CPI、PPI与非农决策', link: '/美联储如何根据CPI、PPI与非农决策' },
+          { text: '美联储资产负债表与流动性机制', link: '/美联储资产负债表与流动性机制' },
+          { text: '信用周期、信用利差与金融危机传导机制', link: '/信用周期、信用利差与金融危机传导机制' },
+          { text: '汇率定价、美元潮汐与全球套息交易', link: '/汇率定价、美元潮汐与全球套息交易' },
+          { text: '债券投资与固收配置实操指南', link: '/债券投资与固收配置实操指南' },
+          { text: '宽基指数与ETF实操选型指南', link: '/宽基指数与ETF实操选型指南' },
+          { text: '大宗商品价格驱动与投资框架', link: '/大宗商品价格驱动与投资框架' },
+          { text: '黄金价格驱动因素与配置框架', link: '/黄金价格驱动因素与配置框架' },
+          { text: '宏观数据与周期快照', link: '/宏观数据与周期快照' }
+        ]
+      },
+      {
+        text: '五、A/H 市场实战',
+        collapsed: true,
+        items: [
+          { text: 'A股市场生态、资金结构与风格轮动框架', link: '/A股市场生态、资金结构与风格轮动框架' },
+          { text: 'A股周期股、红利股与科技成长股的差异化实战打法', link: '/A股周期股、红利股与科技成长股的差异化实战打法' },
+          { text: '港股通与离岸中资股实战避坑指南', link: '/港股通与离岸中资股实战避坑指南' },
+          { text: 'A股二十年牛熊周期复盘与泡沫解剖', link: '/A股二十年牛熊周期复盘与泡沫解剖' },
+          { text: '可转债投资与事件驱动套利实操指南', link: '/可转债投资与事件驱动套利实操指南' },
+          { text: '股指期货基差与ETF期权基础应用', link: '/股指期货基差与ETF期权基础应用' },
+          { text: '高股息红利与港股通税后算账实战', link: '/cases/高股息红利与港股通税后算账实战' },
+          { text: '银行股PB-ROE深度解剖与不良率排雷', link: '/cases/银行股PB-ROE深度解剖与不良率排雷' },
+          { text: '低价可转债违约排雷复盘', link: '/cases/低价可转债违约排雷复盘' }
+        ]
+      },
+      {
+        text: '六、组合、交易纪律与行为金融',
+        collapsed: true,
+        items: [
+          { text: '卖出艺术、持仓跟踪与动态换股框架', link: '/卖出艺术、持仓跟踪与动态换股框架' },
+          { text: '资金负债端管理、两融杠杆真相与低风险现金增强', link: '/资金负债端管理、两融杠杆真相与低风险现金增强' },
+          { text: '投资组合构建与行为金融学', link: '/投资组合构建与行为金融学' },
+          { text: '股票投资技术分析总论', link: '/股票投资技术分析总论' },
+          { text: '移动平均线技术分析详解', link: '/移动平均线技术分析详解' },
+          { text: 'MACD技术分析详解', link: '/MACD技术分析详解' },
+          { text: 'RSI技术分析详解', link: '/RSI技术分析详解' },
+          { text: '布林带技术分析详解', link: '/布林带技术分析详解' },
+          { text: '成交量技术分析详解', link: '/成交量技术分析详解' },
+          { text: '投资研究工作流、去噪信息源与收益归因指南', link: '/投资研究工作流、去噪信息源与收益归因指南' },
+          { text: '宏观事件下的交易纪律与资产配置', link: '/宏观事件下的交易纪律与资产配置' }
+        ]
+      },
+      {
+        text: '索引与模板',
+        collapsed: true,
+        items: [
+          { text: '阅读顺序', link: '/学习路线' },
           { text: '术语表', link: '/术语表' },
           { text: '新手FAQ', link: '/新手FAQ' },
-          { text: '学习路线', link: '/学习路线' }
+          { text: '个人投资宪章（IPS）模板', link: '/templates/个人投资宪章IPS模板' },
+          { text: '股票核心假设监控卡片', link: '/templates/股票核心假设监控卡片' },
+          { text: '交易日志与年度收益归因表（CSV）', link: '/templates/交易日志与年度收益归因表.csv' }
         ]
       }
     ]

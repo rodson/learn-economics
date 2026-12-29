@@ -23,7 +23,7 @@
     <text x="50" y="102" fill="#38bdf8" font-size="14" font-weight="700">六步决策流水线（顺序不可倒置）</text>
 
     <rect x="50" y="116" width="509" height="34" rx="6" fill="#0d221c" stroke="#10b981" stroke-opacity="0.6"/>
-    <text x="62" y="138" fill="#6ee7b7" font-size="11.5" font-weight="700">1 · 资金归属：只用 L0 第三层长期闲钱；第一、二层钱直接停止</text>
+    <text x="62" y="138" fill="#6ee7b7" font-size="11.5" font-weight="700">1 · 资金归属：只用第三层长期闲钱；第一、二层钱直接停止</text>
     <rect x="50" y="156" width="509" height="34" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
     <text x="62" y="178" fill="#7dd3fc" font-size="11.5" font-weight="700">2 · 标的定性：宽基 / 债券 / 个股所有权，讲不清靠什么赚钱就暂缓</text>
     <rect x="50" y="196" width="509" height="34" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
@@ -31,14 +31,14 @@
     <rect x="50" y="236" width="509" height="34" rx="6" fill="#172033" stroke="#38bdf8" stroke-opacity="0.6"/>
     <text x="62" y="258" fill="#7dd3fc" font-size="11.5" font-weight="700">4 · 估值三尺子：PE / PB / 股息率，先问分母是否可持续</text>
     <rect x="50" y="276" width="509" height="34" rx="6" fill="#1e1b10" stroke="#fbbf24" stroke-opacity="0.6"/>
-    <text x="62" y="298" fill="#fbbf24" font-size="11.5" font-weight="700">5 · 工具核验：六合一计算器（redflag / dcf / position / hk …）</text>
+    <text x="62" y="298" fill="#fbbf24" font-size="11.5" font-weight="700">5 · 交叉核验：排雷、反向估值、仓位与港股通税后账</text>
     <rect x="50" y="316" width="509" height="34" rx="6" fill="#2b1215" stroke="#ef4444" stroke-opacity="0.6"/>
     <text x="62" y="338" fill="#fca5a5" font-size="11.5" font-weight="700">6 · 仓位与退出：核心假设卡片 + 证伪红线 + 退出计划</text>
 
     <!-- Right: Case + Stress -->
     <rect x="593" y="76" width="335" height="164" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
     <text x="611" y="102" fill="#fbbf24" font-size="13.5" font-weight="800">示例结论：暂缓 / 不买</text>
-    <text x="611" y="126" fill="#e2e8f0" font-size="11.5">承接 L1 第 5 课「示例制造」2025 年：</text>
+    <text x="611" y="126" fill="#e2e8f0" font-size="11.5">示例制造 2025 年：</text>
     <text x="611" y="148" fill="#cbd5e1" font-size="11.5">净现比 4 ÷ 9 ≈ 0.44（2024 年 1.13）</text>
     <text x="611" y="170" fill="#cbd5e1" font-size="11.5">负债率 62% · ROE 10% · PE 4.0x</text>
     <line x1="611" y1="182" x2="910" y2="182" stroke="#334155"/>
@@ -53,7 +53,7 @@
 
     <!-- Bottom -->
     <rect x="32" y="378" width="896" height="44" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="1.3"/>
-    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">决策必须落成一张可复核的纸：三层归属 + 五个数 + 三尺子 + 计算器 + 3 条证伪红线 + 退出计划</text>
-    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">配套《股票核心假设监控卡片》模板；下一课进入 L2 股票涨跌的底层原理</text>
+    <text x="480" y="398" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">决策必须落成一张可复核的纸：三层归属 + 五个数 + 三尺子 + 交叉核验 + 3 条证伪红线 + 退出计划</text>
+    <text x="480" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">配套《股票核心假设监控卡片》模板；延伸阅读见《股票涨跌的底层原理》</text>
   </g>
 </svg>

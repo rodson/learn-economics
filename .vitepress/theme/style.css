@@ -1,29 +1,79 @@
 :root {
-  --vp-c-brand-1: #059669;
-  --vp-c-brand-2: #047857;
-  --vp-c-brand-3: #10b981;
-  --vp-c-brand-soft: rgba(16, 185, 129, 0.14);
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #059669 20%, #2563eb 100%);
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #115e59;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(20, 184, 166, 0.12);
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 
 .dark {
-  --vp-c-brand-1: #34d399;
-  --vp-c-brand-2: #10b981;
-  --vp-c-brand-3: #059669;
-  --vp-c-brand-soft: rgba(52, 211, 153, 0.16);
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #0f766e;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.14);
+}
+
+/* 阅读区：舒适行宽与行高，长文不累眼 */
+.vp-doc {
+  line-height: 1.78;
+  font-size: 15.5px;
+}
+
+.vp-doc p,
+.vp-doc li {
+  letter-spacing: 0.01em;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  line-height: 1.4;
+  scroll-margin-top: 24px;
+}
+
+.vp-doc h2 {
+  margin-top: 2.4em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc blockquote {
+  margin: 1.25em 0;
+  padding: 0.7em 1.1em;
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  border-radius: 0 8px 8px 0;
 }
 
 .vp-doc table {
   display: table;
   width: 100%;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 10px 12px;
+}
+
+.vp-doc img {
+  border-radius: 8px;
 }
 
 .vp-doc mjx-container {
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
+  padding: 2px 0;
+}
+
+.vp-doc details {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
 }
 
 .vp-doc .language-mermaid {
@@ -32,18 +82,14 @@
   padding: 12px;
   overflow-x: auto;
 }
+
 .vp-doc .language-mermaid pre {
   margin: 0;
   background: transparent;
 }
 
 @media (min-width: 960px) {
-  .VPHero .image-container {
-    transform: translate(-12px, -16px);
-  }
-  .VPHero .image-src {
-    max-width: 500px;
-    max-height: 360px;
-    width: 100%;
+  .VPDoc .content .content-container {
+    max-width: 880px;
   }
 }

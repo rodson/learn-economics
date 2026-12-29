@@ -2,7 +2,7 @@
   "name": "learn-economics",
   "version": "1.0.0",
   "private": true,
-  "description": "写给理性投资者与程序员的宏观经济学与 A 股/港股投资全栈开源手册",
+  "description": "从家庭财务到投资体系的中文经济学与投资学习文档",
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",

@@ -67,7 +67,7 @@
     <text x="742" y="208" fill="#6ee7b7" font-size="11.5" font-weight="700">       (买入价 − 止损价)</text>
     <text x="742" y="236" fill="#cbd5e1" font-size="11">单笔风险锁死在总资金</text>
     <text x="742" y="254" fill="#34d399" font-size="11.5" font-weight="700">1%–2% 以内，永不死扛</text>
-    <text x="742" y="282" fill="#94a3b8" font-size="10.5">工具：计算器 Tab 4</text>
+    <text x="742" y="282" fill="#94a3b8" font-size="10.5">方法：以损定仓</text>
 
     <!-- Bottom Anti-Pattern Warning -->
     <rect x="32" y="318" width="896" height="90" rx="12" fill="#1e1b10" stroke="#f59e0b"/>

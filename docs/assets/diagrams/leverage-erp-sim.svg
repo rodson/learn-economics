@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Leverage and ERP Simulation">
   <rect width="1120" height="460" rx="16" fill="#0b1120"/>
   <text x="28" y="40" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif" font-size="19" font-weight="700">Learn Economics · 可复现数学实验：ERP 动态仓位 vs 杠杆强平真相</text>
-  <text x="28" y="64" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif" font-size="12.5">由 scripts/quant/backtest_leverage_and_erp.py 生成 · 左图：十年典型牛熊周期净值对比 · 右图：2,000 次蒙特卡洛（σ=28%，利率 6.5%，130% 强平线）</text>
+  <text x="28" y="64" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif" font-size="12.5">左图：十年典型牛熊周期净值对比 · 右图：2,000 次蒙特卡洛（σ=28%，利率 6.5%，130% 强平线）</text>
   <rect x="24" y="80" width="572" height="352" rx="12" fill="#111827" stroke="#1f2937"/>
   <rect x="612" y="80" width="484" height="352" rx="12" fill="#111827" stroke="#1f2937"/>
   <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif">
