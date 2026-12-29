@@ -291,6 +291,6 @@ python3 scripts/audit_repo.py
 
 ## 参与贡献、协议与免责声明
 
-- 如果这套体系帮你避开了一个坑、少交了一笔昂贵的市场学费，欢迎右上角点一个 **Star ⭐** 支持开源分享，也欢迎通过 **[Issues](https://github.com/rodson/learn-economics/issues) / [Discussions](https://github.com/rodson/learn-economics/discussions) / PR** 贡献真实案例、勘误数据或新工具，规范详见 [CONTRIBUTING.md](./CONTRIBUTING.md)；
-- 本仓库采用 **[CC BY-NC-SA 4.0](./LICENSE)** 协议开源共享（署名、非商业、相同方式共享）；
+- 如果这套体系帮你避开了一个坑、少交了一笔昂贵的市场学费，欢迎右上角点一个 **Star ⭐** 支持开源分享，也欢迎通过 **[Issues](https://github.com/rodson/learn-economics/issues) / [Discussions](https://github.com/rodson/learn-economics/discussions) / PR** 参与零代码贡献（勘误、课后作业复盘、入门课学习笔记、答疑）或代码贡献，规范详见 [CONTRIBUTING.md](./CONTRIBUTING.md)，社区分享与分发建议见 [分享与分发清单](./docs/community/分享与分发清单.md)；
+- 本仓库内容采用 **[CC BY-NC-SA 4.0](./LICENSE)** 协议开源共享（署名、非商业、相同方式共享）；`scripts/` 与 `.vitepress/theme/` 下源码另以 **[MIT（CODE-LICENSE）](./CODE-LICENSE)** 开放，方便开发者直接 Star / Fork / PR，其余内容仍适用 CC BY-NC-SA 4.0，两份许可按文件范围分别适用、互不冲突；
 - **风险提示**：本仓库全部文章、公式算例、交互工具、CLI 脚本、自动数据看板与模板均仅用于经济学与金融投资学习研究，不构成任何证券、基金、期货或期权的投资建议。市场有风险，投资需独立判断。
