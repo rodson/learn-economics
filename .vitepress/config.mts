@@ -34,6 +34,8 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '阅读顺序', link: '/学习路线' },
+      { text: '定价总纲', link: '/资产定价总纲' },
+      { text: '案例复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
       { text: '术语表', link: '/术语表' },
       { text: '常见问题', link: '/新手FAQ' }
     ],
@@ -82,7 +84,7 @@ export default defineConfig({
     sidebar: [
       {
         text: '一、投资入门',
-        collapsed: true,
+        collapsed: false,
         items: [
           { text: '股票与股权的本质', link: '/curriculum/股票与股权的本质' },
           { text: '基金与指数入门', link: '/curriculum/基金与指数入门' },
@@ -90,12 +92,13 @@ export default defineConfig({
           { text: '定投与再平衡', link: '/curriculum/定投与再平衡' },
           { text: '年报速读入门', link: '/curriculum/年报速读入门' },
           { text: '估值入门与低PE陷阱', link: '/curriculum/估值入门与低PE陷阱' },
-          { text: '第一份完整投资决策', link: '/curriculum/第一份完整投资决策' }
+          { text: '第一份完整投资决策', link: '/curriculum/第一份完整投资决策' },
+          { text: '账户、交易成本与防骗', link: '/账户、交易成本与防骗' }
         ]
       },
       {
         text: '二、公司与基本面',
-        collapsed: true,
+        collapsed: false,
         items: [
           { text: '股票涨跌的底层原理', link: '/股票涨跌的底层原理' },
           { text: '基本面选股与商业分析框架', link: '/基本面选股与商业分析框架' },
@@ -103,10 +106,7 @@ export default defineConfig({
           { text: '财务报表勾稽与营运资本', link: '/财务报表勾稽与营运资本' },
           { text: '股票估值方法与安全边际', link: '/股票估值方法与安全边际' },
           { text: '中观行业研究与产能周期投资框架', link: '/中观行业研究与产能周期投资框架' },
-          { text: '企业护城河评估与动态跟踪', link: '/企业护城河评估与动态跟踪' },
-          { text: '康美药业与康得新财务排雷复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
-          { text: '2021核心资产泡沫与反向估值复盘', link: '/cases/2021核心资产泡沫与反向估值复盘' },
-          { text: '硬科技与亏损期创新药估值实战', link: '/cases/硬科技与亏损期创新药估值实战' }
+          { text: '企业护城河评估与动态跟踪', link: '/企业护城河评估与动态跟踪' }
         ]
       },
       {
@@ -122,6 +122,8 @@ export default defineConfig({
           { text: '财政政策、主权债务与财政主导机制', link: '/财政政策、主权债务与财政主导机制' },
           { text: '美联储如何根据CPI、PPI与非农决策', link: '/美联储如何根据CPI、PPI与非农决策' },
           { text: '美联储资产负债表与流动性机制', link: '/美联储资产负债表与流动性机制' },
+          { text: '离岸美元、互换线与跨境美元信用', link: '/离岸美元、互换线与跨境美元信用' },
+          { text: 'BOJ与ECB政策框架及非美央行反应函数', link: '/BOJ与ECB政策框架及非美央行反应函数' },
           { text: '信用周期、信用利差与金融危机传导机制', link: '/信用周期、信用利差与金融危机传导机制' },
           { text: '汇率定价、美元潮汐与全球套息交易', link: '/汇率定价、美元潮汐与全球套息交易' },
           { text: '债券投资与固收配置实操指南', link: '/债券投资与固收配置实操指南' },
@@ -140,10 +142,7 @@ export default defineConfig({
           { text: '港股通与离岸中资股实战避坑指南', link: '/港股通与离岸中资股实战避坑指南' },
           { text: 'A股二十年牛熊周期复盘与泡沫解剖', link: '/A股二十年牛熊周期复盘与泡沫解剖' },
           { text: '可转债投资与事件驱动套利实操指南', link: '/可转债投资与事件驱动套利实操指南' },
-          { text: '股指期货基差与ETF期权基础应用', link: '/股指期货基差与ETF期权基础应用' },
-          { text: '高股息红利与港股通税后算账实战', link: '/cases/高股息红利与港股通税后算账实战' },
-          { text: '银行股PB-ROE深度解剖与不良率排雷', link: '/cases/银行股PB-ROE深度解剖与不良率排雷' },
-          { text: '低价可转债违约排雷复盘', link: '/cases/低价可转债违约排雷复盘' }
+          { text: '股指期货基差与ETF期权基础应用', link: '/股指期货基差与ETF期权基础应用' }
         ]
       },
       {
@@ -156,8 +155,7 @@ export default defineConfig({
           { text: '组合数学与收益归因', link: '/组合数学与收益归因' },
           { text: '股票投资技术分析总论', link: '/股票投资技术分析总论' },
           { text: '回测方法与市场状态判别', link: '/回测方法与市场状态判别' },
-          { text: '图表形态与趋势结构', link: '/图表形态与趋势结构' },
-          { text: '筹码分布与多周期执行', link: '/筹码分布与多周期执行' },
+          { text: '价格结构与筹码估计', link: '/价格结构与筹码估计' },
           { text: '移动平均线技术分析详解', link: '/移动平均线技术分析详解' },
           { text: 'MACD技术分析详解', link: '/MACD技术分析详解' },
           { text: 'RSI技术分析详解', link: '/RSI技术分析详解' },
@@ -168,7 +166,19 @@ export default defineConfig({
         ]
       },
       {
-        text: '总纲、索引与模板',
+        text: '六、真实案例复盘',
+        collapsed: false,
+        items: [
+          { text: '康美药业与康得新财务排雷复盘', link: '/cases/康美药业与康得新财务排雷复盘' },
+          { text: '2021核心资产泡沫与反向估值复盘', link: '/cases/2021核心资产泡沫与反向估值复盘' },
+          { text: '硬科技与亏损期创新药估值实战', link: '/cases/硬科技与亏损期创新药估值实战' },
+          { text: '高股息红利与港股通税后算账实战', link: '/cases/高股息红利与港股通税后算账实战' },
+          { text: '银行股PB-ROE深度解剖与不良率排雷', link: '/cases/银行股PB-ROE深度解剖与不良率排雷' },
+          { text: '低价可转债违约排雷复盘', link: '/cases/低价可转债违约排雷复盘' }
+        ]
+      },
+      {
+        text: '七、总纲、索引与模板',
         collapsed: true,
         items: [
           { text: '资产定价总纲', link: '/资产定价总纲' },

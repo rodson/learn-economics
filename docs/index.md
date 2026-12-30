@@ -49,6 +49,10 @@ import { withBase } from 'vitepress'
 </div>
 
 <div class="home-refs">
+  <a :href="withBase('/资产定价总纲')">三面定价链</a>
+  <a :href="withBase('/口径与阈值对照表')">数值口径</a>
+  <a :href="withBase('/cases/康美药业与康得新财务排雷复盘')">案例复盘</a>
+  <a :href="withBase('/完整投资决策全链条算例')">全链条算例</a>
   <a :href="withBase('/学习路线')">阅读顺序</a>
   <a :href="withBase('/术语表')">术语表</a>
   <a :href="withBase('/新手FAQ')">常见问题</a>

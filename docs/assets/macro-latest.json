@@ -1,5 +1,16 @@
 {
   "updated_date": "2026-12-28",
+  "target_range": {
+    "lower": 4.0,
+    "upper": 4.25,
+    "unit": "percent",
+    "instrument": "federal_funds_target_range",
+    "as_of": "2026-12-28",
+    "effective_rate_DFF": 4.14,
+    "dgs2": 4.85,
+    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "caliber": "文档口径：4.00%–4.25% 为 FOMC 声明确认的联邦基金目标区间；DFF 4.14% 落在区间内，DGS2 4.85% 高于上沿约 60bp 属市场对未来政策路径的定价。截至 2026 年 12 月口径，以官方最新文本为准。"
+  },
   "series": {
     "DFF": {
       "date": "2026-12-22",
