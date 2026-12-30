@@ -81,6 +81,7 @@ const starts = [
 <a class="cover-primary" :href="withBase('/curriculum/股票与股权的本质')">开始阅读 <span aria-hidden="true">→</span></a>
 <a class="cover-secondary" :href="withBase('/学习路线')">阅读顺序 <span aria-hidden="true">→</span></a>
 </div>
+<p class="cover-repo">开源于 <a href="https://github.com/rodson/learn-economics">GitHub</a> · 觉得有用给个 <a href="https://github.com/rodson/learn-economics/stargazers">⭐ Star</a>，或 <a href="https://github.com/rodson/learn-economics/blob/main/CONTRIBUTING.md">帮忙纠错</a></p>
 </div>
 <aside class="chain-panel" aria-label="三面定价链示意">
 <p class="chain-eyebrow">一条定价链</p>
@@ -144,6 +145,7 @@ const starts = [
 
 <div class="home-refs">
   <span class="home-refs-label">索引与模板</span>
+  <a href="https://github.com/rodson/learn-economics">GitHub 仓库 · ⭐ Star</a>
   <a :href="withBase('/资产定价总纲')">三面定价链</a>
   <a :href="withBase('/口径与阈值对照表')">数值口径</a>
   <a :href="withBase('/完整投资决策全链条算例')">全链条算例</a>
@@ -152,5 +154,4 @@ const starts = [
   <a :href="withBase('/新手FAQ')">常见问题</a>
   <a :href="withBase('/templates/个人投资宪章IPS模板')">投资宪章模板</a>
   <a :href="withBase('/templates/股票核心假设监控卡片')">假设监控卡片</a>
-  <a href="https://github.com/rodson/learn-economics">GitHub 仓库</a>
 </div>

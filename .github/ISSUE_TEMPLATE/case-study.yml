@@ -1,0 +1,29 @@
+name: 💡 新专题建议 / 历史案例投稿
+description: 提议新增方法论专题、真实公司或牛熊周期复盘案例、模板或通俗解释
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 新增 / 改写方法论专题
+        - 经典历史公司或牛熊周期复盘案例
+        - 术语表 / FAQ / 通俗解释补充
+        - 可复制模板（IPS、假设监控、归因表等）
+        - 内容结构、导航或阅读顺序建议
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 具体想法与痛点场景
+      placeholder: 这个专题能解决读者什么具体问题？会引入哪些公式、口径或一手数据源？
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 一手信源或可核验材料（可选）
+      placeholder: 年报原文、交易所规则、FRED / 统计局序列、学术资料等链接

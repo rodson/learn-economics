@@ -1,10 +1,16 @@
 # Learn Economics
 
+[![GitHub Stars](https://img.shields.io/github/stars/rodson/learn-economics?style=flat-square&logo=github)](https://github.com/rodson/learn-economics/stargazers) [![在线阅读](https://img.shields.io/badge/在线阅读-GitHub%20Pages-1d5c57?style=flat-square&logo=vitepress&logoColor=white)](https://rodson.github.io/learn-economics/) [![文章 67 篇](https://img.shields.io/badge/文章-67-059669?style=flat-square)](./docs/学习路线.md) [![电子书 EPUB / PDF](https://img.shields.io/badge/电子书-EPUB%20%2F%20PDF-2563eb?style=flat-square)](https://github.com/rodson/learn-economics/releases) [![License CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](./LICENSE)
+
 中文金融投资知识文档：以**宏观周期、央行政策与全球流动性**为主线，把通胀、就业、美债、信用与汇率串成一条定价链；再落到债券 / ETF / 商品 / 黄金配置、基本面选股与估值、技术指标，以及组合构建与交易纪律。
+
+> **English**: An open-source, Simplified-Chinese investing knowledge base — 67 articles linking macro policy and global liquidity to valuation, A/H-share practice and portfolio discipline. [English intro](./README.en.md)
 
 67 篇文章 · 7 个主题 · 45 张图解 · 6 篇真实案例复盘
 
-**在线阅读**：[rodson.github.io/learn-economics](https://rodson.github.io/learn-economics/)
+**在线阅读**：[rodson.github.io/learn-economics](https://rodson.github.io/learn-economics/) · **离线阅读**：[EPUB / PDF 电子书](https://github.com/rodson/learn-economics/releases) · **参与纠错与案例投稿**：[CONTRIBUTING.md](./CONTRIBUTING.md)
+
+> 这套文档帮上忙的话，欢迎给个 [⭐ Star](https://github.com/rodson/learn-economics/stargazers)：这是它唯一的更新通知渠道，也能让更多中文读者找到它。
 
 ## 知识体系
 

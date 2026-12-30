@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📒 读书笔记、答疑与选题认领（Discussions）
+    url: https://github.com/rodson/learn-economics/discussions
+    about: 新手提问、算例复核、以新手视角补术语与常见误区，零代码也能参与贡献
+  - name: 📖 在线阅读站（GitHub Pages）
+    url: https://rodson.github.io/learn-economics/
+    about: 支持全文搜索、阅读顺序、暗黑模式与阅读设置；每篇文末可直接纠错
+  - name: 📥 EPUB / PDF 离线电子书
+    url: https://github.com/rodson/learn-economics/releases
+    about: 可导入微信读书 / Apple Books / Kindle 的电子书合集

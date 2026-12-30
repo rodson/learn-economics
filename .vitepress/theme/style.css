@@ -1119,6 +1119,64 @@
 }
 
 /* ------------------------------------------------------------
+   仓库转化入口
+   ------------------------------------------------------------ */
+
+.cover-repo {
+  margin-top: 22px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--vp-c-text-3);
+}
+
+.cover-repo a {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  transition: color var(--vle-motion), border-color var(--vle-motion);
+}
+
+.cover-repo a:hover {
+  color: var(--vp-c-brand-1);
+  border-bottom-color: var(--vp-c-brand-1);
+}
+
+.doc-repo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
+.doc-repo-cta-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  margin-right: 4px;
+}
+
+.doc-repo-cta a {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--vle-motion), border-color var(--vle-motion);
+}
+
+.doc-repo-cta a:hover {
+  color: var(--vp-c-brand-1);
+  border-bottom-color: var(--vp-c-brand-1);
+}
+
+.doc-repo-cta-sep {
+  color: var(--vp-c-divider);
+}
+
+/* ------------------------------------------------------------
    响应式
    ------------------------------------------------------------ */
 

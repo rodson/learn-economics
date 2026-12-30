@@ -21,6 +21,9 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['meta', { name: 'theme-color', content: '#1d5c57' }],
     ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Learn Economics' }],
+    ['meta', { property: 'og:locale', content: 'zh_CN' }],
+    ['meta', { property: 'og:url', content: 'https://rodson.github.io/learn-economics/' }],
     ['meta', { property: 'og:title', content: 'Learn Economics' }],
     [
       'meta',
@@ -28,7 +31,10 @@ export default defineConfig({
         property: 'og:description',
         content: '金融投资文档：覆盖从股票与基金入门、公司与基本面、宏观周期与大类资产，到 A/H 实战、技术面、组合管理与行为金融。'
       }
-    ]
+    ],
+    ['meta', { property: 'og:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: 'https://rodson.github.io/learn-economics/social-preview.png' }]
   ],
   themeConfig: {
     siteTitle: 'Learn Economics',
@@ -88,7 +94,7 @@ export default defineConfig({
       text: '在 GitHub 上纠错'
     },
     footer: {
-      message: 'CC BY-NC-SA 4.0 · 内容仅供学习研究，不构成投资建议 · <a href="https://github.com/rodson/learn-economics">GitHub 仓库</a>',
+      message: 'CC BY-NC-SA 4.0 · 内容仅供学习研究，不构成投资建议 · <a href="https://github.com/rodson/learn-economics">GitHub 仓库</a> · <a href="https://github.com/rodson/learn-economics/stargazers">⭐ Star</a> · <a href="https://github.com/rodson/learn-economics/blob/main/CONTRIBUTING.md">参与纠错</a>',
       copyright: 'Learn Economics'
     },
     sidebar: [
